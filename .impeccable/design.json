@@ -1,0 +1,509 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-11-26T22:04:25.726Z",
+  "title": "Design System: Piccolo Me",
+  "source": "mockups/b-catalogue/index.html",
+  "extensions": {
+    "colorMeta": {
+      "yellow": {
+        "role": "primary",
+        "displayName": "Logo Yellow",
+        "canonical": "#FFC845",
+        "cssVar": "--y",
+        "tonalRamp": [
+          "#3d2a00",
+          "#5e4300",
+          "#85600a",
+          "#b0820f",
+          "#d9a420",
+          "#FFC845",
+          "#ffdb85",
+          "#fff0cc"
+        ]
+      },
+      "yellow-hover": {
+        "role": "primary",
+        "displayName": "Yellow Hover",
+        "canonical": "#ffd775",
+        "tonalRamp": [
+          "#3f2d00",
+          "#634806",
+          "#8a6713",
+          "#b38a25",
+          "#dcae42",
+          "#ffd775",
+          "#ffe4a3",
+          "#fff3d6"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Catalogue Paper",
+        "canonical": "#FFFFFF",
+        "cssVar": "--paper",
+        "tonalRamp": [
+          "#262626",
+          "#474747",
+          "#6b6b6b",
+          "#919191",
+          "#b8b8b8",
+          "#dedede",
+          "#f2f2f2",
+          "#FFFFFF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Catalogue Ink",
+        "canonical": "#111111",
+        "cssVar": "--ink",
+        "tonalRamp": [
+          "#0a0a0a",
+          "#111111",
+          "#262626",
+          "#3d3d3d",
+          "#5c5c5c",
+          "#858585",
+          "#b3b3b3",
+          "#e6e6e6"
+        ]
+      },
+      "ink-hover": {
+        "role": "neutral",
+        "displayName": "Ink Hover",
+        "canonical": "#2c2a26",
+        "tonalRamp": [
+          "#121110",
+          "#2c2a26",
+          "#434039",
+          "#5c5850",
+          "#78736a",
+          "#98938a",
+          "#bdb9b1",
+          "#e3e0db"
+        ]
+      },
+      "ink-muted": {
+        "role": "neutral",
+        "displayName": "Warm Grey",
+        "canonical": "#57534b",
+        "cssVar": "--ink-2",
+        "tonalRamp": [
+          "#1c1b18",
+          "#34312c",
+          "#57534b",
+          "#736e64",
+          "#908a7f",
+          "#aea89d",
+          "#ccc7be",
+          "#eae7e1"
+        ]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgba(17,17,17,.14)",
+        "cssVar": "--rule"
+      },
+      "photo-well": {
+        "role": "neutral",
+        "displayName": "Photo Well",
+        "canonical": "#ece9e2",
+        "tonalRamp": [
+          "#2e2c28",
+          "#4d4a44",
+          "#6f6b63",
+          "#938e85",
+          "#b6b1a7",
+          "#d4d0c7",
+          "#ece9e2",
+          "#f8f7f3"
+        ]
+      },
+      "on-ink": {
+        "role": "neutral",
+        "displayName": "On Ink",
+        "canonical": "#FFFFFF",
+        "cssVar": "--on-ink"
+      },
+      "on-ink-muted": {
+        "role": "neutral",
+        "displayName": "Oat",
+        "canonical": "#cfc8ba",
+        "cssVar": "--on-ink-2",
+        "tonalRamp": [
+          "#2f2c26",
+          "#4d4940",
+          "#6e695d",
+          "#8f897c",
+          "#b0a99b",
+          "#cfc8ba",
+          "#e3ded3",
+          "#f5f2ec"
+        ]
+      },
+      "rule-on-ink": {
+        "role": "neutral",
+        "displayName": "Ink Hairline",
+        "canonical": "rgba(255,255,255,.18)",
+        "cssVar": "--rule-ink"
+      }
+    },
+    "typographyMeta": {
+      "display-xl": {
+        "displayName": "Display XL",
+        "purpose": "The one cover headline; uppercase, masked line rise. One per page.",
+        "cssClass": "d-xl"
+      },
+      "display-l": {
+        "displayName": "Display L",
+        "purpose": "Spread headlines, kitchen dish name, route names; uppercase, balanced wrap.",
+        "cssClass": "d-l"
+      },
+      "display-m": {
+        "displayName": "Display M",
+        "purpose": "Product names on leaders, bylines, sub-heads, list heads, mottos, ticker phrases; the @piccolome handle is the lowercase exception.",
+        "cssClass": "d-m"
+      },
+      "price": {
+        "displayName": "Price",
+        "purpose": "Every price; superscript $ and cents at .52em, tabular lining figures; yellow mark under featured prices on paper, yellow numerals on ink.",
+        "cssClass": "price"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading text; leads capped at 62ch."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Buttons, links, tabs, nav (600), list item names."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked tabular: item codes, folios, counters, layer numbers, column heads, photo tags.",
+        "cssClass": "lbl"
+      },
+      "fine": {
+        "displayName": "Fine",
+        "purpose": "Price-as-at notes, caffeine disclaimer, photo captions, legal, status.",
+        "cssClass": "fine"
+      }
+    },
+    "fonts": [
+      {
+        "family": "Big Shoulders Display",
+        "alias": "BSD",
+        "weights": [
+          700,
+          800,
+          900
+        ],
+        "source": "self-hosted static TTF instances in mockups/b-catalogue/fonts/ (OFL)",
+        "note": "Static instances with overlaps removed; the variable font shows seams."
+      },
+      {
+        "family": "Archivo",
+        "weights": [
+          400,
+          500,
+          600,
+          700,
+          800
+        ],
+        "source": "Google Fonts"
+      }
+    ],
+    "imagery": [
+      {
+        "family": "product-cutouts",
+        "path": "assets/web/*.webp",
+        "manifest": "assets/web/manifest.json",
+        "provenance": "AI-generated with Higgsfield; prompt sidecar <name>.webp.json beside each file, prompts also in assets/cutouts/.",
+        "use": "Transparent product and ingredient objects: hero scene products and floating ingredients, the finished Mixolos, plates, sandwich layers, coffee objects.",
+        "unused": [
+          "stream-blue",
+          "stream-cherry",
+          "stream-gold",
+          "stream-lime",
+          "espresso-splash"
+        ],
+        "unusedNote": "AI liquid cutouts generated for pour and dip moments; not used in the current build.",
+        "rule": "Always cut out with a drop-shadow filter, never framed; disclosed as AI-generated in the footer; never presented as a photo of a real store or person."
+      },
+      {
+        "family": "own-photography",
+        "path": "assets/photos/web/*.webp",
+        "manifest": "assets/photos/web/manifest.json",
+        "provenance": "Piccolo Me's own images, sourced 2026-11-26 from piccolome.com.au and the public @piccolome (and @piccolome.lb) Instagram grid; origin sidecar <name>.webp.json with URL and retrieval date beside each file.",
+        "use": "Stores, team, food, the feed, catering platters, real award badges.",
+        "rule": "Framed with 4px corners on the photo well, or full-bleed; reveal once; no shadow; people are never named, captions name the place or moment; only photos mockups/BUILD-KIT.md lists as usable.",
+        "doNotUse": [
+          "ig-2026-10-05",
+          "ig-2026-11-22-reel",
+          "banner-meal",
+          "banner-mixolos",
+          "banner-supertee"
+        ]
+      },
+      {
+        "family": "brand-logo",
+        "path": "assets/brand/logo-wordmark*.svg",
+        "provenance": "Official Piccolo Me wordmark SVG from the header of piccolome.bitebusiness.com, retrieved 2026-11-27; origin sidecar beside each file.",
+        "use": "logo-wordmark.svg (black) on paper in the masthead, 40px tall (32px on phones); logo-wordmark-yellow.svg on ink in the footer, 72px; logo-wordmark-white.svg available for other ink uses.",
+        "rule": "Only the official files; never retyped, redrawn, recoloured beyond black, yellow and white, stretched or given effects."
+      }
+    ],
+    "shadows": [
+      {
+        "name": "cutout-on-paper",
+        "value": "drop-shadow(0 28px 26px rgba(17,17,17,.2))",
+        "purpose": "Filter on cutouts on white; .14-.16 alpha for ingredients and sandwich layers; hero floating ingredients 0 14px 14px rgba(17,17,17,.18)."
+      },
+      {
+        "name": "cutout-on-ink",
+        "value": "drop-shadow(0 24px 24px rgba(0,0,0,.6))",
+        "purpose": "Filter on cutouts on ink spreads; kitchen plates use 0 16px 20px rgba(0,0,0,.5)."
+      },
+      {
+        "name": "panel-over-photo",
+        "value": "0 18px 40px rgba(17,17,17,.18)",
+        "purpose": "box-shadow on the one paper panel floating over a full-bleed photograph."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "CSS expo-out for arrow nudges, nav underline draw, drawer, photo hover scale."
+      },
+      {
+        "name": "entrance",
+        "value": "expo.out 0.8-1.2s, rise 16-36px with fade, stagger .06-.1s",
+        "purpose": "Quiet one-time entrances."
+      },
+      {
+        "name": "photo-reveal",
+        "value": "clip-path inset wipe 1.3s expo.out, or scale 1.08 to 1 over 1.8s",
+        "purpose": "Each photo reveals once."
+      },
+      {
+        "name": "hero-showcase",
+        "value": "3 scenes, 10s each; out: products rotate -90deg, y 60, scale .9, blur 7px, power2.in .6s; in: from +90deg, y 80, power3.out 1s; ingredients scale .4 to 1 expo.out; idle sine yoyo drift; pointer lean up to 6px (products) and depth x 12px (ingredients)",
+        "purpose": "Animated hero; pauses on hover, focus, offscreen, hidden tab and user pause."
+      },
+      {
+        "name": "reel-drift",
+        "value": "rows loop 70s and 80s in opposite directions, ticker 38s; timeScale boosted up to 6x by scroll velocity; paused offscreen",
+        "purpose": "Photo reel and ticker."
+      },
+      {
+        "name": "kitchen-scrub",
+        "value": "pinned, (n-1) x 0.9 viewport (0.6 on phones), scrub .5; each dish holds 36% of its step; plate slides up out of the clipped stage (y -110% of stage, rotate -14deg) while the next slides up from below (+110%, +14deg), power2.inOut; fully opaque, no blur; progress rule 0 at dish 1, full at the last; snap to nearest dish on scroll end",
+        "purpose": "Scroll-driven plate change."
+      },
+      {
+        "name": "tab-crossfade",
+        "value": "stage autoAlpha 0 to 1 over .45s power2.out; list and copy fade .15s out, .35s in",
+        "purpose": "Mixolo drink tabs; the spread is otherwise still."
+      },
+      {
+        "name": "layer-stack",
+        "value": "scroll-scrubbed (scrub 1), layers converge into the sandwich, labels toggle hidden or fully opaque",
+        "purpose": "Papa Piccolo layers."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis lerp .1",
+        "purpose": "Page scroll; off under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "no pinning, no auto-advance, no drift, crossfades only; hero pause control hidden and dots crossfade; reel row 1 becomes a scroll-snap strip; kitchen becomes a static list",
+        "purpose": "Every dish, scene and photo stays visible."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "960px"
+      },
+      {
+        "name": "kitchen-index",
+        "value": "1100px"
+      },
+      {
+        "name": "container",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one button system on paper: ink fill, yellow label, drawn arrow.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Start your order<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 22px;border:0;border-radius:4px;background:#111;color:#FFC845;font:700 15px/1 Archivo,system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background .25s}.ds-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn:hover{background:#2c2a26}.ds-btn:hover svg{transform:translateX(3px)}.ds-btn:focus-visible{outline:2px solid #111;outline-offset:3px}"
+    },
+    {
+      "name": "Button on Ink",
+      "kind": "button",
+      "refersTo": "button-on-ink",
+      "description": "The primary button inverted on ink spreads, the app panel and the footer.",
+      "html": "<div class=\"ds-ink\"><a class=\"ds-btn-ink\" href=\"#\">Order a coffee<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a></div>",
+      "css": ".ds-ink{background:#111;padding:24px}.ds-btn-ink{display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 22px;border-radius:4px;background:#FFC845;color:#111;font:700 15px/1 Archivo,system-ui,sans-serif;letter-spacing:.01em;text-decoration:none;transition:background .25s}.ds-btn-ink svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-btn-ink:hover{background:#ffd775}.ds-btn-ink:hover svg{transform:translateX(3px)}.ds-btn-ink:focus-visible{outline:2px solid #FFC845;outline-offset:3px}"
+    },
+    {
+      "name": "Arrow Text Link",
+      "kind": "button",
+      "refersTo": "link-arrow",
+      "description": "The only secondary action.",
+      "html": "<a class=\"ds-link\" href=\"#\">Follow on Instagram<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:8px;font:700 15px/1.3 Archivo,system-ui,sans-serif;color:#111;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em}.ds-link svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .35s cubic-bezier(.16,1,.3,1)}.ds-link:hover svg{transform:translateX(3px)}.ds-link:focus-visible{outline:2px solid #111;outline-offset:3px;border-radius:2px}"
+    },
+    {
+      "name": "Search Field",
+      "kind": "input",
+      "refersTo": "input-search",
+      "description": "Store search on paper: ink outline, drawn magnifier.",
+      "html": "<label class=\"ds-search\"><svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"7\"/><path d=\"m20 20-3.5-3.5\"/></svg><input type=\"search\" placeholder=\"Suburb, postcode or campus\"></label>",
+      "css": ".ds-search{display:flex;align-items:center;gap:10px;border:1px solid #111;border-radius:4px;background:#fff;padding:0 14px;height:52px;max-width:400px;color:#111}.ds-search svg{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.ds-search input{border:0;background:transparent;font:500 17px/1.2 Archivo,system-ui,sans-serif;flex:1;min-width:0;color:#111}.ds-search input::placeholder{color:#6e695f}.ds-search input:focus{outline:none}.ds-search:focus-within{outline:2px solid #111;outline-offset:3px}"
+    },
+    {
+      "name": "Masthead Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Paper masthead with 3px yellow rule, the official black logo, drawn-underline links.",
+      "html": "<header class=\"ds-mast\"><a class=\"ds-logo\" href=\"#\"><img src=\"data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMzMxIiBoZWlnaHQ9IjE2MCIgdmlld0JveD0iMCAwIDMzMSAxNjAiIGZpbGw9Im5vbmUiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+CjxwYXRoIGQ9Ik0xOTMuNjY4IDEyNi4xNjFIMTkxLjE0VjEyOS42MUgxODkuMjNWMTMxLjUwMkgxOTEuMTRWMTM4LjEyN0MxOTEuMTQgMTQwLjQzOSAxOTEuOSAxNDEuMjIxIDE5NC4zMjIgMTQxLjIyMUMxOTQuNjgxIDE0MS4yMjEgMTk0Ljk2NiAxNDEuMTk4IDE5NS45NzUgMTQxLjA4M1YxMzkuMTIyQzE5NS44ODcgMTM5LjE3MyAxOTUuNDIyIDEzOS4yMTQgMTk0Ljk0OCAxMzkuMjE0QzE5My45NjcgMTM5LjIxNCAxOTMuNjgyIDEzOC45NjUgMTkzLjY4MiAxMzcuNzY4VjEzMS40ODhIMTk1Ljk3NVYxMjkuNjAxSDE5My42ODJWMTI2LjE2MUgxOTMuNjY4WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTIwNC43MzcgMTI5LjI5NkMyMDMuMjkxIDEyOS4yOTYgMjAxLjk5NyAxMjkuOTY5IDIwMS4yNjUgMTMxLjEyNEgyMDEuMjE0VjEyNS4yMzFIMTk4LjY4MlYxNDEuMTExSDIwMS4yMTRWMTM0LjI2QzIwMS4yMTQgMTMyLjc0NSAyMDIuMjQ2IDEzMS4zMDQgMjAzLjk5NSAxMzEuMzA0QzIwNS43OTYgMTMxLjMwNCAyMDYuMjM3IDEzMi41MjkgMjA2LjIzNyAxMzMuOTkzVjE0MS4xMTFIMjA4Ljc3VjEzMy4xMjJDMjA4Ljc3OSAxMzAuODMgMjA3LjM3NSAxMjkuMjk2IDIwNC43MzcgMTI5LjI5NloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yMTcuMzUyIDEyOS4yOTdDMjEzLjkyMiAxMjkuMjk3IDIxMS43OTQgMTMyLjA3MyAyMTEuNzk0IDEzNS4zOTdDMjExLjc5NCAxMzguODg3IDIxMy44MDIgMTQxLjQyOSAyMTcuNDIxIDE0MS40MjlDMjE5LjkzNSAxNDEuNDI5IDIyMi4xMTcgMTM5Ljk4MyAyMjIuNjIzIDEzNy41MUgyMjAuMjJDMjE5Ljc1NSAxMzguODQ2IDIxOC44MTYgMTM5LjQyMSAyMTcuNDIxIDEzOS40MjFDMjE1LjQxMyAxMzkuNDIxIDIxNC4zMjcgMTM3LjkwNiAyMTQuMzI3IDEzNi4wMTlIMjIyLjc4QzIyMi44MDMgMTM1LjczMyAyMjIuODMxIDEzNS40MzQgMjIyLjgzMSAxMzUuMTQ4QzIyMi44MjEgMTMxLjk2NyAyMjAuNTk4IDEyOS4yOTcgMjE3LjM1MiAxMjkuMjk3Wk0yMTQuMzI3IDEzNC4zNDdDMjE0LjQxNCAxMzIuNjU4IDIxNS41NTEgMTMxLjMwNCAyMTcuMzMzIDEzMS4zMDRDMjE5LjA2NCAxMzEuMzA0IDIyMC4xMDkgMTMyLjc0NSAyMjAuMjQ4IDEzNC4zNDdIMjE0LjMyN1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yMzcuNjkyIDEyOS4yOTdDMjM0LjI2MiAxMjkuMjk3IDIzMi4xMzUgMTMyLjA3MyAyMzIuMTM1IDEzNS4zOTdDMjMyLjEzNSAxMzguODg3IDIzNC4xNDMgMTQxLjQyOSAyMzcuNzYxIDE0MS40MjlDMjQwLjI3NSAxNDEuNDI5IDI0Mi40NTggMTM5Ljk4MyAyNDIuOTY0IDEzNy41MUgyNDAuNTYxQzI0MC4wOTYgMTM4Ljg0NiAyMzkuMTU3IDEzOS40MjEgMjM3Ljc2MSAxMzkuNDIxQzIzNS43NTQgMTM5LjQyMSAyMzQuNjY4IDEzNy45MDYgMjM0LjY2OCAxMzYuMDE5SDI0My4xMjFDMjQzLjEzOSAxMzUuNzMzIDI0My4xNzEgMTM1LjQzNCAyNDMuMTcxIDEzNS4xNDhDMjQzLjE2MiAxMzEuOTY3IDI0MC45MzQgMTI5LjI5NyAyMzcuNjkyIDEyOS4yOTdaTTIzNC42NjggMTM0LjM0N0MyMzQuNzU1IDEzMi42NTggMjM1Ljg5MiAxMzEuMzA0IDIzNy42NzQgMTMxLjMwNEMyMzkuNDA1IDEzMS4zMDQgMjQwLjQ1IDEzMi43NDUgMjQwLjU4OCAxMzQuMzQ3SDIzNC42NjhaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjUwLjUyOSAxMzguNDRIMjUwLjQ4N0wyNDcuNTczIDEyOS42SDI0NC44MUwyNDguOTk1IDE0MS4xMTFIMjUxLjg0MUwyNTUuOTU3IDEyOS42SDI1My4zMzdMMjUwLjUyOSAxMzguNDRaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjYzLjM5MyAxMjkuMjk3QzI1OS45NjMgMTI5LjI5NyAyNTcuODM1IDEzMi4wNzMgMjU3LjgzNSAxMzUuMzk3QzI1Ny44MzUgMTM4Ljg4NyAyNTkuODQzIDE0MS40MjkgMjYzLjQ2MiAxNDEuNDI5QzI2NS45NzEgMTQxLjQyOSAyNjguMTU4IDEzOS45ODMgMjY4LjY2NCAxMzcuNTFIMjY2LjI2MUMyNjUuNzk2IDEzOC44NDYgMjY0Ljg1NyAxMzkuNDIxIDI2My40NjIgMTM5LjQyMUMyNjEuNDU0IDEzOS40MjEgMjYwLjM2OCAxMzcuOTA2IDI2MC4zNjggMTM2LjAxOUgyNjguODIxQzI2OC44MzkgMTM1LjczMyAyNjguODcyIDEzNS40MzQgMjY4Ljg3MiAxMzUuMTQ4QzI2OC44NTggMTMxLjk2NyAyNjYuNjM0IDEyOS4yOTcgMjYzLjM5MyAxMjkuMjk3Wk0yNjAuMzY4IDEzNC4zNDdDMjYwLjQ1NSAxMzIuNjU4IDI2MS41OTIgMTMxLjMwNCAyNjMuMzc0IDEzMS4zMDRDMjY1LjEwMSAxMzEuMzA0IDI2Ni4xNSAxMzIuNzQ1IDI2Ni4yODkgMTM0LjM0N0gyNjAuMzY4WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTI3NC4wNyAxMzEuODI0SDI3NC4wMjRWMTI5LjYwMUgyNzEuNjM5VjE0MS4xMDJIMjc0LjE3MVYxMzUuNTQ0QzI3NC4xNzEgMTMzLjMzOSAyNzUuMzk2IDEzMS43IDI3Ny4yODQgMTMxLjdDMjc3LjY0MyAxMzEuNyAyNzcuOTk3IDEzMS43MzcgMjc4LjM3NSAxMzEuODA2VjEyOS4zNjZDMjc3Ljk5NyAxMjkuMjk3IDI3Ny45MSAxMjkuMjk3IDI3Ny40MTIgMTI5LjI5N0MyNzYuMTM3IDEyOS4yOTcgMjc0LjQyOSAxMzAuMzY1IDI3NC4wNyAxMzEuODI0WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTI4NC45MjcgMTM4LjE5NkgyODQuODlMMjgxLjg4MyAxMjkuNkgyNzkuMTAyTDI4My40NjcgMTQxLjA2TDI4Mi45NzkgMTQyLjUwNkMyODIuNzM1IDE0My4xOTYgMjgyLjIxOSAxNDMuNTU2IDI4MS40IDE0My41NTZDMjgwLjg4NCAxNDMuNTU2IDI4MC41NzYgMTQzLjQ0NSAyODAuMTkzIDE0My4zOTRWMTQ1LjUzMUMyODAuODE1IDE0NS42MTggMjgxLjQgMTQ1LjY2OSAyODEuOTI1IDE0NS42NjlDMjgzLjIwOSAxNDUuNjY5IDI4NC4xMDcgMTQ1LjI5NiAyODQuNzg4IDE0NC4yODhDMjg1LjE0OCAxNDMuOCAyODUuNTkgMTQyLjkyOSAyODYuMDU1IDE0MS42MTdMMjkwLjQ4NCAxMjkuNkgyODcuODM2TDI4NC45MjcgMTM4LjE5NloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zMDEuMTA1IDEzMS4wOTdIMzAxLjA2NEMzMDAuMzczIDEyOS45ODcgMjk4Ljg4MSAxMjkuMjk2IDI5Ny4yMzggMTI5LjI5NkMyOTQuMzkyIDEyOS4yOTYgMjkyLjI1NiAxMzEuNDc5IDI5Mi4yNTYgMTM1LjI3N0MyOTIuMjU2IDEzOS4wODUgMjk0LjM0MiAxNDEuNDE5IDI5Ny42MzMgMTQxLjQxOUMyOTkuMTk5IDE0MS40MTkgMzAwLjUwMiAxNDAuODE2IDMwMS4xOTIgMTM5LjU1SDMwMS4yNDNWMTQxLjExMUgzMDMuNjQ2VjEyNS4yMzFIMzAxLjExNFYxMzEuMDk3SDMwMS4xMDVaTTI5Ny45NyAxMzkuNDIxQzI5NS45OTQgMTM5LjQyMSAyOTQuNzg4IDEzNy43MDggMjk0Ljc4OCAxMzUuNDg0QzI5NC43ODggMTMzLjA0NCAyOTUuOTYyIDEzMS4zMDQgMjk3Ljk5MyAxMzEuMzA0QzMwMC4wMTggMTMxLjMwNCAzMDEuMTkyIDEzMi44NjUgMzAxLjE5MiAxMzUuMzU1QzMwMS4xOTIgMTM3LjYzOSAzMDAgMTM5LjQyMSAyOTcuOTcgMTM5LjQyMVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0zMTYuOTI1IDEzOC42MlYxMzIuNTdDMzE2LjkyNSAxMzAuNjA5IDMxNS4xMDYgMTI5LjI5NyAzMTIuMzIxIDEyOS4yOTdDMzA5LjA5MyAxMjkuMjk3IDMwNy4yNjUgMTMwLjYwOSAzMDcuMDg2IDEzMy4xMjNIMzA5LjYxOEMzMDkuNzI5IDEzMS45NjcgMzEwLjU5OSAxMzEuMjkgMzEyLjE1IDEzMS4yOUMzMTMuNzM0IDEzMS4yOSAzMTQuNTM1IDEzMS44NDcgMzE0LjUzNSAxMzIuODU2QzMxNC41MzUgMTMzLjc0NCAzMTQuMDcgMTM0LjA5OSAzMTIuNTM3IDEzNC4yNzhDMzExLjQ2OSAxMzQuNDE2IDMxMC41MTEgMTM0LjUyNyAzMDkuNjQxIDEzNC43MDJDMzA3LjkyOCAxMzUuMDYxIDMwNi42NTMgMTM1LjkwOCAzMDYuNjUzIDEzOC4wNjdDMzA2LjY1MyAxNDAuMTgxIDMwOC4zMjQgMTQxLjQyOSAzMTAuNTkgMTQxLjQyOUMzMTEuOTk0IDE0MS40MjkgMzEzLjY2NSAxNDAuOTQ1IDMxNC41NzIgMTQwLjAyNEMzMTQuNzUyIDE0MC45ODIgMzE1LjQxNSAxNDEuNDI5IDMxNi41MjkgMTQxLjQyOUMzMTYuODE5IDE0MS40MjkgMzE3LjQ5MSAxNDEuMzE4IDMxOC4xMzEgMTQxLjE0M1YxMzkuMzhDMzE3Ljk1NiAxMzkuNDIxIDMxNy43NCAxMzkuNDIxIDMxNy41OTcgMTM5LjQyMUMzMTcuMDYzIDEzOS40MjEgMzE2LjkyNSAxMzkuMjE0IDMxNi45MjUgMTM4LjYyWk0zMTQuMzk3IDEzNy4zMDNDMzE0LjM5NyAxMzguNTUxIDMxMy4xMzEgMTM5LjQyMSAzMTEuMzkxIDEzOS40MjFDMzEwLjAxNCAxMzkuNDIxIDMwOS4yMTMgMTM4LjggMzA5LjIxMyAxMzcuODM3QzMwOS4yMTMgMTM2Ljc5MiAzMDkuOTQ1IDEzNi4xOTggMzExLjYxNiAxMzUuOTkxQzMxMy4zNzUgMTM1Ljc2MSAzMTMuNzAyIDEzNS43NjEgMzE0LjM5NyAxMzUuMzQ2VjEzNy4zMDNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzI1LjExNiAxMzguMTk2SDMyNS4wNzRMMzIyLjA2OCAxMjkuNkgzMTkuMjkyTDMyMy42NTIgMTQxLjA2TDMyMy4xNjggMTQyLjUwNkMzMjIuOTIgMTQzLjE5NiAzMjIuNDA0IDE0My41NTYgMzIxLjU4NCAxNDMuNTU2QzMyMS4wNjkgMTQzLjU1NiAzMjAuNzY1IDE0My40NDUgMzIwLjM3OCAxNDMuMzk0VjE0NS41MzFDMzIxIDE0NS42MTggMzIxLjU4NCAxNDUuNjY5IDMyMi4xMDkgMTQ1LjY2OUMzMjMuMzk0IDE0NS42NjkgMzI0LjI5MiAxNDUuMjk2IDMyNC45NzggMTQ0LjI4OEMzMjUuMzMyIDE0My44IDMyNS43NzkgMTQyLjkyOSAzMjYuMjQ0IDE0MS42MTdMMzMwLjY3MyAxMjkuNkgzMjguMDIxTDMyNS4xMTYgMTM4LjE5NloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yMjEuMTU5IDExMC45MDNDMjIyLjYyMyAxMTAuOTAzIDIyMy41ODEgMTExLjY4NiAyMjMuNzg4IDExMy4wNThIMjI2LjMyQzIyNi4wNzIgMTEwLjQyOSAyMjQuMTE1IDEwOC44OTYgMjIxLjE0MSAxMDguODk2QzIxNy41MTMgMTA4Ljg5NiAyMTUuNDY0IDExMS40MDUgMjE1LjQ2NCAxMTUuMDc0QzIxNS40NjQgMTE4Ljc0NCAyMTcuNjg4IDEyMS4wMTggMjIxLjA0OSAxMjEuMDE4QzIyMy45NjggMTIxLjAxOCAyMjUuODM3IDExOS40MTYgMjI2LjMyIDExNi4zOTFIMjIzLjc4OEMyMjMuNTIxIDExOC4xMjIgMjIyLjQ5NCAxMTkuMDExIDIyMS4wNDkgMTE5LjAxMUMyMTkuMDc0IDExOS4wMTEgMjE4LjAwNSAxMTcuMzAzIDIxOC4wMDUgMTE1LjA3NEMyMTcuOTk2IDExMi4zMDcgMjE5LjIwMiAxMTAuOTAzIDIyMS4xNTkgMTEwLjkwM1oiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yMzQuOTM1IDExMS4yOTlDMjM1LjI4OSAxMTEuMjk5IDIzNS42NDQgMTExLjMzNiAyMzYuMDIxIDExMS40MDVWMTA4Ljk2NUMyMzUuNjQ0IDEwOC44OTYgMjM1LjU1NiAxMDguODk2IDIzNS4wNjQgMTA4Ljg5NkMyMzMuNzc1IDEwOC44OTYgMjMyLjA1NyAxMDkuOTY0IDIzMS42OTggMTExLjQyOEgyMzEuNjUyVjEwOS4yMDRIMjI5LjI2N1YxMjAuNzAxSDIzMS43OTlWMTE1LjE0NEMyMzEuODE4IDExMi45NTIgMjMzLjAzMyAxMTEuMjk5IDIzNC45MzUgMTExLjI5OVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yMzcuODAzIDExMi43MjJIMjQwLjMzMUMyNDAuNDQxIDExMS41NjYgMjQxLjMxMSAxMTAuODk0IDI0Mi44NjMgMTEwLjg5NEMyNDQuNDQ3IDExMC44OTQgMjQ1LjI0OCAxMTEuNDQ2IDI0NS4yNDggMTEyLjQ1NUMyNDUuMjQ4IDExMy4zNDMgMjQ0Ljc4MyAxMTMuNzAyIDI0My4yNSAxMTMuODc3QzI0Mi4xODEgMTE0LjAxNiAyNDEuMjI0IDExNC4xMjYgMjQwLjM1NCAxMTQuMzA2QzIzOC42NDEgMTE0LjY2IDIzNy4zNjUgMTE1LjUwMyAyMzcuMzY1IDExNy42NjdDMjM3LjM2NSAxMTkuNzg1IDIzOS4wMzcgMTIxLjAyOCAyNDEuMzAyIDEyMS4wMjhDMjQyLjcwNiAxMjEuMDI4IDI0NC4zNzggMTIwLjU0NCAyNDUuMjg1IDExOS42MjNDMjQ1LjQ2NCAxMjAuNTg2IDI0Ni4xMjcgMTIxLjAyOCAyNDcuMjQ2IDEyMS4wMjhDMjQ3LjUzMSAxMjEuMDI4IDI0OC4yMDQgMTIwLjkyMiAyNDguODQ4IDEyMC43NDJWMTE4Ljk4M0MyNDguNjY5IDExOS4wMiAyNDguNDUyIDExOS4wMiAyNDguMzE0IDExOS4wMkMyNDcuNzU3IDExOS4wMiAyNDcuNjE5IDExOC44MjIgMjQ3LjYxOSAxMTguMjE5VjExMi4xNjlDMjQ3LjYxOSAxMTAuMjEzIDI0NS44IDEwOC44OTYgMjQzLjAxIDEwOC44OTZDMjM5LjgxIDEwOC44OTYgMjM3Ljk3OCAxMTAuMjEzIDIzNy44MDMgMTEyLjcyMlpNMjQ1LjEgMTE2LjkwN0MyNDUuMSAxMTguMTUgMjQzLjgzNCAxMTkuMDIgMjQyLjA5NCAxMTkuMDJDMjQwLjcxNyAxMTkuMDIgMjM5LjkxNiAxMTguMzk5IDIzOS45MTYgMTE3LjQ0MUMyMzkuOTE2IDExNi4zOTEgMjQwLjY0OCAxMTUuNzk3IDI0Mi4zMiAxMTUuNTlDMjQ0LjA3OCAxMTUuMzY1IDI0NC40MDUgMTE1LjM2NSAyNDUuMSAxMTQuOTQ2VjExNi45MDdaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjUyLjAyMSAxMDguMTY0VjEwOS4yMTNIMjUwLjEzM1YxMTEuMTAxSDI1Mi4wMjFWMTIwLjcxSDI1NC41NTNWMTExLjEwMUgyNTYuNzA4VjEwOS4yMTNIMjU0LjU1M1YxMDcuOTI0QzI1NC41NTMgMTA3LjI4NCAyNTQuOTI2IDEwNi44MzggMjU1LjgxOSAxMDYuODM4QzI1Ni4yMjQgMTA2LjgzOCAyNTYuNzA4IDEwNi44ODggMjU2Ljk3NSAxMDYuOTc2VjEwNS4wMDFDMjU2LjU2OSAxMDQuODkgMjU1Ljk3NSAxMDQuODM5IDI1NS4yMTYgMTA0LjgzOUMyNTMuMDcgMTA0LjgzIDI1Mi4wMjEgMTA1LjgxMSAyNTIuMDIxIDEwOC4xNjRaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjY0Ljc0NyAxMTEuMTAxVjEwOS4yMTNIMjYyLjQ1NFYxMDUuNzZIMjU5LjkyMVYxMDkuMjEzSDI1OC4wMTFWMTExLjEwMUgyNTkuOTIxVjExNy43MjdDMjU5LjkyMSAxMjAuMDM4IDI2MC42ODEgMTIwLjgyIDI2My4xMDggMTIwLjgyQzI2My40NjIgMTIwLjgyIDI2My43NDcgMTIwLjgwMiAyNjQuNzU2IDEyMC42ODJWMTE4LjcyNkMyNjQuNjY4IDExOC43NzYgMjY0LjIwMyAxMTguODEzIDI2My43MjkgMTE4LjgxM0MyNjIuNzQ4IDExOC44MTMgMjYyLjQ2MyAxMTguNTY0IDI2Mi40NjMgMTE3LjM3MlYxMTEuMDkySDI2NC43NDdWMTExLjEwMVoiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yNjYuOTEgMTE0Ljk5NkMyNjYuOTEgMTE4LjQ4NiAyNjguOTE4IDEyMS4wMjggMjcyLjUzNiAxMjEuMDI4QzI3NS4wNSAxMjEuMDI4IDI3Ny4yMzcgMTE5LjU4NyAyNzcuNzM5IDExNy4xMTRIMjc1LjMzNkMyNzQuODcxIDExOC40NDkgMjczLjkzMSAxMTkuMDIgMjcyLjUzNiAxMTkuMDJDMjcwLjUyOSAxMTkuMDIgMjY5LjQ0MiAxMTcuNTEgMjY5LjQ0MiAxMTUuNjE4SDI3Ny44OTZDMjc3LjkxOSAxMTUuMzMyIDI3Ny45NDYgMTE1LjAzOCAyNzcuOTQ2IDExNC43NDhDMjc3Ljk0NiAxMTEuNTY2IDI3NS43MjIgMTA4Ljg5NiAyNzIuNDY3IDEwOC44OTZDMjY5LjA0NiAxMDguODk2IDI2Ni45MSAxMTEuNjg2IDI2Ni45MSAxMTQuOTk2Wk0yNzUuMzY4IDExMy45NDZIMjY5LjQ1MkMyNjkuNTQ0IDExMi4yNTcgMjcwLjY4MSAxMTAuOTAzIDI3Mi40NTggMTEwLjkwM0MyNzQuMTggMTEwLjkwMyAyNzUuMjMgMTEyLjM0OSAyNzUuMzY4IDExMy45NDZaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjg5LjAyNCAxMTAuNzA1SDI4OC45ODNDMjg4LjI5MiAxMDkuNTk1IDI4Ni43OTYgMTA4LjkwNSAyODUuMTU3IDEwOC45MDVDMjgyLjMwNyAxMDguOTA1IDI4MC4xNyAxMTEuMDkyIDI4MC4xNyAxMTQuODg2QzI4MC4xNyAxMTguNjkzIDI4Mi4yNjEgMTIxLjAyNyAyODUuNTUzIDEyMS4wMjdDMjg3LjExMyAxMjEuMDI3IDI4OC40MjEgMTIwLjQyNCAyODkuMTEyIDExOS4xNThIMjg5LjE2MlYxMjAuNzI0SDI5MS41NjZWMTA0LjgzOUgyODkuMDMzVjExMC43MDVIMjg5LjAyNFpNMjg1Ljg4OSAxMTkuMDJDMjgzLjkwOSAxMTkuMDIgMjgyLjcwMyAxMTcuMzEyIDI4Mi43MDMgMTE1LjA4NEMyODIuNzAzIDExMi42NDMgMjgzLjg4MSAxMTAuOTAzIDI4NS45MDcgMTEwLjkwM0MyODcuOTMzIDExMC45MDMgMjg5LjExMiAxMTIuNDY0IDI4OS4xMTIgMTE0Ljk1OUMyODkuMTEyIDExNy4yNDMgMjg3LjkxNSAxMTkuMDIgMjg1Ljg4OSAxMTkuMDJaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzA3Ljc0IDEwOS4yMTNIMzA1LjU4NVYxMDcuOTI0QzMwNS41ODUgMTA3LjI4NCAzMDUuOTYyIDEwNi44MzggMzA2Ljg1MSAxMDYuODM4QzMwNy4yNTYgMTA2LjgzOCAzMDcuNzQgMTA2Ljg4OCAzMDguMDA3IDEwNi45NzZWMTA1QzMwNy42MDIgMTA0Ljg5IDMwNy4wMDggMTA0LjgzOSAzMDYuMjQ4IDEwNC44MzlDMzA0LjA5MyAxMDQuODM5IDMwMy4wNDMgMTA1LjgyIDMwMy4wNDMgMTA4LjE3M1YxMDkuMjIySDMwMS4xNTZWMTExLjExSDMwMy4wNDNWMTIwLjcyNEgzMDUuNTc2VjExMS4xMUgzMDcuNzNWMTA5LjIxM0gzMDcuNzRaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzA5LjY2IDExNC45NDZDMzA5LjY2IDExOC41NDYgMzExLjg2NSAxMjEuMDE4IDMxNS40NjUgMTIxLjAxOEMzMTkuMDcgMTIxLjAxOCAzMjEuMjY3IDExOC41MjggMzIxLjI2NyAxMTQuOTQ2QzMyMS4yNjcgMTExLjQyOCAzMTkuMDYxIDEwOC44OTYgMzE1LjQ2NSAxMDguODk2QzMxMS44NTYgMTA4Ljg5NiAzMDkuNjYgMTExLjQzNyAzMDkuNjYgMTE0Ljk0NlpNMzE4LjcyNSAxMTQuOTQ2QzMxOC43MjUgMTE2Ljk0NCAzMTcuNzA4IDExOS4wMiAzMTUuNDUyIDExOS4wMkMzMTMuMjA5IDExOS4wMiAzMTIuMTgzIDExNi45MzUgMzEyLjE4MyAxMTQuOTQ2QzMxMi4xODMgMTEyLjkyIDMxMy4yMjggMTEwLjg5NCAzMTUuNDMzIDExMC44OTRDMzE3LjcyNiAxMTAuOTAzIDMxOC43MjUgMTEyLjkwMSAzMTguNzI1IDExNC45NDZaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMzMwLjA2MSAxMDguODk2QzMyOC43NzIgMTA4Ljg5NiAzMjcuMDU0IDEwOS45NjQgMzI2LjY5NSAxMTEuNDI4SDMyNi42NDlWMTA5LjIwNEgzMjQuMjY0VjEyMC43MDFIMzI2Ljc5NlYxMTUuMTQ0QzMyNi43OTYgMTEyLjkzOCAzMjguMDIxIDExMS4yOTkgMzI5LjkwOSAxMTEuMjk5QzMzMC4yNjggMTExLjI5OSAzMzAuNjIyIDExMS4zMzYgMzMxIDExMS40MDVWMTA4Ljk2NUMzMzAuNjQxIDEwOC44OTYgMzMwLjU1MyAxMDguODk2IDMzMC4wNjEgMTA4Ljg5NloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik0yMTkuNjU4IDgxLjIyMDNDMjM1Ljc4MiA4MS4yMjAzIDI0Ni42MTEgNzAuNzE4MyAyNDYuNjExIDU1LjA5MThDMjQ2LjYxMSAzOS40NyAyMzUuNzczIDI4Ljk2OCAyMTkuNjU4IDI4Ljk2OEMyMDMuNTM5IDI4Ljk2OCAxOTIuNzAxIDM5LjQ3IDE5Mi43MDEgNTUuMDkxOEMxOTIuNzAxIDcwLjcyNzUgMjAzLjUzOSA4MS4yMjAzIDIxOS42NTggODEuMjIwM1pNMjE5LjY1OCA0MS4zNDg1QzIyNS45NzUgNDEuMzQ4NSAyMzIuNzIgNDQuOTU4MiAyMzIuNzIgNTUuMTA1NkMyMzIuNzIgNjMuNDU3NSAyMjcuNTk2IDY4Ljg1ODIgMjE5LjY1OCA2OC44NTgyQzIxMS43MjUgNjguODU4MiAyMDYuNTkyIDYzLjQ1NzUgMjA2LjU5MiA1NS4xMDU2QzIwNi42MDUgNDYuNzQ5MiAyMTEuNzI1IDQxLjM0ODUgMjE5LjY1OCA0MS4zNDg1WiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTMwMy43NjcgODEuMjIwM0MzMTkuODk1IDgxLjIyMDMgMzMwLjcxOSA3MC43MTgzIDMzMC43MTkgNTUuMDkxOEMzMzAuNzE5IDM5LjQ3IDMxOS44ODYgMjguOTY4IDMwMy43NjcgMjguOTY4QzI4Ny42NDggMjguOTY4IDI3Ni44MSAzOS40NyAyNzYuODEgNTUuMDkxOEMyNzYuODEgNzAuNzI3NSAyODcuNjM4IDgxLjIyMDMgMzAzLjc2NyA4MS4yMjAzWk0zMDMuNzY3IDQxLjM0ODVDMzEwLjA4NCA0MS4zNDg1IDMxNi44MjkgNDQuOTU4MiAzMTYuODI5IDU1LjEwNTZDMzE2LjgyOSA2My40NTc1IDMxMS43MDQgNjguODU4MiAzMDMuNzY3IDY4Ljg1ODJDMjk1LjgzNCA2OC44NTgyIDI5MC43MDUgNjMuNDU3NSAyOTAuNzA1IDU1LjEwNTZDMjkwLjcwNSA0Ni43NDkyIDI5NS44MjUgNDEuMzQ4NSAzMDMuNzY3IDQxLjM0ODVaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMTA0LjM5OCA4MS4yMjAzQzExOC45MjQgODEuMjIwMyAxMjkuMTUgNzIuNjkzNSAxMzEuMDM4IDU5LjU5NDdIMTE5LjM0OEMxMTcuOTQ0IDU5LjU5NDcgMTE2LjcxOSA2MC40NjQ5IDExNi4xMzQgNjEuNzQ5NUMxMTQuMTI3IDY2LjE5NyAxMDkuOTU2IDY4Ljg0OSAxMDQuMzk4IDY4Ljg0OUM5Ni40NyA2OC44NDkgOTEuMzM2NCA2My40NDg0IDkxLjMzNjQgNTUuMDkxOUM5MS4zMzY0IDQ2Ljc0IDk2LjQ2MDggNDEuMzM5NCAxMDQuMzk4IDQxLjMzOTRDMTA5LjAwNyA0MS4zMzk0IDExMy44MzIgNDMuMjc3NyAxMTYuMTE2IDQ4LjI1MDJDMTE2LjcwMSA0OS41MjU1IDExNy45MTYgNTAuMzk1NyAxMTkuMzIgNTAuMzk1N0gxMzEuMDFDMTI5LjA0OSAzNy4zOTM2IDExOC44NTUgMjguOTU4OSAxMDQuMzk4IDI4Ljk1ODlDODguMjcwMSAyOC45NTg5IDc3LjQ0NTggMzkuNDYwOSA3Ny40NDU4IDU1LjA4MjdDNzcuNDQ1OCA3MC43Mjc1IDg4LjI3MDEgODEuMjIwMyAxMDQuMzk4IDgxLjIyMDNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMTczLjY5NSA2MS43NDk1QzE3MS42ODggNjYuMTk3IDE2Ny41MTcgNjguODQ5IDE2MS45NTkgNjguODQ5QzE1NC4wMjYgNjguODQ5IDE0OC44OTcgNjMuNDQ4NCAxNDguODk3IDU1LjA5MTlDMTQ4Ljg5NyA0Ni43NCAxNTQuMDE3IDQxLjMzOTQgMTYxLjk1OSA0MS4zMzk0QzE2Ni41NjggNDEuMzM5NCAxNzEuMzkzIDQzLjI3NzcgMTczLjY3NyA0OC4yNTAyQzE3NC4yNjIgNDkuNTI1NSAxNzUuNDc3IDUwLjM5NTcgMTc2Ljg4MSA1MC4zOTU3SDE4OC41NjdDMTg2LjYxIDM3LjM5MzYgMTc2LjQxNiAyOC45NTg5IDE2MS45NTkgMjguOTU4OUMxNDUuODMxIDI4Ljk1ODkgMTM1LjAwMiAzOS40NjA5IDEzNS4wMDIgNTUuMDgyN0MxMzUuMDAyIDcwLjcwOTEgMTQ1Ljg0IDgxLjIwNjUgMTYxLjk1OSA4MS4yMDY1QzE3Ni40ODUgODEuMjA2NSAxODYuNzExIDcyLjY4NDMgMTg4LjU5OSA1OS41ODA5SDE3Ni45MDlDMTc1LjQ5NSA1OS41OTQ3IDE3NC4yNzEgNjAuNDY0OSAxNzMuNjk1IDYxLjc0OTVaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNNTkuMTU4NCAzMC4zNzIySDcyLjQ5MlY4MS4wMDg0SDU5LjE1ODRWMzAuMzcyMloiIGZpbGw9ImJsYWNrIi8+CjxwYXRoIGQ9Ik02NS45NDQ5IDI4LjI1OUM3MC4zMTQyIDI4LjI1OSA3My4yNTE3IDI1LjQwOSA3My4yNTE3IDIxLjE3NzhDNzMuMjUxNyAxNi45NDY2IDcwLjMxNDIgMTQuMDk2NyA2NS45NDQ5IDE0LjA5NjdDNjEuNTc1NiAxNC4wOTY3IDU4LjYzODIgMTYuOTQ2NiA1OC42MzgyIDIxLjE3NzhDNTguNjM4MiAyNS40MDkgNjEuNTc1NiAyOC4yNTkgNjUuOTQ0OSAyOC4yNTlaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMjY2LjQyNyA4MS4yMjAzQzI3MS4xMzIgODEuMjIwMyAyNzUuMTc5IDgwLjQ3OSAyNzUuMTc5IDgwLjQ3OVY2OC42NTFDMjc1LjE3OSA2OC42NTEgMjcyLjc4NSA2OC44ODU4IDI3MS45ODQgNjguOTM2NUMyNjguNjE0IDY5LjE1MjkgMjY1LjQ5NyA2OS4zMTQgMjY1LjQ5NyA2NS45M1YxNEgyNTEuNTc0VjY2LjkzODNDMjUxLjU3NCA3Ni4yNDMyIDI1Ny45NjQgODEuMjIwMyAyNjYuNDI3IDgxLjIyMDNaIiBmaWxsPSJibGFjayIvPgo8cGF0aCBkPSJNMTA5LjUxNCA4OS4xNDg0QzkzLjQ2MzcgODkuMTQ4NCA4Mi42NzYzIDk5LjU5OTggODIuNjc2MyAxMTUuMTUzQzgyLjY3NjMgMTMwLjcxIDkzLjQ2MzcgMTQxLjE2MSAxMDkuNTE0IDE0MS4xNjFDMTIxLjk1OSAxNDEuMTYxIDEzMS4yNDUgMTM0Ljg3MiAxMzQuNzc3IDEyNC43ODRIMTIyLjMyN0MxMjAuNzY2IDEyNC43ODQgMTE5LjIxIDEyNS4yNTkgMTE4LjAzNiAxMjYuMjY3QzExNi4wNjUgMTI3Ljk2MSAxMTMuNDA5IDEyOC44NSAxMDkuNTE0IDEyOC44NUMxMDMuMzIxIDEyOC44NSA5OC40MjcgMTI1LjUzOSA5Ni43ODMzIDEyMC4xMDdMMTM1LjU3OCAxMjAuMDk3QzEzNS44MzUgMTE4LjUxOCAxMzUuOTc0IDExNi44NzQgMTM1Ljk3NCAxMTUuMTY2QzEzNS45NjQgOTkuNTk5OCAxMjUuNTU5IDg5LjE0ODQgMTA5LjUxNCA4OS4xNDg0Wk05Ni45MTIyIDEwOS43NzVDOTguNjYxOCAxMDQuNjA0IDEwMy40NzggMTAxLjQ2OSAxMDkuNTE0IDEwMS40NjlDMTE0LjUxNCAxMDEuNDY5IDEyMC4wOCAxMDMuNzYyIDEyMi4wMTkgMTA5Ljc3NUg5Ni45MTIyWiIgZmlsbD0iYmxhY2siLz4KPHBhdGggZD0iTTU4LjI2MDYgOTAuMjM1MUM1Mi4xNDE3IDkwLjIzNTEgNDYuMzQ1MSA5Mi4zMDI0IDQyLjM5OTQgOTcuNjYxNkMzOC45MDk1IDkyLjQ0OTcgMzIuOTU2MyA5MC4yMzUxIDI2LjExNDYgOTAuMjM1MUMyMS4wOTE1IDkwLjIzNTEgMTYuMjg0OCA5MS42MzAyIDEyLjUzNyA5NS4wOTI1Vjc2LjAyNjhDMTUuODAxNCA3OC42MjgxIDIwLjU0ODIgODEuMzU4NCAyNy41MjgxIDgxLjM1ODRDNDMuNzQzOCA4MS4zNTg0IDU0LjIyNzQgNzEuMTc0IDU0LjIyNzQgNTUuNDAwM0M1NC4yMjc0IDM5LjY4NjQgNDMuMzI5NCAyOS4xMjkyIDI3LjExMzcgMjkuMTI5MkMyMS41OTMzIDI5LjEyOTIgMTYuNjkgMzAuMzUzOCAxMi42MjQ1IDMyLjU4NjlDMTIuNjI0NSAzMS45ODM3IDEyLjYyNDUgMzEuMzcxNCAxMi42MjQ1IDMwLjc1OUM4LjIwNDU1IDMwLjc1OSA0LjEyMDY5IDMwLjc1OSAwLjA5NjY4NjYgMzAuNzU5QzAuMDk2Njg2NiAzOC4yNDUzIDAuMDk2Njg2NiA0NS42MzAzIDAuMDk2Njg2NiA1Mi45Nzg1QzAuMDM2ODMzMyA1My43NzA0IDAgNTQuNTcxNiAwIDU1LjM5MTFWMTQxLjE4SDEzLjUxNzdWMTEwLjQ0N0MxMy42NDY2IDEwNC44ODEgMTcuMjc0NyAxMDIuMDEyIDIzLjU1NDcgMTAyLjAxMkMyNy40NjgyIDEwMi4wMTIgMzIuMTE4NCAxMDMuNzcxIDMyLjExODQgMTEwLjM5N1YxNDEuMThINDUuNjkxM1YxMTAuMzk3QzQ1LjY5MTMgMTEwLjIxMiA0NS42ODIxIDExMC4wMzMgNDUuNjgyMSAxMDkuODUzQzQ2LjA1MDUgMTA0LjY3NCA0OS42MzcxIDEwMi4wMTIgNTUuNjkxNSAxMDIuMDEyQzU5LjYwNSAxMDIuMDEyIDY0LjI1NTIgMTAzLjc3MSA2NC4yNTUyIDExMC4zOTdWMTQxLjE4SDc3LjgyODFWMTEwLjM5N0M3Ny44MzczIDk1LjkwMjggNjkuMTk1NCA5MC4yMzUxIDU4LjI2MDYgOTAuMjM1MVpNMjYuNjM5NSA0MS41NjQ5QzM0LjkwMzkgNDEuNTY0OSA0MC4yNTM5IDQ2Ljk5MzIgNDAuMjUzOSA1NS40MDAzQzQwLjI1MzkgNjMuODA3NCAzNC45MTMxIDY5LjIzNTcgMjYuNjM5NSA2OS4yMzU3QzIwLjA1MSA2OS4yMzU3IDE0LjI1OSA2NC43MzI5IDEzLjE1ODYgNTguNzYxM0MxMy4wNjE5IDU4LjI1OTUgMTMuMDIwNSA1NS42NzY1IDEzLjAyMDUgNTUuNDAwM0MxMy4wMzQzIDQ1LjIwNjggMjAuMDY0OCA0MS41NjQ5IDI2LjYzOTUgNDEuNTY0OVoiIGZpbGw9ImJsYWNrIi8+Cjwvc3ZnPgo=\" width=\"331\" height=\"160\" alt=\"Piccolo Me\"></a><nav><a href=\"#\">Mixolos</a><a href=\"#\">Kitchen</a><a href=\"#\">Coffee</a><a href=\"#\">Stores</a></nav></header>",
+      "css": ".ds-mast{height:69px;display:flex;align-items:center;gap:32px;padding:0 24px;background:#fff;color:#111;border-bottom:3px solid #FFC845}.ds-logo{display:inline-flex;flex:none}.ds-logo img{height:40px;width:auto}.ds-mast nav{display:flex;gap:28px;margin-left:auto}.ds-mast nav a{font:600 15px/1 Archivo,system-ui,sans-serif;color:#111;text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s cubic-bezier(.16,1,.3,1)}.ds-mast nav a:hover{background-size:100% 1.5px}.ds-mast nav a:focus-visible{outline:2px solid #111;outline-offset:3px}"
+    },
+    {
+      "name": "Hero Controls",
+      "kind": "custom",
+      "refersTo": "hero-dot",
+      "description": "Pause/play square and three labelled scene dots whose 2px segment fills in ink over each 10s scene.",
+      "html": "<div class=\"ds-hctl\"><button class=\"ds-play\" aria-label=\"Pause the showcase\"><svg viewBox=\"0 0 16 16\" aria-hidden=\"true\"><rect x=\"3\" y=\"2\" width=\"3.5\" height=\"12\" rx=\"1\"/><rect x=\"9.5\" y=\"2\" width=\"3.5\" height=\"12\" rx=\"1\"/></svg></button><button class=\"ds-dot\" aria-current=\"true\"><span>Mixolos</span><span class=\"seg\"><i style=\"transform:scaleX(.6)\"></i></span></button><button class=\"ds-dot\"><span>The meal</span><span class=\"seg\"><i></i></span></button><button class=\"ds-dot\"><span>Coffee</span><span class=\"seg\"><i></i></span></button></div>",
+      "css": ".ds-hctl{display:flex;align-items:center;gap:18px;border-top:1px solid rgba(17,17,17,.14);padding:12px 0}.ds-play{width:36px;height:36px;display:grid;place-items:center;border:1px solid #111;border-radius:4px;background:transparent;color:#111;cursor:pointer;transition:background .2s,color .2s}.ds-play svg{width:14px;height:14px;fill:currentColor}.ds-play:hover{background:#111;color:#FFC845}.ds-play:focus-visible,.ds-dot:focus-visible{outline:2px solid #111;outline-offset:3px}.ds-dot{background:none;border:0;padding:4px 0;display:grid;gap:7px;min-width:104px;text-align:left;color:#57534b;cursor:pointer;font:600 13px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;transition:color .25s}.ds-dot:hover,.ds-dot[aria-current=\"true\"]{color:#111}.ds-dot .seg{display:block;height:2px;background:rgba(17,17,17,.14);position:relative;overflow:hidden}.ds-dot .seg i{position:absolute;inset:0;background:#111;transform-origin:left;transform:scaleX(0)}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "chip",
+      "refersTo": "tab",
+      "description": "Text tabs; selected turns ink with a 3px yellow underline.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button class=\"ds-tab\" role=\"tab\" aria-selected=\"true\">Blue Dream</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Cherry Kiss</button><button class=\"ds-tab\" role=\"tab\" aria-selected=\"false\">Citrus Blast</button></div>",
+      "css": ".ds-tabs{display:flex;gap:28px}.ds-tab{background:none;border:0;padding:8px 0;border-bottom:3px solid transparent;font:700 15px/1 Archivo,system-ui,sans-serif;color:#57534b;cursor:pointer;transition:border-color .3s,color .3s}.ds-tab:hover{color:#111}.ds-tab[aria-selected=\"true\"]{color:#111;border-bottom-color:#FFC845}.ds-tab:focus-visible{outline:2px solid #111;outline-offset:3px}"
+    },
+    {
+      "name": "Price Row with Mark",
+      "kind": "custom",
+      "refersTo": "price",
+      "description": "Signature unit: hairline, code and meta left, display price with superscript cents and the yellow mark right.",
+      "html": "<div class=\"ds-prow\"><span class=\"ds-lbl\">LN-01 · 2680 kJ</span><span class=\"ds-price ds-mark\" aria-label=\"$14.90\"><span class=\"c\" aria-hidden=\"true\">$</span><span aria-hidden=\"true\">14</span><sup aria-hidden=\"true\">90</sup></span></div>",
+      "css": ".ds-prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid rgba(17,17,17,.14);padding:14px 0 0;color:#111;max-width:420px}.ds-lbl{font:600 13px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:#57534b}.ds-price{font-family:'Big Shoulders Display','Archivo Narrow',sans-serif;font-weight:800;font-size:36px;line-height:1;display:inline-flex;align-items:flex-start;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}.ds-price .c,.ds-price sup{font-size:.52em;line-height:1;margin-top:.07em}.ds-price .c{margin-right:.04em}.ds-price sup{vertical-align:0;margin-left:.04em}.ds-mark{background:linear-gradient(transparent 60%,#FFC845 60%,#FFC845 90%,transparent 90%);padding:0 .08em}"
+    },
+    {
+      "name": "Photo Tile",
+      "kind": "card",
+      "refersTo": "photo",
+      "description": "Instagram wall tile: 4:5 frame, 4px corners, hover scale and View post tag.",
+      "html": "<a class=\"ds-ig\" href=\"#\"><img src=\"data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 4 5%22%3E%3Crect width=%224%22 height=%225%22 fill=%22%23ece9e2%22/%3E%3C/svg%3E\" alt=\"\"><span class=\"tag\">View post</span></a>",
+      "css": ".ds-ig{display:block;position:relative;width:200px;aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:#ece9e2}.ds-ig img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.16,1,.3,1)}.ds-ig:hover img,.ds-ig:focus-visible img{transform:scale(1.05)}.ds-ig .tag{position:absolute;left:10px;bottom:10px;background:#fff;color:#111;border-radius:4px;padding:5px 8px;font:600 13px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .4s cubic-bezier(.16,1,.3,1)}.ds-ig:hover .tag,.ds-ig:focus-visible .tag{opacity:1;transform:none}.ds-ig:focus-visible{outline:2px solid #111;outline-offset:3px}"
+    },
+    {
+      "name": "Ticker",
+      "kind": "custom",
+      "refersTo": "ticker",
+      "description": "The one yellow band: brand phrases in Display M between ink rules.",
+      "html": "<div class=\"ds-ticker\"><span>Get Piccolo'd</span><i>·</i><span>Crafted for the everyday</span><i>·</i><span>The best part of the AM is PM</span></div>",
+      "css": ".ds-ticker{display:flex;white-space:nowrap;overflow:hidden;background:#FFC845;color:#111;border-block:1px solid #111;padding:14px 0}.ds-ticker span,.ds-ticker i{font:800 28px/1 'Big Shoulders Display','Archivo Narrow',sans-serif;font-style:normal;text-transform:uppercase;letter-spacing:.02em;padding-right:28px}"
+    },
+    {
+      "name": "Folio",
+      "kind": "custom",
+      "refersTo": "folio",
+      "description": "Closing rule of every spread.",
+      "html": "<div class=\"ds-folio\"><span>Piccolo Me · Coffee</span><span>06</span></div>",
+      "css": ".ds-folio{display:flex;justify-content:space-between;gap:16px;padding-top:14px;border-top:1px solid rgba(17,17,17,.14);font:600 13px/1.3 Archivo,system-ui,sans-serif;letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums;color:#57534b}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Living Catalogue",
+    "overview": "Piccolo Me's seasonal catalogue, with the café's life running through it. Art-directed product spreads (cut-out drinks and plates on white paper or ink, prices set as type, hairline rules and numbered folios) alternate with real photographs of the stores, the team, the food and the Instagram feed. The catalogue supplies the order and the structure. The photography supplies the colour, the people and the warmth.\n\nGrounds are white paper and ink. Piccolo Me yellow is the brand accent, used on about a tenth of the surface: the primary button label, the yellow button on ink, the masthead rule, price marks, active and progress states, ink-spread prices and years, and one moving ticker band. Nothing else is tinted. Life comes from photography and motion: an animated hero showcase that turns through three scenes with ingredients floating around the products, a two-row photo reel that drifts and speeds up with scrolling, and a pinned kitchen spread where scrolling slides each plate up and away and brings the next one up from below. Other product spreads (the Mixolos, the Piccologato) are deliberately still, so the moving ones stand out.\n\nThe world refuses the banner-and-cards café site, the flat photo-less product page, and discount-flyer devices (starbursts, handwriting, stamps, coupons, halftone). The user also rejected a drenched yellow treatment of this catalogue as \"too yellow\".",
+    "keyCharacteristics": [
+      "White paper and ink grounds; yellow as an accent of about 10%, never a spread ground.",
+      "Two image families with separate jobs: AI-generated product cutouts for objects that get taken apart or animated, and Piccolo Me's own photographs for places, people and moments.",
+      "One condensed display face in three disciplined sizes, all uppercase.",
+      "Prices as type: display figures with superscript cents, tabular and lining, with a yellow mark under featured prices.",
+      "Hairline rules and numbered folios carry the catalogue structure.",
+      "One solid button and one underlined arrow link.",
+      "The official Piccolo Me logo, never a typeset stand-in.",
+      "Motion signatures (hero showcase, scroll-driven kitchen, photo reel), expo or quart ease-out, no bounce; the other product spreads stay still."
+    ],
+    "rules": [
+      {
+        "name": "The Accent Tenth Rule",
+        "body": "Yellow covers about a tenth of any viewport. It marks actions, prices, state and the brand rule, and is never used as a spread or panel ground. The ticker band is the only full-width yellow surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Photography Carries the Colour Rule",
+        "body": "The UI adds no hues other than yellow. Every other colour on the page comes from photographs and cutouts.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Sizes Rule",
+        "body": "Display type has three sizes (XL, L, M) plus prices. A new display size replaces one of them; it does not join them. The ledger years (44 to 72px) are the one sanctioned use of Display L-scale figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Price Is Type Rule",
+        "body": "A price is set in the display face with superscript cents and an accessible label (`aria-label=\"$9.50\"`). Featured prices on paper carry the yellow mark, a bar from 60% to 90% of the line height behind the numerals. On ink, prices are set in yellow with no bar. A price is never a burst, a sticker or part of an image.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Text Rule",
+        "body": "Menu names, ingredients and prices are always live text, never baked into an image. Photos with text baked in are not used.",
+        "section": "typography"
+      },
+      {
+        "name": "The Lit Object Rule",
+        "body": "Cutouts get `drop-shadow` filters, never boxes. Photographs get no shadow. The only UI shadow is the soft ambient lift on a panel floating over a photo; hard or offset shadows are never used.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Brand Logo Rule",
+        "body": "Only the official logo files are used: never retype, redraw, recolour beyond the supplied black, yellow and white files, stretch, outline or add effects to the wordmark. Black goes on paper; yellow (or white) goes on ink.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "Do ground spreads in white paper or ink and alternate them; keep yellow to about a tenth of the surface.",
+      "Do use the AI-generated cutouts (assets/web) for products and ingredients shown as objects, each with its prompt sidecar, and disclose them as AI-generated in the footer. The liquid cutouts (stream-blue, stream-cherry, stream-gold, stream-lime, espresso-splash) exist in assets/web but are unused in the current build.",
+      "Do use only the official logo files (assets/brand), black on paper and yellow on ink.",
+      "Do use Piccolo Me's own photography (assets/photos/web) for stores, team, food and the feed, each with its origin sidecar, and only the photos listed as usable in mockups/BUILD-KIT.md.",
+      "Do caption people by place or moment (\"Behind the machine\"), never by name.",
+      "Do set every price as display type with superscript cents and an accessible label.",
+      "Do close every spread with a folio, and put rows of data in ruled lists.",
+      "Do use only the primary button and the arrow text link for actions; \"Start your order\" is always one tap away.",
+      "Do carry \"Contains caffeine. Not recommended for children.\" wherever a Mixolo is featured.",
+      "Do give every scroll-driven or auto-playing moment a reduced-motion version that keeps every dish, scene and photo visible, and give auto-play a visible pause control."
+    ],
+    "donts": [
+      "Don't use yellow as a section or panel ground, or flood a spread with it.",
+      "Don't name people in photographs; their identities are unconfirmed.",
+      "Don't use photos with text baked in (banner-meal, banner-mixolos, banner-supertee) or posts showing dated promo prices (ig-2026-10-05, ig-2026-11-22-reel).",
+      "Don't pass an AI cutout off as a photograph of a real store, or use a real photo as a cutout.",
+      "Don't retype, redraw, recolour or add effects to the logo.",
+      "Don't use flyer devices: starbursts, handwriting, stamps, coupons, halftone, or products resting tilted.",
+      "Don't add shadows to photographs or UI, apart from the one panel floating over a photo.",
+      "Don't add a second button style, pill shapes or radii beyond 4px.",
+      "Don't add a fourth display size, or set display type in mixed case (the @piccolome handle excepted).",
+      "Don't put small uppercase kickers above headlines. Label type is for codes, folios, counters, column heads and tags."
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+# Full-resolution generation sources (the site uses the optimised WebP files in assets/web)
+assets/cutouts/*.png
+# Raw downloads (the site uses assets/photos/web and assets/brand)
+assets/photos/raw/
+assets/brand/raw/
+# Review screenshots and local tooling state
+.impeccable/review/
+.impeccable/questions/
+.impeccable/config.local.json
+.claude/settings.local.json
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store

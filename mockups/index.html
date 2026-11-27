@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piccolo Me: three home page mockups</title>
+<style>
+  :root { --y:#FFC845; --k:#111; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; background:var(--y); color:var(--k);
+         font: 500 17px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; display:grid; place-items:center; padding:40px 20px; }
+  main { width:min(880px,100%); }
+  h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height:1; letter-spacing:-0.03em; margin:0 0 8px; }
+  p.lede { margin:0 0 32px; max-width:60ch; }
+  ol { list-style:none; padding:0; margin:0; display:grid; gap:2px; }
+  a { display:grid; grid-template-columns: 3.2rem 1fr auto; gap:16px; align-items:baseline; padding:20px 22px;
+      background:var(--k); color:#fff; text-decoration:none; transition: background .2s, color .2s; }
+  a:hover, a:focus-visible { background:#000; color:var(--y); outline:none; }
+  b { font-size:2rem; line-height:1; color:var(--y); }
+  strong { font-size:1.25rem; display:block; }
+  span.d { color:#cfcfcf; font-size:.95rem; }
+  span.go { font-weight:700; }
+  ::selection { background:var(--k); color:var(--y); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Piccolo Me home page: three directions</h1>
+  <p class="lede">Each one is a full, animated home page built from the real menu. Pick the one to take forward.</p>
+  <ol>
+    <li><a href="a-shopfront/"><b>A</b><div><strong>Signwritten Shopfront</strong><span class="d">The page is the shop at opening time: shutter up, window turntable, door push plate.</span></div><span class="go">Open</span></a></li>
+    <li><a href="b-catalogue/"><b>B</b><div><strong>This Week's Catalogue</strong><span class="d">Cutouts on drenched yellow, price bursts, coupon cut lines.</span></div><span class="go">Open</span></a></li>
+    <li><a href="c-build/"><b>C</b><div><strong>Build Instructions</strong><span class="d">Every item is a build: parts lists, exploded views, scroll to assemble.</span></div><span class="go">Open</span></a></li>
+  </ol>
+</main>
+</body>
+</html>

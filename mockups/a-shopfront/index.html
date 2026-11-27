@@ -1,0 +1,1318 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piccolo Me · Serious coffee & cheeky food</title>
+<meta name="description" content="Piccolo Me: serious coffee, craveable food and Mixolos, family owned since 2012. Order ahead and skip the queue.">
+<meta name="theme-color" content="#0E0D0B">
+<script>
+  document.documentElement.classList.add('js');
+  // Failsafe: never leave the shutter down if scripts fail.
+  setTimeout(function () { if (!window.__shopOpen) { var s = document.querySelector('.shutter'); if (s) s.remove(); } }, 3200);
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800;900&family=Ultra&family=Yellowtail&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../../assets/web/mixolo-blue-dream.webp">
+<style>
+:root{
+  --enamel:#0E0D0B; --enamel-2:#16140F; --wall:#090807;
+  --glass:#0B1113; --glass-2:#060809;
+  --yellow:#FFC845; --yellow-deep:#F2B300; --shade:#9A6A00; --shade-2:#3F2B00;
+  --gold:#D4A64A; --gold-line:#6E5218;
+  --red:#C8102E; --red-bright:#F04A5E; --red-on-yellow:#A50E27;
+  --ink:#F4EFE6; --ink-dim:#C8C0B2; --ink-on-yellow:#15100A;
+  --oak:#2E1F12;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+  --fascia-h:96px; --tile-h:52px;
+}
+*{box-sizing:border-box}
+html{scrollbar-color:var(--yellow) #000;scrollbar-width:thin;-webkit-text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped{overflow:hidden}
+body{margin:0;background:var(--wall);color:var(--ink);font-family:Figtree,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+::selection{background:var(--yellow);color:#000}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:#000}
+::-webkit-scrollbar-thumb{background:var(--yellow);border-radius:10px;border:3px solid #000}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:6px}
+input{caret-color:var(--yellow)}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button{font:inherit;color:inherit}
+p{margin:0}
+.sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px}
+.skip{position:absolute;left:12px;top:-80px;z-index:300;background:var(--yellow);color:#000;padding:10px 16px;font-weight:800;border-radius:8px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* ---------- signwriting ---------- */
+.sign{font-family:Ultra,Georgia,serif;font-weight:400;color:var(--yellow);line-height:1.04;letter-spacing:.005em;margin:0;text-wrap:balance;
+  text-shadow:1px 1px 0 var(--shade),2px 2px 0 var(--shade),3px 3px 0 var(--shade),4px 4px 0 var(--shade-2),5px 5px 0 var(--shade-2),7px 10px 16px rgba(0,0,0,.55)}
+.script{font-family:Yellowtail,cursive;font-weight:400}
+h2.sign{font-size:clamp(2.1rem,4.4vw,4.3rem)}
+.lead{font-size:clamp(17px,1.25vw,19px);color:var(--ink-dim);max-width:52ch}
+
+/* enamel controls */
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--yellow);color:var(--ink-on-yellow);font-weight:900;font-size:16px;letter-spacing:.01em;padding:14px 22px 14px 24px;border-radius:999px;text-decoration:none;border:2px solid #000;
+  box-shadow:0 10px 22px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .25s var(--ease-out),background-color .2s}
+.btn:hover,.btn:focus-visible{background:var(--gold);transform:translateY(-2px)}
+.btn svg{width:18px;height:18px}
+.btn--ghost{background:transparent;color:var(--yellow);border-color:var(--yellow);box-shadow:none}
+.btn--ghost:hover,.btn--ghost:focus-visible{background:transparent;color:var(--gold);border-color:var(--gold)}
+.knob{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;cursor:pointer;border:3px solid #000;
+  background:radial-gradient(circle at 34% 30%,#FFE6A0 0,#FFC845 42%,#D99E00 100%);color:#000;
+  box-shadow:0 8px 16px rgba(0,0,0,.5);transition:transform .2s var(--ease-out),background .2s}
+.knob:hover{transform:translateY(-2px)}
+.knob:active{transform:scale(.94)}
+.knob svg{width:22px;height:22px}
+.knob:hover,.knob:focus-visible{background:radial-gradient(circle at 34% 30%,#F4D898 0,var(--gold) 45%,#9B7426 100%)}
+.tab{appearance:none;border:2px solid var(--yellow);background:transparent;color:var(--yellow);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{border-color:var(--gold);color:var(--gold)}
+.tab[aria-selected="true"]{background:var(--gold);border-color:var(--gold);color:#1B1305}
+.disc{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--red);color:#fff;font:400 14px/1 Ultra,serif;box-shadow:0 0 0 2px #000,0 0 0 4px var(--yellow),0 6px 10px rgba(0,0,0,.5)}
+
+/* odometer */
+.odo{display:inline-flex;align-items:flex-start;line-height:1.1;white-space:nowrap}
+.odo-slot{display:inline-block;height:1.1em;overflow:hidden;width:var(--dw,.66em);text-align:center}
+.odo-slot.odo-lead{transition:width .5s var(--ease-out)}
+.odo-slot.odo-lead.blank{width:0}
+.tag-price .odo,.price-sign .odo{--dw:.8em}
+.odo-strip{display:block}
+.odo-strip span{display:block;height:1.1em}
+.odo-dot{width:.28em;text-align:center}
+
+/* ---------- shutter ---------- */
+.shutter{display:none;position:fixed;inset:0;z-index:250;cursor:pointer;
+  background:
+    linear-gradient(180deg,rgba(0,0,0,.35),transparent 18%,transparent 82%,rgba(0,0,0,.45)),
+    repeating-linear-gradient(180deg,#9AA0A6 0 5px,#C6CACE 5px 9px,#7C8288 9px 15px,#5C6166 15px 17px)}
+.js .shutter{display:block}
+.shutter::after{content:"";position:absolute;left:0;right:0;bottom:0;height:46px;background:linear-gradient(#3b3e42,#1d1f21);border-top:3px solid #6d7176}
+.shutter-mark{position:absolute;left:50%;top:46%;translate:-50% -50%;text-align:center}
+.shutter-mark .wm{font-size:clamp(70px,11vw,150px);color:#111}
+.shutter-mark p{font-family:Yellowtail,cursive;font-size:clamp(26px,3vw,40px);color:#1a1a1a;margin-top:8px}
+.shutter-skip{position:absolute;left:50%;bottom:64px;translate:-50% 0;font-weight:800;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#1a1a1a}
+
+/* ---------- wordmark (set in type; swap for brand files) ---------- */
+.wm{display:inline-grid;grid-template-columns:auto auto;align-items:end;column-gap:.14em;font-weight:900;letter-spacing:-.065em;line-height:.74;text-decoration:none;color:var(--yellow)}
+.wm b{grid-column:1/3;font-weight:900}
+.wm i{font-style:normal}
+.wm small{font-size:.2em;letter-spacing:0;line-height:1.12;font-weight:700;padding-bottom:.08em;white-space:nowrap}
+
+/* ---------- fascia ---------- */
+.fascia{position:relative;z-index:40;height:var(--fascia-h);background:var(--enamel);display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 clamp(22px,3.2vw,52px);border-bottom:6px solid #000}
+.fascia::before{content:"";position:absolute;inset:10px;border:1.5px solid rgba(255,200,69,.5);border-radius:6px;pointer-events:none}
+.fascia::after{content:"";position:absolute;inset:16px;border:1px solid rgba(255,200,69,.18);border-radius:3px;pointer-events:none}
+.fascia .wm{font-size:46px;position:relative;z-index:1}
+.nav{display:flex;align-items:center;gap:clamp(16px,2.2vw,34px);position:relative;z-index:1}
+.nav a{position:relative;color:var(--yellow);text-decoration:none;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;padding:8px 0;transition:color .2s}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:1px;height:3px;border-radius:2px;background:url(../../assets/web/gold-leaf.webp) center/180px;transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease-out)}
+.nav a:hover,.nav a:focus-visible{color:var(--gold)}
+.nav a:hover::after,.nav a:focus-visible::after{transform:scaleX(1)}
+.nav .nav-app::after{display:none}
+.nav .nav-app{border:2px solid var(--yellow);padding:8px 14px;border-radius:999px;background:none}
+.nav .nav-app:hover,.nav .nav-app:focus-visible{border-color:var(--gold)}
+.fascia-order{display:none;position:relative;z-index:1;margin-left:auto;align-items:center;gap:6px;background:var(--yellow);color:#000;text-decoration:none;border:2px solid #000;border-radius:999px;padding:8px 12px;font-weight:900;font-size:11px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;box-shadow:0 0 0 1.5px var(--yellow)}
+.fascia-order:hover,.fascia-order:focus-visible{background:var(--gold);box-shadow:0 0 0 1.5px var(--gold)}
+.nav-toggle{display:none;position:relative;z-index:1;appearance:none;background:none;border:2px solid var(--yellow);color:var(--yellow);border-radius:999px;padding:8px 14px;font-weight:800;font-size:12px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+
+/* ---------- shopfront ---------- */
+.shop{position:relative;display:grid;grid-template-columns:minmax(0,2.05fr) minmax(0,1fr);gap:clamp(14px,1.8vw,26px);
+  height:calc(100svh - var(--fascia-h) - var(--tile-h));min-height:600px;max-height:1000px;padding:clamp(12px,1.4vw,20px) clamp(14px,2vw,30px) 0;
+  background:linear-gradient(90deg,#0c0b09,#11100c 50%,#0c0b09)}
+/* the window is a size container: the drink is as tall as the arch allows (it rises into the curve, never into the letters) */
+.window{position:relative;overflow:hidden;border-radius:10px 10px 0 0;isolation:isolate;container-type:size;
+  --drink-h:min(62svh,580px,calc((95cqh - 9.4cqw - 16px) / 1.185));
+  --D:calc(var(--drink-h) * .66);
+  background:
+    radial-gradient(40% 50% at 50% 72%,var(--glow,rgba(40,170,230,.30)),transparent 72%),
+    radial-gradient(120% 90% at 50% 100%,#16201F 0%,var(--glass) 55%,var(--glass-2) 100%);
+  box-shadow:inset 0 0 0 10px #040403,inset 0 0 0 12px rgba(255,200,69,.6),inset 0 0 0 22px #040403,inset 0 0 0 23px rgba(255,200,69,.2),inset 0 40px 70px rgba(0,0,0,.55)}
+.window::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;
+  background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.055) 36%,rgba(255,255,255,.018) 42%,transparent 47%,transparent 64%,rgba(255,255,255,.03) 68%,transparent 71%)}
+.window-floor{position:absolute;left:23px;right:23px;bottom:0;height:15%;z-index:0;background:linear-gradient(#141B1C,#0A0E0F);border-top:1px solid rgba(255,255,255,.06)}
+.arc{position:absolute;left:6%;width:88%;top:3cqh;z-index:7;pointer-events:none}
+.arc svg{width:100%;height:auto;overflow:visible}
+.arc .t-main{font-family:Ultra,serif;font-size:66px;fill:url(#goldLeaf);stroke:#2A1C00;stroke-width:3.5;paint-order:stroke;stroke-linejoin:round}
+.arc .t-shade{font-family:Ultra,serif;font-size:66px;fill:var(--shade-2)}
+.arc .t-script{font-family:Yellowtail,cursive;font-size:62px;fill:var(--ink)}
+.arc .t-script-shade{font-family:Yellowtail,cursive;font-size:62px;fill:#000}
+.arc .t-mob{display:none}
+.glass-script{position:absolute;left:5%;bottom:10cqh;z-index:7;width:calc(50% - var(--D) / 2 - 7%);margin:0;pointer-events:none;
+  font-family:Yellowtail,cursive;font-size:clamp(30px,4.2cqw,54px);line-height:1;color:var(--ink);text-align:center;text-wrap:balance;rotate:-6deg;text-shadow:3px 3px 0 #000}
+
+.turntable{position:absolute;left:50%;bottom:1.5cqh;translate:-50% 0;z-index:4;display:flex;flex-direction:column;align-items:center}
+.tt-stage{position:relative;z-index:2;height:var(--drink-h);width:calc(var(--drink-h)*.7);display:grid;grid-template-rows:100%;grid-template-columns:100%;align-items:end;justify-items:center;margin-bottom:calc(var(--D) * -.1);clip-path:inset(-60% -80% 0 -80%)}
+.tt-drink{grid-area:1/1;height:var(--drink-h);width:auto;max-width:none;filter:drop-shadow(0 16px 14px rgba(0,0,0,.5));transform-origin:50% 100%}
+.tt-drink:not(:first-child){visibility:hidden;opacity:0}
+/* produced rasters: plinth-top.webp is the disc face (tilted with rotateX, spun on Z); plinth-body.webp is the cylinder band */
+.plinth{position:relative;z-index:1;width:var(--D);height:calc(var(--D) * .38)}
+.plinth-body{position:absolute;left:0;top:calc(var(--D) * .1);width:100%;height:calc(var(--D) * .28);overflow:hidden;
+  border-radius:0 0 50% 50%/0 0 calc(var(--D) * .1) calc(var(--D) * .1);filter:drop-shadow(0 14px 14px rgba(0,0,0,.55))}
+.plinth-body img{display:block;width:100%;height:100%}
+.plinth-top{position:absolute;left:0;top:0;width:100%;height:calc(var(--D) * .2);z-index:2}
+.plinth-disc{position:absolute;left:0;top:50%;width:100%;aspect-ratio:1;translate:0 -50%;transform:perspective(calc(var(--D) * 4)) rotateX(78.5deg);border-radius:50%}
+.plinth-spin{position:absolute;inset:0;border-radius:50%;overflow:hidden}
+.plinth-spin img{display:block;width:100%;height:100%;object-fit:cover}
+.plinth-hole{position:absolute;inset:24%;border-radius:50%;background:radial-gradient(circle,#000 0 55%,#1A1205 80%,#3A2A06 100%);scale:0}
+
+.tag{position:absolute;left:calc(50% + var(--D) / 2 + 18px);top:calc(3cqh + 14.5cqw);z-index:6;width:min(290px,calc(50% - var(--D) / 2 - 48px));transform-origin:50% -44px;rotate:0deg}
+/* gold leaf marks the active item: the tag's gilded edge */
+.tag-card{position:relative;color:var(--ink-on-yellow);border-radius:16px 16px 12px 12px;padding:26px 22px 20px;border:6px solid transparent;
+  background:linear-gradient(var(--yellow),var(--yellow)) padding-box,url(../../assets/web/gold-leaf.webp) center/260px border-box;
+  box-shadow:0 22px 34px rgba(0,0,0,.5),0 0 0 1.5px #000,inset 0 0 0 1.5px #000}
+.tag-card::before{content:"";position:absolute;left:50%;top:-50px;width:2px;height:52px;translate:-50% 0;background:#9C8250}
+.tag-hole{position:absolute;left:50%;top:8px;width:12px;height:12px;translate:-50% 0;border-radius:50%;background:#0B1113;box-shadow:inset 0 0 0 2px #000}
+.tag-name{font-family:Ultra,serif;font-size:clamp(24px,2.2vw,32px);line-height:1;color:#000}
+.tag-kind{font-family:Yellowtail,cursive;font-size:28px;line-height:1;color:var(--red-on-yellow);margin:2px 0 10px}
+.tag-desc{font-size:14.5px;line-height:1.45;color:#2A1F07;font-weight:600;min-height:3em}
+.tag-price{font-family:Ultra,serif;font-size:clamp(42px,3.5vw,56px);color:var(--red-on-yellow);margin-top:10px;line-height:1}
+.tag-price .odo-cur{font-size:.55em;margin-top:.12em}
+.tag-note{font-size:12px;line-height:1.35;color:#3B2F0F;font-weight:700;margin-top:10px}
+.tag-controls{display:flex;align-items:center;gap:12px;margin-top:16px;flex-wrap:wrap}
+.tag-controls .count{font-weight:800;font-size:13px;letter-spacing:.14em;color:var(--ink-dim);margin-left:4px}
+.whats-in{display:inline-block;margin-left:auto;font-family:Yellowtail,cursive;font-size:28px;color:var(--yellow);text-decoration:none;background:linear-gradient(var(--gold),var(--gold)) 0 100%/0 2px no-repeat;transition:background-size .4s var(--ease-out),color .2s}
+.whats-in:hover,.whats-in:focus-visible{color:var(--gold);background-size:100% 2px}
+
+/* door */
+.door-col{position:relative;display:flex;align-items:flex-end;padding-left:3%}
+.door{position:relative;flex:none;width:min(52%,280px);height:95%;background:#050504;border-radius:10px 10px 0 0;padding:14px 14px 0;box-shadow:inset 0 0 0 2px rgba(255,200,69,.35),0 0 0 7px #000;perspective:1200px}
+.door-gap{position:absolute;inset:14px 14px 0;background:linear-gradient(90deg,rgba(255,200,69,.55),rgba(255,200,69,.08) 60%);opacity:0}
+.door-leaf{position:absolute;inset:14px 14px 0;display:flex;flex-direction:column;align-items:center;gap:14px;padding:14px;background:linear-gradient(90deg,#121110,#0B0A09);border:3px solid #1F1B15;transform-origin:0 50%;transition:transform .7s var(--ease-out)}
+.door-glass{position:relative;align-self:stretch;flex:1 1 auto;min-height:0;overflow:hidden;border:6px solid #000;
+  background:radial-gradient(80% 60% at 50% 30%,rgba(255,200,69,.16),transparent 70%),linear-gradient(#0E1517,#080B0C);box-shadow:inset 0 0 30px rgba(0,0,0,.7)}
+.door-glass::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.06) 45%,transparent 55%)}
+.door-letters{position:absolute;left:0;right:0;bottom:12px;text-align:center;padding:0 12px}
+.door-letters .script{font-size:clamp(23px,1.9vw,30px);color:var(--ink);line-height:1.1;display:block;text-wrap:balance}
+.door-letters small{display:block;margin-top:6px;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim)}
+.open-sign{position:absolute;left:50%;top:10%;width:72%;translate:-50% 0;transform-style:preserve-3d;transform-origin:50% -26px}
+.open-sign::before{content:"";position:absolute;left:18%;right:18%;top:-26px;height:26px;border:2px solid #b89b62;border-bottom:none;border-radius:50% 50% 0 0/100% 100% 0 0}
+.door-glass{container-type:inline-size}
+.os-face{display:grid;place-items:center;height:66px;border-radius:8px;font-family:Ultra,serif;font-size:min(28px,11.5cqi);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.os-open{background:var(--yellow);color:#000;box-shadow:inset 0 0 0 3px #000,inset 0 0 0 6px var(--yellow),inset 0 0 0 7px #000}
+.os-closed{position:absolute;inset:0;transform:rotateY(180deg);font-size:min(20px,8cqi);background:#151412;color:var(--red-bright);box-shadow:inset 0 0 0 2px #3a3428}
+/* push-plate.webp at its native ratio (no stretch); a light exposure lift keeps the engraved ink above 4.5:1 */
+.push{--pw:clamp(84px,min(12.5svh,8.4vw),118px);position:relative;flex:none;width:var(--pw);aspect-ratio:436/1200;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:0 9px;
+  text-align:center;text-decoration:none;color:#120C02;filter:drop-shadow(0 8px 10px rgba(0,0,0,.6));transition:transform .25s var(--ease-out),filter .25s}
+.push::before{content:"";position:absolute;inset:0;z-index:0;background:url(../../assets/web/push-plate.webp) center/100% 100% no-repeat;filter:brightness(1.22)}
+.push > *{position:relative;z-index:1}
+.push .pp{font-size:13px;font-weight:900;letter-spacing:.3em;margin-right:-.3em;text-shadow:0 1px 0 rgba(255,238,190,.55)}
+.push .pl{font-weight:900;font-size:clamp(15px,1.3vw,19px);line-height:1.08;letter-spacing:-.01em;text-shadow:0 1px 0 rgba(255,238,190,.55)}
+.push svg{width:20px;height:20px}
+.push:hover,.push:focus-visible{transform:translateY(1px);filter:drop-shadow(0 4px 6px rgba(0,0,0,.6))}
+.door:has(.push:hover) .door-leaf,.door:has(.push:focus-visible) .door-leaf{transform:rotateY(-14deg)}
+.door:has(.push:hover) .door-gap,.door:has(.push:focus-visible) .door-gap{opacity:1;transition:opacity .4s}
+.kick{align-self:stretch;flex:none;height:40px;border-radius:3px;background:url(../../assets/web/push-plate.webp) center/100% auto no-repeat;box-shadow:inset 0 0 0 1px rgba(0,0,0,.35)}
+
+.aframe{position:absolute;right:0;bottom:0;z-index:5;width:min(40%,220px)}
+.af-board{position:relative;container-type:inline-size;background:#121110;border:7px solid var(--yellow);border-radius:8px;padding:56px 14px 16px;transform:perspective(700px) rotateX(7deg);transform-origin:50% 100%;box-shadow:0 16px 26px rgba(0,0,0,.55)}
+.af-plate{position:absolute;left:50%;top:-46px;width:96px;translate:-50% 0;filter:drop-shadow(0 10px 10px rgba(0,0,0,.6))}
+.af-board .sign{font-size:clamp(18px,1.45vw,23px);text-align:center}
+.af-price{display:block;text-align:center;font-family:Ultra,serif;color:var(--red-bright);font-size:min(42px,23cqi);line-height:1;margin:6px 0 8px;text-shadow:2px 2px 0 #5A0B16,4px 4px 0 #000}
+.af-board p{font-size:12.5px;line-height:1.4;color:var(--ink);text-align:center}
+.af-board p + p{margin-top:6px;color:var(--ink-dim);font-size:11.5px;font-weight:700;letter-spacing:.04em}
+.af-legs{display:flex;justify-content:space-between;padding:0 10%;height:22px}
+.af-legs i{width:8px;background:var(--yellow-deep);border-radius:0 0 3px 3px}
+
+.tiles{--row:calc(var(--tile-h) / 2);height:var(--tile-h);position:relative;background-color:#D9CFB8;
+  background-image:url(../../assets/web/tile-pair.webp),url(../../assets/web/tile-pair.webp);background-repeat:repeat-x;
+  background-size:var(--tile-h) var(--row);background-position:0 0,var(--row) var(--row)}
+
+/* ---------- decomposition ---------- */
+.decomp{position:relative;background:var(--wall)}
+.decomp-pin{height:100svh;padding:clamp(14px,1.8vw,26px);display:flex}
+.decomp-frame{position:relative;flex:1;display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:10px;border-radius:10px;padding:clamp(28px,3vw,44px) clamp(28px,3.4vw,52px);overflow:hidden;
+  background:radial-gradient(52% 56% at 50% 58%,var(--dglow,rgba(40,170,230,.22)),transparent 72%),radial-gradient(120% 90% at 50% 100%,#16201F 0%,var(--glass) 55%,var(--glass-2) 100%);
+  box-shadow:inset 0 0 0 10px #040403,inset 0 0 0 12px rgba(255,200,69,.6),inset 0 0 0 22px #040403,inset 0 0 0 23px rgba(255,200,69,.2)}
+.decomp-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(112deg,transparent 30%,rgba(255,255,255,.04) 37%,transparent 44%)}
+.decomp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 30px;flex-wrap:wrap;position:relative;z-index:3}
+.decomp-head .sign{font-size:clamp(1.9rem,3.6vw,3.6rem)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap}
+.d-stage{position:relative;min-height:0}
+.d-cup{position:absolute;left:50%;top:6%;height:80%;translate:-50% 0;aspect-ratio:858/1300}
+.d-cup img{position:absolute;left:50%;bottom:0;translate:-50% 0;height:100%;width:auto;max-width:none;filter:drop-shadow(0 18px 16px rgba(0,0,0,.5))}
+.d-empty{opacity:0;visibility:hidden}
+.part{position:absolute;margin:0;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;z-index:2}
+.part img{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
+.part.lbl-up .part-label{top:auto;bottom:100%;translate:-50% -10px}
+.part-label{position:absolute;left:50%;top:100%;translate:-50% 8px;display:flex;align-items:center;gap:9px;white-space:nowrap;clip-path:inset(0 0 0 0)}
+.part-label .lbl{padding:0 .4em .1em .1em;font-family:Yellowtail,cursive;font-size:clamp(20px,1.75vw,27px);line-height:1;color:var(--ink);text-shadow:2px 2px 0 #000}
+.decomp-foot{position:relative;z-index:3;display:flex;align-items:flex-end;justify-content:space-between;gap:18px 28px;flex-wrap:wrap}
+.decomp-foot .desc{font-size:clamp(16px,1.2vw,18px);font-weight:600;color:var(--ink);max-width:44ch}
+.decomp-foot .note{display:block;margin-top:6px;font-size:13px;color:var(--ink-dim);font-weight:600}
+.decomp-foot .buy{display:flex;align-items:center;gap:22px}
+.price-sign{font-family:Ultra,serif;color:var(--red-bright);font-size:clamp(38px,3.3vw,52px);line-height:1;text-shadow:2px 2px 0 #4a0710,4px 4px 0 #000}
+.price-sign .odo-cur{font-size:.55em;margin-top:.12em}
+
+/* ---------- kitchen window ---------- */
+.kitchen{position:relative;padding:clamp(80px,9vw,140px) clamp(18px,4.4vw,72px);background:linear-gradient(#0A0907,#0E0D0B)}
+.kitchen-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1320px;margin:0 auto}
+.kitchen h2{margin-bottom:12px}
+.kitchen .lead{margin-bottom:34px}
+.letterboard{position:relative;border-radius:8px;padding:30px 30px 26px;border:16px solid var(--oak);
+  background:repeating-linear-gradient(180deg,#171717 0 12px,#0A0A0A 12px 14px,#202020 14px 15px);
+  box-shadow:0 26px 44px rgba(0,0,0,.55),inset 0 0 0 1px #000,0 0 0 1px #4a3420}
+.lb-name{font-weight:800;font-size:clamp(30px,3.3vw,50px);line-height:1.05;letter-spacing:.07em;text-transform:uppercase;color:#F2F2EE;min-height:2.1em;display:flex;flex-wrap:wrap;align-content:flex-start}
+.lb-name .w{display:inline-flex;margin-right:.42em}
+.lb-name .ch{display:inline-block}
+.lb-desc{font-weight:700;font-size:clamp(14px,1.15vw,16px);line-height:1.6;letter-spacing:.1em;text-transform:uppercase;color:#D9D9D3;margin:14px 0 18px;min-height:4.8em;max-width:40ch}
+.lb-price{font-weight:900;font-size:clamp(40px,3.6vw,58px);color:var(--yellow);letter-spacing:.02em}
+.lb-price .odo-cur{font-size:.6em;margin-top:.1em}
+.lb-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.lb-controls{display:flex;align-items:center;gap:12px}
+.lb-count{font-weight:800;font-size:13px;letter-spacing:.16em;color:#BDBDB6;min-width:52px;text-align:center}
+.pass{position:relative;width:100%;max-width:620px;aspect-ratio:1;justify-self:center;touch-action:pan-y;user-select:none}
+.pass-ring{position:absolute;inset:2%;border-radius:50%;background:#000;box-shadow:0 30px 60px rgba(0,0,0,.6)}
+.pass-disc{position:absolute;inset:4%;border-radius:50%;
+  background:repeating-conic-gradient(from 0deg,#FFC845 0 11.25deg,#F6BA22 11.25deg 22.5deg);box-shadow:inset 0 0 0 8px #E0A400,inset 0 0 40px rgba(0,0,0,.25)}
+.pass-hatch{position:absolute;inset:27%;border-radius:50%;background:radial-gradient(circle,#000 0 52%,#0F0C06 72%,#3B2A06 100%);box-shadow:inset 0 14px 30px #000,0 0 0 6px #0E0D0B}
+.plate{position:absolute;left:11%;top:11%;width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(0,0,0,.5))}
+.plate:not(:first-of-type){opacity:0;visibility:hidden}
+
+/* ---------- Papa Piccolo build ---------- */
+.build{position:relative;background:var(--enamel)}
+.build-pin{height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(20px,4vw,70px);padding:0 clamp(18px,5vw,90px);max-width:1440px;margin:0 auto}
+.build-copy .script{font-size:clamp(28px,2.6vw,40px);color:var(--ink);display:block;margin:6px 0 18px;rotate:-3deg;transform-origin:left}
+.build-copy .lead{margin-bottom:26px}
+.build-copy .buy{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.stack-wrap{position:relative;justify-self:center;display:grid;place-items:center;height:100%;width:100%}
+.stack{position:relative;width:var(--W,360px);height:var(--H,700px)}
+.layer{position:absolute;left:0;top:0;width:100%}
+.layer img{width:100%;height:auto;filter:drop-shadow(0 10px 10px rgba(0,0,0,.45))}
+.layer-label{position:absolute;left:100%;top:50%;translate:18px -50%;display:flex;align-items:center;gap:9px;white-space:nowrap}
+.layer-label .lbl{padding:0 .4em .1em .1em;font-family:Yellowtail,cursive;font-size:clamp(21px,1.8vw,28px);line-height:1;color:var(--ink);text-shadow:2px 2px 0 #000}
+.layer-label .disc{width:26px;height:26px;font-size:12px}
+
+/* ---------- coffee ---------- */
+.coffee{padding:clamp(80px,9vw,140px) clamp(18px,4.4vw,72px);background:linear-gradient(#0E0D0B,#0A0907)}
+.coffee-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4.5vw,76px);max-width:1320px;margin:0 auto;align-items:start}
+.board{position:relative;background:#111010;border-radius:8px;padding:34px 34px 30px;box-shadow:inset 0 0 0 10px #000,inset 0 0 0 12px rgba(255,200,69,.55),inset 0 0 0 18px #000,0 24px 40px rgba(0,0,0,.5)}
+.board h2{font-size:clamp(1.8rem,2.8vw,2.8rem);margin:6px 0 22px}
+.menu{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.menu li{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:10px}
+.menu .n{font-family:Ultra,serif;color:var(--yellow);font-size:clamp(19px,1.6vw,24px);line-height:1.1}
+.menu .dots{border-bottom:2px dotted rgba(255,200,69,.35);transform:translateY(-6px)}
+.menu .p{font-family:Ultra,serif;color:var(--red-bright);font-size:clamp(19px,1.6vw,24px);line-height:1.1}
+.menu .d{grid-column:1/-1;font-size:14px;color:var(--ink-dim);margin-top:-8px;line-height:1.45}
+.sparky{margin-top:34px;padding-top:28px;border-top:2px dotted rgba(255,200,69,.35);display:grid;grid-template-columns:auto 1fr;gap:4px 18px;align-items:center}
+.sparky svg{grid-row:1/4;width:64px;height:84px}
+.sparky .sign{font-size:clamp(28px,2.6vw,40px)}
+.sparky p{font-size:15px;color:var(--ink)}
+.sparky .price-sign{color:var(--red-bright)}
+.sparky .script{display:block;font-size:26px;line-height:1.2;color:var(--yellow);margin-top:2px}
+.pg h2{margin-bottom:8px}
+.pg .lead{margin-bottom:10px}
+.pg-stage{position:relative;width:100%;max-width:560px;aspect-ratio:1/0.92;margin:0 auto}
+.pg-stage .bit{position:absolute;margin:0}
+.pg-stage img{width:100%;height:auto;filter:drop-shadow(0 14px 14px rgba(0,0,0,.5))}
+.pg-beans{left:6%;top:50%;width:34%;z-index:1}
+.pg-shot{left:26%;top:44%;width:50%;z-index:2}
+.pg-cone{left:42%;top:4%;width:19%;z-index:3}
+.bit .part-label{top:auto;bottom:-6px;translate:-50% 100%}
+.pg-cone .part-label{left:115%;top:30%;bottom:auto;translate:0 -50%}
+.pg-foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:34px}
+.mood{margin-top:56px;max-width:1320px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center}
+.mood-board{position:relative;background:#121110;border:8px solid var(--yellow);border-radius:10px;padding:26px 28px;transform:perspective(900px) rotateX(5deg);box-shadow:0 20px 34px rgba(0,0,0,.5);max-width:520px}
+.mood-board .sign{font-size:clamp(26px,2.4vw,36px);margin-bottom:16px}
+.mood-opts{display:flex;flex-wrap:wrap;gap:10px}
+.mood-out{min-height:150px}
+.mood-out .script{font-size:clamp(30px,3vw,46px);color:var(--yellow);line-height:1.05;display:block}
+.mood-out p{margin:8px 0 18px;color:var(--ink);max-width:46ch}
+
+/* ---------- app ---------- */
+.app{position:relative;padding:clamp(80px,9vw,140px) clamp(18px,4.4vw,72px);background:var(--enamel);overflow:hidden}
+.app-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(30px,5vw,90px);align-items:center;max-width:1240px;margin:0 auto}
+.decal{width:clamp(250px,30vw,420px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;padding:12%;background:var(--yellow);color:var(--ink-on-yellow);
+  box-shadow:inset 0 0 0 8px #000,inset 0 0 0 14px var(--yellow),inset 0 0 0 16px #000,0 30px 50px rgba(0,0,0,.5);rotate:-6deg}
+.decal .script{font-size:clamp(26px,2.4vw,36px);color:var(--red-on-yellow);line-height:1}
+.decal strong{display:block;font-family:Ultra,serif;font-weight:400;font-size:clamp(30px,3.2vw,48px);line-height:1;margin:8px 0}
+.decal small{font-size:12.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.app .lead{margin:16px 0 30px}
+.plaques{display:flex;gap:14px;flex-wrap:wrap}
+.plaque{display:flex;align-items:center;gap:12px;text-decoration:none;background:#000;color:var(--ink);border-radius:12px;padding:12px 20px 12px 16px;box-shadow:inset 0 0 0 1.5px rgba(255,200,69,.6);transition:box-shadow .25s,transform .25s var(--ease-out)}
+.plaque:hover,.plaque:focus-visible{box-shadow:inset 0 0 0 2px var(--gold);transform:translateY(-2px)}
+.plaque svg{width:26px;height:26px;color:var(--yellow)}
+.plaque span{display:grid;line-height:1.1}
+.plaque small{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-dim);font-weight:700}
+.plaque b{font-size:18px;font-weight:800}
+
+/* ---------- stores ---------- */
+.stores{padding:clamp(80px,9vw,140px) clamp(18px,4.4vw,72px);background:linear-gradient(#0A0907,#0E0D0B)}
+.stores-inner{max-width:1180px;margin:0 auto}
+.stores-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap;margin-bottom:30px}
+.field{display:flex;align-items:center;gap:10px;background:var(--yellow);border:3px solid #000;border-radius:999px;padding:6px 8px 6px 18px;min-width:min(100%,380px);box-shadow:0 10px 20px rgba(0,0,0,.4)}
+.field svg{width:20px;height:20px;color:#000;flex:none}
+.field input{flex:1;min-width:0;border:0;background:transparent;font:700 16px Figtree,sans-serif;color:#000;padding:10px 4px;outline:none;caret-color:#000}
+.field input::placeholder{color:#5A4306}
+.field:focus-within{outline:3px solid var(--gold);outline-offset:3px}
+.directory{list-style:none;margin:0;padding:22px 28px}
+.dir-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto auto;align-items:center;gap:8px 26px;padding:14px 0;border-bottom:2px solid #050505}
+.dir-row:last-child{border-bottom:0}
+.dir-row[hidden]{display:none}
+.dir-row .nm{font-weight:800;font-size:clamp(16px,1.35vw,20px);letter-spacing:.08em;text-transform:uppercase;color:#F2F2EE}
+.dir-row .ad{font-size:14.5px;color:#CFCFC8}
+.dir-row .hr{font-weight:800;font-size:14px;letter-spacing:.04em;color:var(--yellow);white-space:nowrap}
+.dir-row a{font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--yellow);text-decoration:none;border:2px solid currentColor;border-radius:999px;padding:7px 14px;white-space:nowrap}
+.dir-row a:hover,.dir-row a:focus-visible{color:var(--gold)}
+.dir-row:hover .nm{color:var(--gold)}
+.dir-empty{display:none;padding:26px 28px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E6E6E0}
+.dir-empty a{color:var(--yellow)}
+.stores-foot{display:flex;gap:14px 26px;flex-wrap:wrap;align-items:center;margin-top:24px}
+.stores-foot a{font-weight:800;color:var(--yellow);text-decoration:none;border-bottom:2px solid rgba(255,200,69,.4)}
+.stores-foot a:hover,.stores-foot a:focus-visible{color:var(--gold);border-color:var(--gold)}
+.stores-foot span{color:var(--ink-dim);font-size:15px}
+
+/* ---------- family ---------- */
+.family{position:relative;padding:clamp(90px,10vw,160px) clamp(18px,4.4vw,72px);overflow:hidden;
+  background:
+    linear-gradient(180deg,rgba(9,8,7,.55),rgba(9,8,7,.8)),
+    repeating-linear-gradient(180deg,transparent 0 30px,#0b0907 30px 33px),
+    repeating-linear-gradient(90deg,transparent 0 64px,#0b0907 64px 67px),
+    #2A1712}
+.family-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,5vw,90px);align-items:center}
+.family h2{font-size:clamp(2.4rem,5.2vw,5rem)}
+.family .script{font-size:clamp(30px,3vw,46px);color:var(--ink);display:block;margin:10px 0 22px;rotate:-3deg;transform-origin:left}
+.family p{color:var(--ink);max-width:58ch}
+.family p + p{margin-top:14px}
+.decals{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;justify-items:center}
+.award{width:min(100%,190px);aspect-ratio:1;border-radius:50%;display:grid;place-content:center;text-align:center;padding:16%;background:#0E0D0B;color:var(--ink);
+  box-shadow:inset 0 0 0 4px var(--yellow),inset 0 0 0 9px #0E0D0B,inset 0 0 0 10px rgba(255,200,69,.5),0 14px 24px rgba(0,0,0,.5)}
+.award:nth-child(1){rotate:-5deg}.award:nth-child(2){rotate:4deg}.award:nth-child(3){rotate:-2deg;grid-column:1/-1}
+.award small{font-size:10.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-dim)}
+.award b{display:block;font-family:Ultra,serif;font-weight:400;font-size:clamp(26px,2.4vw,34px);line-height:1;color:var(--yellow);margin:6px 0 4px}
+.award span{font-family:Yellowtail,cursive;font-size:22px;line-height:1.05}
+
+/* ---------- blade signs ---------- */
+.routes{padding:clamp(70px,8vw,120px) clamp(18px,4.4vw,72px) clamp(90px,10vw,150px);background:var(--enamel)}
+.routes h2{text-align:center;margin-bottom:70px}
+.blades{display:flex;justify-content:center;gap:clamp(18px,3vw,48px);flex-wrap:wrap;max-width:1240px;margin:0 auto}
+.blade-wrap{position:relative;padding-top:52px;width:clamp(240px,27vw,340px)}
+.blade-wrap::before{content:"";position:absolute;left:-8%;right:-8%;top:0;height:10px;border-radius:5px;background:linear-gradient(#3a3a3a,#111);box-shadow:0 4px 8px rgba(0,0,0,.5)}
+.blade{display:block;text-decoration:none;color:var(--ink);transform-origin:50% -46px;position:relative}
+.blade::before,.blade::after{content:"";position:absolute;top:-46px;width:2px;height:46px;background:repeating-linear-gradient(180deg,#8f8f8f 0 5px,#4a4a4a 5px 8px)}
+.blade::before{left:18%}.blade::after{right:18%}
+.blade-body{background:#0B0A09;border-radius:12px;padding:30px 26px 26px;box-shadow:inset 0 0 0 3px var(--yellow),inset 0 0 0 9px #0B0A09,inset 0 0 0 10px rgba(255,200,69,.45),0 22px 34px rgba(0,0,0,.55);transition:box-shadow .3s}
+.blade .sign{font-size:clamp(28px,2.6vw,38px)}
+.blade p{margin-top:10px;color:var(--ink-dim);font-size:15.5px}
+.blade .go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--yellow)}
+.blade .go svg{width:16px;height:16px;transition:transform .3s var(--ease-out)}
+.blade:hover .blade-body,.blade:focus-visible .blade-body{box-shadow:inset 0 0 0 3px var(--gold),inset 0 0 0 9px #0B0A09,inset 0 0 0 10px rgba(212,166,74,.6),0 22px 34px rgba(0,0,0,.55)}
+.blade:hover .go,.blade:focus-visible .go{color:var(--gold)}
+.blade:hover .go svg,.blade:focus-visible .go svg{transform:translateX(4px)}
+@keyframes swing{0%{rotate:0deg}18%{rotate:5deg}40%{rotate:-3.2deg}60%{rotate:1.8deg}80%{rotate:-.8deg}100%{rotate:0deg}}
+.blade:hover,.blade:focus-visible{animation:swing 1.4s cubic-bezier(.3,.6,.4,1)}
+
+/* ---------- footer ---------- */
+.foot{background:var(--enamel);padding:56px clamp(18px,4.4vw,72px) 40px}
+.foot-grid{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:32px}
+.foot .wm{font-size:54px}
+.foot .tagline{margin-top:18px;color:var(--ink-dim);max-width:34ch;font-size:15px}
+.foot h3{margin:0 0 12px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--yellow)}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{color:var(--ink);text-decoration:none;font-size:15px}
+.foot a:hover,.foot a:focus-visible{color:var(--gold)}
+.socials{display:flex;gap:10px;margin-top:18px}
+.socials a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px rgba(255,200,69,.55);color:var(--yellow)}
+.socials a:hover,.socials a:focus-visible{box-shadow:inset 0 0 0 2px var(--gold);color:var(--gold)}
+.socials svg{width:19px;height:19px}
+.legal{max-width:1240px;margin:40px auto 0;padding-top:22px;border-top:1px solid rgba(255,200,69,.18);display:flex;justify-content:space-between;gap:12px 30px;flex-wrap:wrap;font-size:13px;color:var(--ink-dim)}
+
+/* ---------- responsive ---------- */
+@media (max-height:860px) and (min-width:861px){
+  .open-sign{top:7%}
+  .os-face{height:50px}
+  .door-letters{bottom:10px}
+  .door-letters .script{font-size:21px}
+  .door-letters small{font-size:10.5px;margin-top:4px;letter-spacing:.1em}
+  .tag-card{padding:24px 20px 16px}
+  .tag-desc{min-height:0;font-size:13.5px}
+  .tag-kind{margin-bottom:6px}
+  .tag-price{font-size:44px;margin-top:6px}
+  .tag-note{margin-top:6px}
+  .tag-controls{margin-top:12px}
+  .knob{width:46px;height:46px}
+}
+@media (max-width:1100px){
+  .nav{gap:16px}
+  .nav a{font-size:12px;letter-spacing:.12em}
+}
+@media (max-width:860px){
+  :root{--fascia-h:74px;--tile-h:40px}
+  .fascia{gap:8px;padding:0 18px}
+  .fascia .wm{font-size:30px}
+  .fascia-order{display:inline-flex}
+  .nav-toggle{padding:8px 11px;font-size:11px;letter-spacing:.1em}
+  .fascia::after{display:none}
+  .nav-toggle{display:block}
+  .nav{position:absolute;left:10px;right:10px;top:calc(100% + 6px);flex-direction:column;align-items:stretch;gap:0;background:var(--enamel);border-radius:12px;padding:10px 18px;box-shadow:inset 0 0 0 1.5px rgba(255,200,69,.5),0 20px 40px rgba(0,0,0,.6);display:none}
+  .fascia.open .nav{display:flex}
+  .nav a{padding:14px 0;font-size:14px;border-bottom:1px solid rgba(255,200,69,.15)}
+  .nav .nav-app{border:0;padding:14px 0;border-radius:0}
+  .shop{grid-template-columns:1fr;height:auto;max-height:none;min-height:0;padding:12px 12px 0;gap:12px}
+  .window{height:min(80svh,660px);min-height:540px}
+  .window{--drink-h:min(250px,42cqh)}
+  .arc{left:4%;width:92%;top:24px}
+  .arc .t-mob{display:inline}
+  .glass-script{display:none}
+  .turntable{left:31%}
+  .tag{left:auto;right:4%;top:auto;bottom:15cqh;width:44%}
+  .whats-in{margin-left:0}
+  .tag-desc{display:none}
+  .tag-card{padding:24px 14px 16px}
+  .tag-desc{font-size:12.5px}
+  .tag-kind{font-size:22px;margin-bottom:6px}
+  .tag-note{font-size:11px}
+  .tag-controls{gap:8px;margin-top:12px}
+  .knob{width:44px;height:44px}
+  .tag-controls .count{display:none}
+  .whats-in{font-size:24px;margin-top:8px}
+  .door-col{height:560px;padding-left:2%}
+  .door{width:54%;height:100%}
+  .aframe{width:40%;right:0}
+  .decomp-frame{padding:26px 20px 22px}
+  .decomp-head .sign{font-size:1.7rem}
+  .tab{padding:8px 12px;font-size:11px;letter-spacing:.1em}
+  .d-cup{left:23%;top:24%;height:40%}
+  #dDesc{display:none}
+  .decomp-foot .note{margin-top:0}
+  .part-label{left:100%;top:50%;translate:8px -50%;gap:6px;white-space:normal;width:108px;text-align:left}
+  .part-label .lbl{font-size:16px;line-height:1.05;padding:0 .25em .1em}
+  .part-label .disc,.layer-label .disc{width:22px;height:22px;font-size:10px;box-shadow:0 0 0 2px #000,0 0 0 3px var(--yellow)}
+  .decomp-foot{flex-direction:column;align-items:flex-start;gap:12px}
+  .decomp-foot .desc{font-size:14.5px}
+  .kitchen-grid,.coffee-grid,.family-inner,.app-grid{grid-template-columns:1fr}
+  .pass{max-width:380px}
+  .letterboard{padding:22px 20px;border-width:12px}
+  .build-pin{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);align-content:start;padding:76px 18px 20px;gap:4px}
+  .build-copy .lead{display:none}
+  .build-copy h2{font-size:2rem}
+  .stack-wrap{justify-items:start}
+  .build-copy .script{margin:2px 0 10px;font-size:24px}
+  .layer-label .lbl{font-size:18px}
+  .layer-label{translate:10px -50%}
+  .mood{grid-template-columns:1fr}
+  .decal{justify-self:center}
+  .dir-row{grid-template-columns:1fr auto;gap:4px 12px}
+  .dir-row .ad{grid-column:1/2}
+  .dir-row .hr{grid-column:1/2}
+  .dir-row a{grid-column:2;grid-row:1/4;align-self:center}
+  .directory{padding:14px 18px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .foot-grid > :first-child{grid-column:1/-1}
+}
+@media (prefers-reduced-motion:reduce){
+  .js .shutter{display:none}
+  .blade:hover,.blade:focus-visible{animation:none}
+  .door-leaf{transition:none}
+  .door:has(.push:hover) .door-leaf,.door:has(.push:focus-visible) .door-leaf{transform:none}
+  .btn:hover,.btn:focus-visible,.knob:hover,.knob:active,.plaque:hover,.plaque:focus-visible,.push:hover,.push:focus-visible{transform:none}
+  .blade .go svg{transition:none}
+  *{scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="shutter" aria-hidden="true">
+  <div class="shutter-mark">
+    <span class="wm"><b>piccolo</b><i>me</i><small>crafted for<br>the everyday</small></span>
+    <p>opening up…</p>
+  </div>
+  <span class="shutter-skip">Tap to open</span>
+</div>
+
+<header class="fascia" id="top">
+  <a class="wm" href="#top" aria-label="Piccolo Me home"><b>piccolo</b><i>me</i><small>crafted for<br>the everyday</small></a>
+  <a class="fascia-order" href="https://piccolome.bitebusiness.com/">Start your order</a>
+  <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav class="nav" id="nav" aria-label="Main">
+    <a href="#kitchen">Menu</a>
+    <a href="#mixolos">Mixolos</a>
+    <a href="#stores">Stores</a>
+    <a href="https://catering.piccolome.com.au/">Catering</a>
+    <a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchise</a>
+    <a class="nav-app" href="#app">Get the app</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="shop" aria-labelledby="shop-h">
+    <h1 class="sr-only" id="shop-h">Piccolo Me: serious coffee and cheeky food</h1>
+
+    <div class="window" id="window">
+      <div class="window-floor" aria-hidden="true"></div>
+      <div class="arc" aria-hidden="true">
+        <svg viewBox="0 0 1000 200" role="presentation">
+          <defs>
+            <path id="arcPath" d="M 95 150 Q 500 0 905 150"/>
+            <pattern id="goldLeaf" patternUnits="userSpaceOnUse" width="480" height="480"><image href="../../assets/web/gold-leaf.webp" width="480" height="480" preserveAspectRatio="xMidYMid slice"/></pattern>
+            <clipPath id="wipe"><rect id="wipeRect" x="0" y="-40" width="1000" height="320"/></clipPath>
+          </defs>
+          <g clip-path="url(#wipe)">
+            <text class="t-shade" transform="translate(4 5)"><textPath href="#arcPath" startOffset="50%" text-anchor="middle" textLength="790" lengthAdjust="spacing">SERIOUS COFFEE.</textPath></text>
+            <text class="t-main"><textPath href="#arcPath" startOffset="50%" text-anchor="middle" textLength="790" lengthAdjust="spacing">SERIOUS COFFEE.</textPath></text>
+            <text class="t-script-shade t-mob" x="503" y="203" text-anchor="middle" transform="rotate(-4 500 190)">&amp; cheeky food</text>
+            <text class="t-script t-mob" x="500" y="200" text-anchor="middle" transform="rotate(-4 500 190)">&amp; cheeky food</text>
+          </g>
+        </svg>
+      </div>
+
+      <p class="glass-script" aria-hidden="true">&amp; cheeky food</p>
+      <div class="turntable" role="group" aria-roledescription="carousel" aria-label="Mixolos in the window">
+        <div class="tt-stage">
+          <img class="tt-drink" src="../../assets/web/mixolo-blue-dream.webp" width="768" height="1300" alt="Blue Dream Mixolo: turquoise-to-lime iced drink with calamansi and a dried orange wheel" fetchpriority="high">
+          <img class="tt-drink" src="../../assets/web/mixolo-cherry-kiss.webp" width="755" height="1300" alt="Cherry Kiss Mixolo: cherry-red iced drink with cherries, calamansi and a dried orange wheel">
+          <img class="tt-drink" src="../../assets/web/mixolo-citrus-blast.webp" width="801" height="1300" alt="Citrus Blast Mixolo: golden iced drink with calamansi and a dried orange wheel">
+        </div>
+        <div class="plinth" aria-hidden="true">
+          <div class="plinth-body"><img src="../../assets/web/plinth-body.webp" width="1163" height="326" alt=""></div>
+          <div class="plinth-top"><div class="plinth-disc"><div class="plinth-spin"><img src="../../assets/web/plinth-top.webp" width="981" height="989" alt=""></div><div class="plinth-hole"></div></div></div>
+        </div>
+      </div>
+
+      <div class="tag" id="tag">
+        <div class="tag-card">
+          <span class="tag-hole" aria-hidden="true"></span>
+          <p class="tag-name" id="tagName">Blue Dream</p>
+          <p class="tag-kind">Mixolo</p>
+          <p class="tag-desc" id="tagDesc">Sudachi Lime Red Bull infused with calamansi &amp; blue curacao.</p>
+          <p class="tag-price"><span class="odo" id="heroOdo" data-value="9.50">$9.50</span></p>
+          <p class="tag-note">Contains caffeine. Not recommended for children.</p>
+        </div>
+        <div class="tag-controls">
+          <button class="knob" id="ttPrev" aria-label="Previous drink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+          <button class="knob" id="ttNext" aria-label="Next drink"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+          <span class="count" id="ttCount">1 / 3</span>
+          <a class="whats-in" href="#mixolos">What's in it?</a>
+        </div>
+        <p class="sr-only" aria-live="polite" id="ttStatus"></p>
+      </div>
+    </div>
+
+    <div class="door-col">
+      <div class="door">
+        <div class="door-gap" aria-hidden="true"></div>
+        <div class="door-leaf">
+          <div class="door-glass">
+            <div class="open-sign" aria-hidden="true">
+              <div class="os-face os-open">OPEN</div>
+              <div class="os-face os-closed">CLOSED</div>
+            </div>
+            <p class="door-letters"><span class="script">Early? So&nbsp;are&nbsp;we.</span><small>Silverwater: 5am Fri</small></p>
+          </div>
+          <a class="push" href="https://piccolome.bitebusiness.com/">
+            <span class="pp" aria-hidden="true">PUSH</span>
+            <span class="pl">Start your order</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </a>
+          <div class="kick" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <aside class="aframe" aria-label="Piccolo'd Meal">
+        <div class="af-board">
+          <img class="af-plate" src="../../assets/web/plate-burger-fries.webp" width="951" height="973" alt="">
+          <p class="sign">Piccolo'd Meal</p>
+          <span class="af-price">$24.90</span>
+          <p>Any burger or wrap + 600ml bottle drink + side fries + a Gelatissimo Bambino cone.</p>
+          <p>Limited time · T&amp;Cs apply</p>
+        </div>
+        <div class="af-legs" aria-hidden="true"><i></i><i></i></div>
+      </aside>
+    </div>
+  </section>
+  <div class="tiles" aria-hidden="true"></div>
+
+  <!-- What's in it -->
+  <section class="decomp" id="mixolos" aria-labelledby="decomp-h">
+    <div class="decomp-pin">
+      <div class="decomp-frame" id="decompFrame">
+        <div class="decomp-head">
+          <h2 class="sign" id="decomp-h">What's in a <span id="dName">Blue Dream</span>?</h2>
+          <div class="tabs" role="tablist" aria-label="Choose a Mixolo">
+            <button class="tab" role="tab" aria-selected="true" data-i="0">Blue Dream</button>
+            <button class="tab" role="tab" aria-selected="false" data-i="1">Cherry Kiss</button>
+            <button class="tab" role="tab" aria-selected="false" data-i="2">Citrus Blast</button>
+          </div>
+        </div>
+        <div class="d-stage" id="dStage">
+          <div class="d-cup">
+            <img class="d-full" id="dFull" src="../../assets/web/mixolo-blue-dream.webp" width="768" height="1300" alt="">
+            <img class="d-empty" id="dEmpty" src="../../assets/web/cup-empty.webp" width="858" height="1300" alt="" loading="lazy">
+          </div>
+          <div id="dParts"></div>
+        </div>
+        <div class="decomp-foot">
+          <p class="desc"><span id="dDesc">Sudachi Lime Red Bull infused with calamansi and blue curacao, poured over a lot of ice.</span>
+            <span class="note">Piccolo Me × Red Bull. Contains caffeine. Not recommended for children.</span></p>
+          <div class="buy">
+            <span class="price-sign"><span class="odo" id="dOdo" data-value="9.50">$9.50</span></span>
+            <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kitchen window -->
+  <section class="kitchen" id="kitchen" aria-labelledby="kitchen-h">
+    <div class="kitchen-grid">
+      <div>
+        <h2 class="sign" id="kitchen-h">Out of the kitchen</h2>
+        <p class="lead">Brekkie, sangas and the good stuff for the morning rush. Spin the pass.</p>
+        <div class="letterboard" id="board">
+          <div class="lb-name" id="lbName" aria-hidden="true">Smashed Avo &amp; Feta</div>
+          <p class="lb-desc" id="lbDesc">Smashed avo &amp; feta on sourdough toast with lemon &amp; micro herbs.</p>
+          <div class="lb-row">
+            <span class="lb-price"><span class="odo" id="kOdo" data-value="12.00">$12.00</span></span>
+            <div class="lb-controls">
+              <button class="knob" id="kPrev" aria-label="Previous dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <span class="lb-count" id="kCount">1 / 6</span>
+              <button class="knob" id="kNext" aria-label="Next dish"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+            </div>
+          </div>
+          <p class="sr-only" aria-live="polite" id="kStatus">Smashed Avo &amp; Feta, $12.00</p>
+        </div>
+      </div>
+      <div class="pass" id="pass" role="group" aria-roledescription="carousel" aria-label="Dishes on the pass. Swipe or use the arrow keys.">
+        <div class="pass-ring" aria-hidden="true"></div>
+        <div class="pass-disc" id="passDisc" aria-hidden="true"></div>
+        <div class="pass-hatch" aria-hidden="true"></div>
+        <img class="plate" src="../../assets/web/plate-smashed-avo.webp" width="929" height="960" alt="Smashed avo and feta on sourdough with lemon and micro herbs, from above">
+        <img class="plate" src="../../assets/web/plate-papa-piccolo.webp" width="959" height="984" alt="Papa Piccolo toasted sandwich cut in half, from above" loading="lazy">
+        <img class="plate" src="../../assets/web/plate-bacon-egg-roll.webp" width="943" height="957" alt="Bacon and egg roll with a runny yolk, from above" loading="lazy">
+        <img class="plate" src="../../assets/web/plate-burger-fries.webp" width="951" height="973" alt="Bacon cheeseburger with side fries, from above" loading="lazy">
+        <img class="plate" src="../../assets/web/plate-almond-croissant.webp" width="938" height="960" alt="Almond croissant with flaked almonds and icing sugar, from above" loading="lazy">
+        <img class="plate" src="../../assets/web/flat-white.webp" width="867" height="878" alt="Flat white with rosetta latte art, from above" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- Papa Piccolo build -->
+  <section class="build" aria-labelledby="build-h">
+    <div class="build-pin">
+      <div class="build-copy">
+        <h2 class="sign" id="build-h">Papa Piccolo</h2>
+        <span class="script">layer by layer</span>
+        <p class="lead">Chicken, cheese, lettuce, avocado, tomato &amp; pesto mayo. Eight layers, one sanga, zero sharing.</p>
+        <div class="buy">
+          <span class="price-sign">$14.90</span>
+          <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+      <div class="stack-wrap"><div class="stack" id="stack" aria-hidden="true"></div></div>
+    </div>
+  </section>
+
+  <!-- Coffee -->
+  <section class="coffee" aria-labelledby="coffee-h">
+    <div class="coffee-grid">
+      <div class="board">
+        <h2 class="sign" id="coffee-h">The coffee board</h2>
+        <ul class="menu">
+          <li><span class="n">Piccolo Latte</span><span class="dots"></span><span class="p">$4.20</span><span class="d">Are you really not going to try a Piccolo!</span></li>
+          <li><span class="n">Flat White</span><span class="dots"></span><span class="p">$4.70</span><span class="d">Our signature blend.</span></li>
+          <li><span class="n">Dirty Chai</span><span class="dots"></span><span class="p">$5.20</span><span class="d">Our signature blend mixed in with chai.</span></li>
+          <li><span class="n">Sticky Chai</span><span class="dots"></span><span class="p">$5.20</span><span class="d">Brewed on order with honey and secret spices.</span></li>
+          <li><span class="n">Piccotella Bomb</span><span class="dots"></span><span class="p">$5.50</span></li>
+          <li><span class="n">Guylian Mocha</span><span class="dots"></span><span class="p">$7.00</span><span class="d">Melted Guylian Belgian chocolate and our signature blend.</span></li>
+        </ul>
+        <div class="sparky">
+          <svg viewBox="0 0 64 84" aria-hidden="true"><path d="M38 2 6 48h22l-6 34 36-50H34z" fill="#FFC845" stroke="#000" stroke-width="3" stroke-linejoin="round"/></svg>
+          <p class="sign">The Sparky</p>
+          <p>Triple ristretto &amp; ¾ flat white. <span class="script">When your day needs a jump start.</span></p>
+          <p class="price-sign" style="font-size:34px">$5.50</p>
+        </div>
+      </div>
+
+      <div class="pg">
+        <h2 class="sign">The Piccologato</h2>
+        <p class="lead">Espresso, served with a chocolate Bambino cone. Dip it, drown it, your call.</p>
+        <div class="pg-stage" id="pgStage">
+          <figure class="bit pg-beans"><img src="../../assets/web/coffee-beans.webp" width="900" height="897" alt="" loading="lazy"><figcaption class="part-label"><span class="disc">3</span><span class="lbl">The beans behind it</span></figcaption></figure>
+          <figure class="bit pg-shot"><img src="../../assets/web/espresso-shot.webp" width="874" height="817" alt="" loading="lazy"><figcaption class="part-label"><span class="disc">1</span><span class="lbl">Espresso, signature blend</span></figcaption></figure>
+          <figure class="bit pg-cone"><img src="../../assets/web/gelato-cone.webp" width="455" height="900" alt="" loading="lazy"><figcaption class="part-label"><span class="disc">2</span><span class="lbl">Chocolate Bambino cone</span></figcaption></figure>
+        </div>
+        <div class="pg-foot">
+          <span class="price-sign">$8.90</span>
+          <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mood">
+      <div class="mood-board">
+        <p class="sign">Pick your mood</p>
+        <div class="mood-opts" role="group" aria-label="Pick your mood">
+          <button class="tab" data-mood="0" aria-pressed="false">Need a jump start</button>
+          <button class="tab" data-mood="1" aria-pressed="false">Need to cool off</button>
+          <button class="tab" data-mood="2" aria-pressed="false">Need a sweet escape</button>
+        </div>
+      </div>
+      <div class="mood-out" id="moodOut" aria-live="polite">
+        <span class="script">Go on, pick one.</span>
+        <p>Three moods, three drinks. We'll paint you the answer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- App -->
+  <section class="app" id="app" aria-labelledby="app-h">
+    <div class="app-grid">
+      <div class="decal" id="decal">
+        <span class="script">Get the app,</span>
+        <strong>first coffee's on us</strong>
+        <small>T&amp;Cs apply</small>
+      </div>
+      <div>
+        <h2 class="sign" id="app-h">Get Piccolo'd &amp; skip the queue.</h2>
+        <p class="lead">Order ahead from your nearest store, earn rewards, and walk straight past the line. Your first coffee's on us.</p>
+        <div class="plaques">
+          <a class="plaque" href="https://apps.apple.com/au/app/piccolo-me/id1556176620"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10.5 18.5h3"/></svg><span><small>Download on the</small><b>App Store</b></span></a>
+          <a class="plaque" href="https://play.google.com/store/apps/details?id=com.piccolome"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5v17l13-8.5z"/></svg><span><small>Get it on</small><b>Google Play</b></span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stores -->
+  <section class="stores" id="stores" aria-labelledby="stores-h">
+    <div class="stores-inner">
+      <div class="stores-head">
+        <div>
+          <h2 class="sign" id="stores-h">Find your local</h2>
+          <p class="lead" style="margin-top:12px">Cafés, drive-thrus and kiosks across NSW, VIC, ACT and SA. Friday hours shown.</p>
+        </div>
+        <label class="field">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+          <span class="sr-only">Search stores by suburb, campus or postcode</span>
+          <input id="storeQ" type="search" placeholder="Suburb, campus or postcode" autocomplete="off">
+        </label>
+      </div>
+      <div class="letterboard" style="padding:0">
+        <ul class="directory" id="dir"></ul>
+        <p class="dir-empty" id="dirEmpty">No Piccolo Me there yet. Try a nearby suburb, or <a href="https://piccolome.com.au/locations/">see every store</a>.</p>
+      </div>
+      <div class="stores-foot">
+        <a href="https://piccolome.com.au/locations/">See every store</a>
+        <a href="https://piccolome.com.au/lb">Piccolo Me Lebanon</a>
+        <span id="dirCount"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Family -->
+  <section class="family" aria-labelledby="family-h">
+    <div class="family-inner">
+      <div>
+        <h2 class="sign" id="family-h">Family owned since 2012.</h2>
+        <span class="script">Charlie &amp; Roy, est. 2012</span>
+        <p>Charlie and Roy grew up surrounded by family, with their dad in hospitality for most of their teenage years. Charlie started as a barista and went on to win Sydney's favourite café award. Roy was a barista too, while studying marketing full time.</p>
+        <p>Making food and coffee every day is the only thing they know how to do. Piccolo Me is the place they built for the laughs, the regulars and the morning rush.</p>
+      </div>
+      <ul class="decals" id="awards">
+        <li class="award"><small>QSR Media Awards</small><b>2017</b><span>Rising Star</span></li>
+        <li class="award"><small>QSR Media Awards</small><b>2023</b><span>Delivery Initiative</span></li>
+        <li class="award"><small>QSR Media Awards</small><b>2024</b><span>Editor's Choice</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Routes -->
+  <section class="routes" aria-labelledby="routes-h">
+    <h2 class="sign" id="routes-h">Round the side</h2>
+    <div class="blades">
+      <div class="blade-wrap"><a class="blade" href="https://catering.piccolome.com.au/"><div class="blade-body"><p class="sign">Catering</p><p>We're really popular at parties. Platters for the office, the birthday and everything between.</p><span class="go">See the catering menu <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+      <div class="blade-wrap"><a class="blade" href="https://piccolome.com.au/franchise/become-a-franchisee/"><div class="blade-body"><p class="sign">Franchise</p><p>We're expanding. Become part of the Piccolo Me crew.</p><span class="go">Franchise with us <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+      <div class="blade-wrap"><a class="blade" href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs"><div class="blade-body"><p class="sign">Careers</p><p>Join our caffeinated family. We're hiring, find out where.</p><span class="go">View jobs <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></div></a></div>
+    </div>
+  </section>
+</main>
+
+<div class="tiles" aria-hidden="true"></div>
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <a class="wm" href="#top" aria-label="Piccolo Me, back to top"><b>piccolo</b><i>me</i><small>crafted for<br>the everyday</small></a>
+      <p class="tagline">Built on family, powered by caffeine. The best part of the AM is PM.</p>
+      <div class="socials">
+        <a href="https://www.instagram.com/piccolome/" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg></a>
+        <a href="https://www.tiktok.com/@piccolome" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5"/><path d="M14 3c.5 2.6 2.4 4.4 5 4.6"/></svg></a>
+        <a href="https://www.facebook.com/piccolomeau" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 11h8"/></svg></a>
+        <a href="https://au.linkedin.com/company/piccolome" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v7M8 7v.01M12 17v-4a2.5 2.5 0 0 1 5 0v4M12 10v7"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <h3>Eat &amp; drink</h3>
+      <ul>
+        <li><a href="https://piccolome.bitebusiness.com/">Order online</a></li>
+        <li><a href="#kitchen">Menu</a></li>
+        <li><a href="#mixolos">Mixolos</a></li>
+        <li><a href="#app">Get the app</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Work with us</h3>
+      <ul>
+        <li><a href="https://catering.piccolome.com.au/">Catering</a></li>
+        <li><a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchising</a></li>
+        <li><a href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs">Careers</a></li>
+        <li><a href="https://piccolome.com.au/franchise/wholesale-registration/">Wholesale registration</a></li>
+        <li><a href="https://piccolome.com.au/franchise/wholesale-login/">Wholesale login</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Find us</h3>
+      <ul>
+        <li><a href="https://piccolome.com.au/locations/">Locations</a></li>
+        <li><a href="https://piccolome.com.au/lb">Lebanon</a></li>
+        <li><a href="https://piccolome.com.au/contact-us/">Contact us</a></li>
+        <li><a href="https://piccolome.com.au/terms-conditions/">Terms &amp; conditions</a></li>
+        <li><a href="https://piccolome.com.au/privacy-policy/">Privacy policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="legal">
+    <span>© 2026 Piccolo Me. All rights reserved.</span>
+    <span>Design mockup: product photography is AI-generated for illustration and the wordmark is set in type.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const G = typeof gsap !== 'undefined';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const IMG = n => `../../assets/web/${n}.webp`;
+  const isMobile = () => innerWidth <= 860;
+
+  /* ---------------- data ---------------- */
+  const drinks = [
+    { name: 'Blue Dream', img: 'mixolo-blue-dream', price: '9.50', glow: 'rgba(40,170,230,.30)',
+      tag: 'Sudachi Lime Red Bull infused with calamansi & blue curacao.',
+      desc: 'Sudachi Lime Red Bull infused with calamansi and blue curacao, poured over a lot of ice.' },
+    { name: 'Cherry Kiss', img: 'mixolo-cherry-kiss', price: '9.50', glow: 'rgba(230,40,90,.28)',
+      tag: 'Cherry Red Bull infused with calamansi.',
+      desc: 'Cherry Red Bull infused with calamansi, cherries on top, over ice.' },
+    { name: 'Citrus Blast', img: 'mixolo-citrus-blast', price: '9.50', glow: 'rgba(255,170,30,.28)',
+      tag: 'Original Red Bull infused with calamansi.',
+      desc: 'Original Red Bull infused with calamansi, finished with a dried orange wheel.' }
+  ];
+  // [img, label, x%, y%, width% (desktop), rotation, width% (mobile), extra filter]
+  const CANBLUE = 'hue-rotate(135deg) saturate(.75) brightness(1.05)';
+  const parts = [
+    [['can-lime', 'Red Bull Sudachi Lime', 9, 54, 8.5, -6, 10],
+     ['calamansi-half', 'Calamansi', 30, 19, 9, 8, 20],
+     ['calamansi-whole', 'More calamansi', 28, 72, 8, -10, 19],
+     ['splash-blue', 'Blue curacao', 72, 20, 14, 0, 24],
+     ['orange-wheel', 'Dried orange wheel', 90, 42, 10, 14, 20],
+     ['ice-cube-b', 'Ice. Lots of it.', 71, 74, 11, -6, 21]],
+    [['can-cherry', 'Red Bull Cherry', 10, 52, 8.5, 6, 10],
+     ['cherries', 'Cherries on top', 28, 20, 9, -8, 19],
+     ['calamansi-half', 'Calamansi', 28, 72, 8, 10, 19],
+     ['splash-cherry', 'The pour', 72, 20, 13, 0, 24],
+     ['orange-wheel', 'Dried orange wheel', 90, 42, 10, -12, 20],
+     ['ice-cube-b', 'Ice. Lots of it.', 71, 74, 11, 6, 21]],
+    [['can-lime', 'Red Bull Original', 10, 52, 8.5, -6, 10, CANBLUE],
+     ['calamansi-half', 'Calamansi', 28, 20, 9, 8, 20],
+     ['calamansi-whole', 'More calamansi', 28, 72, 8, -10, 19],
+     ['ice-cube-a', 'Ice', 72, 20, 9, -8, 19],
+     ['orange-wheel', 'Dried orange wheel', 90, 42, 10, 10, 21],
+     ['ice-cube-b', 'More ice', 71, 74, 11, 6, 21]]
+  ];
+  // mobile homes: two rows of three under the cup
+  const mobileHomes = [[48, 9], [48, 25], [48, 41], [48, 57], [48, 73], [48, 89]];
+
+  const dishes = [
+    { name: 'Smashed Avo & Feta', price: '12.00', desc: 'Smashed avo & feta on sourdough toast with lemon & micro herbs.' },
+    { name: 'Papa Piccolo', price: '14.90', desc: 'Chicken, cheese, lettuce, avocado, tomato & pesto mayo.' },
+    { name: 'Bacon & Egg Roll', price: '9.50', desc: 'On a soft roll with your choice of sauce.' },
+    { name: "Piccolo'd Meal", price: '24.90', desc: 'Any burger or wrap + 600ml bottle drink + side fries + a Bambino cone. Limited time.' },
+    { name: 'Almond Croissant', price: '7.00', desc: 'From the Sweets & Treats menu.' },
+    { name: 'Flat White', price: '4.70', desc: 'Our signature coffee blend. 580 kJ.' }
+  ];
+
+  const stores = [
+    ['Eastern Creek', '10 Battalion Close, Eastern Creek NSW 2766', '5:30am – 2:15pm'],
+    ['Silverwater', '13/1 Millennium Court, Silverwater NSW 2128', '5am – 2:30pm'],
+    ['Church St, Parramatta', '460 Church St, Parramatta NSW 2150', '7am – 3pm'],
+    ['Elizabeth St, Sydney CBD', '80 Elizabeth St, Sydney NSW 2000', '7am – 2:15pm'],
+    ['Royal Botanic Gardens', 'Opposite 143 Macquarie St, Sydney NSW 2000', '6:30am – 2:30pm'],
+    ['WSU Westmead', '160 Hawkesbury Rd, Westmead NSW 2145', '6:30am – 4:30pm'],
+    ['Ryde Hospital', 'Denistone Rd, Denistone NSW 2114', '6:45am – 2pm'],
+    ['Penrith', '121 Henry St, Penrith NSW 2750', '6:30am – 2pm'],
+    ['Lonsdale St, Melbourne', '456 Lonsdale St, Melbourne VIC 3000', '7am – 2:30pm'],
+    ['Anketell St, Canberra', '229/150 Anketell St, Greenway ACT', '6:30am – 2:30pm'],
+    ['Innovation Campus, Wollongong', '68 Squires Way, North Wollongong NSW 2500', 'See store for hours']
+  ];
+
+  const moods = [
+    { s: 'The Sparky', p: 'Triple ristretto & ¾ flat white. $5.50. Your day, jump-started.' },
+    { s: 'A Blue Dream Mixolo', p: 'Sudachi Lime Red Bull, calamansi, blue curacao, a lot of ice. $9.50. Contains caffeine.' },
+    { s: 'A Guylian Mocha', p: 'Melted Guylian Belgian chocolate with our signature blend. $7.00.' }
+  ];
+
+  /* ---------------- always-on (no animation library needed) ---------------- */
+  // mobile nav
+  const fascia = $('.fascia'), toggle = $('.nav-toggle');
+  toggle.addEventListener('click', () => {
+    const open = fascia.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', open);
+    toggle.textContent = open ? 'Close' : 'Menu';
+  });
+  $$('.nav a').forEach(a => a.addEventListener('click', () => { fascia.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); toggle.textContent = 'Menu'; }));
+
+  // store directory
+  const dir = $('#dir'), q = $('#storeQ'), empty = $('#dirEmpty'), dirCount = $('#dirCount');
+  dir.innerHTML = stores.map(s => `<li class="dir-row" data-k="${(s[0] + ' ' + s[1]).toLowerCase()}"><span class="nm">${s[0]}</span><span class="ad">${s[1]}</span><span class="hr">${s[2]}</span><a href="https://piccolome.bitebusiness.com/" aria-label="Order from ${s[0]}">Order</a></li>`).join('');
+  const rows = $$('.dir-row', dir);
+  const filter = () => {
+    const v = q.value.trim().toLowerCase();
+    let n = 0;
+    rows.forEach(r => { const hit = !v || r.dataset.k.includes(v); r.hidden = !hit; if (hit) n++; });
+    empty.style.display = n ? 'none' : 'block';
+    dirCount.textContent = v ? `${n} of ${rows.length} shown` : '';
+  };
+  q.addEventListener('input', filter);
+
+  // mood picker
+  const moodOut = $('#moodOut');
+  $$('[data-mood]').forEach(b => b.addEventListener('click', () => {
+    $$('[data-mood]').forEach(x => x.setAttribute('aria-pressed', x === b));
+    $$('[data-mood]').forEach(x => x.setAttribute('aria-selected', x === b));
+    const m = moods[+b.dataset.mood];
+    moodOut.innerHTML = `<span class="script">${m.s}.</span><p>${m.p}</p><a class="btn" href="https://piccolome.bitebusiness.com/">Start your order <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>`;
+    if (G && !RM) {
+      const s = $('.script', moodOut);
+      gsap.fromTo(s, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .8, ease: 'power2.inOut' });
+      gsap.fromTo($$('p, .btn', moodOut), { autoAlpha: 0, y: 10 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out', delay: .35, stagger: .08 });
+    }
+  }));
+
+  if (!G) { window.__shopOpen = true; const s = $('.shutter'); if (s) s.remove(); return; }
+
+  /* ---------------- odometer ---------------- */
+  function Odo(el) {
+    el.textContent = '';
+    const cur = document.createElement('span'); cur.className = 'odo-cur'; cur.textContent = '$'; el.append(cur);
+    const slots = [];
+    const mk = lead => {
+      const s = document.createElement('span'); s.className = 'odo-slot' + (lead ? ' odo-lead' : ''); s.setAttribute('aria-hidden', 'true');
+      const strip = document.createElement('span'); strip.className = 'odo-strip';
+      for (let k = 0; k < 20; k++) { const d = document.createElement('span'); d.textContent = k % 10; strip.append(d); }
+      s.append(strip); el.append(s); slots.push({ s, strip, n: 0 });
+    };
+    mk(true); mk();
+    const dot = document.createElement('span'); dot.className = 'odo-dot'; dot.textContent = '.'; dot.setAttribute('aria-hidden', 'true'); el.append(dot);
+    mk(); mk();
+    const sr = document.createElement('span'); sr.className = 'sr-only'; el.append(sr);
+    function set(v, animate) {
+      const [i, d] = v.split('.');
+      const ints = i.padStart(2, ' ');
+      const ds = [ints[0], ints[1], d[0], d[1]];
+      sr.textContent = '$' + v;
+      ds.forEach((ch, k) => {
+        const sl = slots[k];
+        if (k === 0) {
+          const blank = ch === ' ';
+          sl.s.classList.toggle('blank', blank);
+          if (blank) return;
+        }
+        const n = +ch;
+        if (animate && !RM) {
+          gsap.fromTo(sl.strip, { yPercent: -sl.n * 5 }, { yPercent: -(n + 10) * 5, duration: 1.1 + k * .12, ease: 'expo.out', overwrite: true,
+            onComplete: () => gsap.set(sl.strip, { yPercent: -n * 5 }) });
+        } else gsap.set(sl.strip, { yPercent: -n * 5 });
+        sl.n = n;
+      });
+    }
+    set(el.dataset.value, false);
+    return { set };
+  }
+  const heroOdo = Odo($('#heroOdo')), dOdo = Odo($('#dOdo')), kOdo = Odo($('#kOdo'));
+
+  /* ---------------- smooth scroll ---------------- */
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (!RM && window.Lenis) {
+    lenis = new Lenis({ lerp: .1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href');
+    const t = id.length > 1 && $(id);
+    if (!t && id !== '#top') return;
+    e.preventDefault();
+    const target = id === '#top' ? 0 : t;
+    if (lenis) lenis.scrollTo(target, { duration: 1.4 });
+    else (id === '#top' ? scrollTo({ top: 0 }) : t.scrollIntoView());
+  }));
+
+  const swapText = (el, text) => {
+    if (RM) { el.textContent = text; return; }
+    gsap.timeline()
+      .to(el, { autoAlpha: 0, y: -6, duration: .16, ease: 'power2.in' })
+      .add(() => { el.textContent = text; })
+      .to(el, { autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out' });
+  };
+
+  /* ---------------- window turntable ---------------- */
+  const win = $('#window'), ttImgs = $$('.tt-drink'), spin = $('.plinth-spin'), hole = $('.plinth-hole'), tag = $('#tag');
+  gsap.set(ttImgs.slice(1), { autoAlpha: 0 });
+  let hi = 0, htl;
+  function turn(dir) {
+    if (htl && htl.isActive()) htl.progress(1);
+    const prev = hi; hi = (hi + dir + drinks.length) % drinks.length;
+    const out = ttImgs[prev], inn = ttImgs[hi], d = drinks[hi];
+    swapText($('#tagName'), d.name); swapText($('#tagDesc'), d.tag);
+    heroOdo.set(d.price, true);
+    $('#ttCount').textContent = `${hi + 1} / ${drinks.length}`;
+    $('#ttStatus').textContent = `${d.name} Mixolo, $${d.price}`;
+    if (RM) {
+      htl = gsap.timeline().to(out, { autoAlpha: 0, duration: .3 }).to(inn, { autoAlpha: 1, duration: .4 }, 0).set(win, { '--glow': d.glow }, 0);
+      return;
+    }
+    htl = gsap.timeline()
+      .to(spin, { rotation: '+=' + dir * 220, duration: 1.6, ease: 'power3.inOut' }, 0)
+      .to(hole, { scale: 1, duration: .35, ease: 'power2.out' }, .05)
+      .to(out, { yPercent: 108, scaleX: .88, rotation: dir * 2, duration: .62, ease: 'power3.in' }, 0)
+      .set(out, { autoAlpha: 0, yPercent: 0, scaleX: 1, rotation: 0 })
+      .fromTo(inn, { autoAlpha: 1, yPercent: 108, scaleX: .88, rotation: -dir * 3 }, { yPercent: 0, scaleX: 1, rotation: 0, duration: 1.05, ease: 'expo.out' }, .56)
+      .to(hole, { scale: 0, duration: .38, ease: 'power2.in' }, .98)
+      .to(win, { '--glow': d.glow, duration: 1.1, ease: 'power2.inOut' }, .2)
+      .to(tag, { keyframes: [
+        { rotate: -dir * 9, duration: .32, ease: 'power2.out' },
+        { rotate: dir * 5, duration: .42, ease: 'sine.inOut' },
+        { rotate: -dir * 2, duration: .42, ease: 'sine.inOut' },
+        { rotate: 0, duration: .5, ease: 'sine.out' }] }, .12);
+  }
+  $('#ttNext').addEventListener('click', () => turn(1));
+  $('#ttPrev').addEventListener('click', () => turn(-1));
+
+  /* ---------------- push the door: the primary action swings the door before navigating ---------------- */
+  const push = $('.push'), leaf = $('.door-leaf'), gap = $('.door-gap');
+  push.addEventListener('click', e => {
+    if (RM || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    leaf.style.transition = 'none';
+    gsap.timeline({ onComplete: () => { location.href = push.href; } })
+      .to(gap, { opacity: 1, duration: .25 }, 0)
+      .to(leaf, { rotationY: -68, duration: .6, ease: 'power3.in' }, 0);
+  });
+  addEventListener('pageshow', () => { gsap.set(leaf, { clearProps: 'transform,transition' }); gsap.set(gap, { clearProps: 'opacity' }); });
+
+  /* ---------------- opening ritual ---------------- */
+  const shutter = $('.shutter'), sign = $('.open-sign'), wipe = $('#wipeRect');
+  function openShop() {
+    window.__shopOpen = true;
+    const tl = gsap.timeline({ onComplete: () => { lenis && lenis.start(); } });
+    if (shutter && !RM) {
+      lenis && lenis.stop();
+      tl.to(shutter, { y: 10, duration: .14, ease: 'power1.out' })
+        .to(shutter, { yPercent: -104, y: 0, duration: 1.05, ease: 'expo.inOut' })
+        .add(() => shutter.remove());
+      tl.from(ttImgs[0], { yPercent: 108, scaleX: .88, duration: 1.15, ease: 'expo.out' }, .75)
+        .from(spin, { rotation: -200, duration: 1.8, ease: 'power3.out' }, .6)
+        .fromTo(wipe, { attr: { width: 0 } }, { attr: { width: 1000 }, duration: 1.3, ease: 'power2.inOut' }, .7)
+        .from(tag, { rotate: 14, y: -30, autoAlpha: 0, duration: 1.2, ease: 'expo.out' }, 1.05)
+        .fromTo(sign, { rotationY: 180 }, { rotationY: 0, duration: 1.1, ease: 'expo.out' }, 1.15)
+        .from('.aframe', { y: 30, autoAlpha: 0, duration: .9, ease: 'expo.out' }, 1.25);
+      const skip = () => { if (tl.isActive()) tl.progress(1); off(); };
+      const off = () => ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => removeEventListener(e, skip));
+      ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(e => addEventListener(e, skip, { passive: true }));
+    } else if (shutter) shutter.remove();
+  }
+  Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 900))]).then(openShop);
+
+  /* ---------------- decomposition ---------------- */
+  const dParts = $('#dParts'), dStage = $('#dStage'), dFull = $('#dFull'), dEmpty = $('#dEmpty'), dFrame = $('#decompFrame');
+  let dIdx = 0, dtl = null, dTarget = 0;
+  function buildDecomp() {
+    if (dtl) dtl.kill();
+    dParts.innerHTML = '';
+    const mob = isMobile();
+    const list = parts[dIdx];
+    const els = list.map((p, k) => {
+      const [img, label, x, y, w, rot, wm, f] = p;
+      const [mx, my] = mobileHomes[k];
+      const fig = document.createElement('figure');
+      fig.className = 'part' + (!mob && img.startsWith('can') ? ' lbl-up' : '');
+      fig.style.setProperty('--x', mob ? mx : x);
+      fig.style.setProperty('--y', mob ? my : y);
+      fig.style.setProperty('--w', mob ? (img.startsWith('can') ? 5.5 : 12) : w);
+      fig.innerHTML = `<img src="${IMG(img)}" alt="" style="${f ? `filter:${f} drop-shadow(0 14px 14px rgba(0,0,0,.5))` : ''}"><figcaption class="part-label"><span class="disc">${k + 1}</span><span class="lbl">${label}</span></figcaption>`;
+      fig.dataset.rot = mob ? 0 : rot;
+      dParts.append(fig);
+      return fig;
+    });
+    const sr = dStage.getBoundingClientRect();
+    const cx = sr.left + sr.width * (mob ? .23 : .5), cy = sr.top + sr.height * (mob ? .44 : .48);
+    dtl = gsap.timeline({ paused: true });
+    dtl.fromTo(dFull, { autoAlpha: 1 }, { autoAlpha: 0, duration: .22, ease: 'none' }, .04)
+       .fromTo(dEmpty, { autoAlpha: 0 }, { autoAlpha: 1, duration: .22, ease: 'none' }, .04);
+    els.forEach((el, k) => {
+      const r = el.getBoundingClientRect();
+      const dx = cx - (r.left + r.width / 2), dy = cy - (r.top + r.height / 2);
+      dtl.fromTo(el, { x: dx, y: dy, scale: .22, rotation: (k % 2 ? -1 : 1) * 50, autoAlpha: 0 },
+        { x: 0, y: 0, scale: 1, rotation: +el.dataset.rot, autoAlpha: 1, duration: .48, ease: 'power3.out' }, .06 + k * .045);
+      const lab = $('.part-label', el), disc = $('.disc', el);
+      dtl.fromTo(disc, { scale: 0 }, { scale: 1, duration: .14, ease: 'back.out(2.5)' }, .52 + k * .05)
+         .fromTo(lab, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .22, ease: 'power1.inOut' }, .55 + k * .05);
+    });
+    dtl.to({}, { duration: .12 });
+  }
+  function setDrink(i) {
+    if (i === dIdx) return;
+    dIdx = i;
+    const d = drinks[i];
+    $$('.decomp .tab').forEach(t => t.setAttribute('aria-selected', +t.dataset.i === i));
+    swapText($('#dName'), d.name); swapText($('#dDesc'), d.desc);
+    dOdo.set(d.price, true);
+    gsap.to(dFrame, { '--dglow': d.glow, duration: .9 });
+    const go = () => {
+      dFull.src = IMG(d.img);
+      buildDecomp();
+      if (RM) { dtl.progress(1); return; }
+      dtl.progress(0);
+      gsap.to(dtl, { progress: dTarget, duration: 1.1, ease: 'power3.out' });
+    };
+    if (RM) go();
+    else gsap.to([dFull, dParts], { autoAlpha: 0, duration: .2, onComplete: () => { gsap.set(dParts, { autoAlpha: 1 }); go(); } });
+  }
+  $$('.decomp .tab').forEach(t => t.addEventListener('click', () => setDrink(+t.dataset.i)));
+
+  /* ---------------- Papa Piccolo build ---------------- */
+  const layers = [
+    ['layer-bread-top', 'The lid', .361], ['layer-chicken', 'Chicken', .263], ['layer-cheese', 'Cheese', .292],
+    ['layer-lettuce', 'Lettuce', .312], ['layer-avocado', 'Avocado', .366], ['layer-tomato', 'Tomato', .349],
+    ['layer-pesto-mayo', 'Pesto mayo', .138], ['layer-bread-bottom', 'The base', .322]];
+  // visual centre lines (in widths) when assembled
+  const assembledC = [.17, .33, .37, .41, .445, .48, .515, .6];
+  const stack = $('#stack');
+  stack.innerHTML = layers.map((l, k) => `<div class="layer" style="z-index:${20 - k}"><img src="${IMG(l[0])}" alt="" loading="lazy"><span class="layer-label"><span class="disc">${k + 1}</span><span class="lbl">${l[1]}</span></span></div>`).join('');
+  const layerEls = $$('.layer', stack);
+  function layoutStack() {
+    const mob = isMobile();
+    const wrapH = $('.stack-wrap').getBoundingClientRect().height || innerHeight * .8;
+    const W = Math.min(mob ? innerWidth * .56 : 380, (wrapH * .92) / 2.05);
+    const gap = .235 * W;
+    const explodedC = layers.map((_, k) => .16 * W + k * gap);
+    const H = explodedC[7] + .2 * W;
+    stack.style.setProperty('--W', W + 'px'); stack.style.setProperty('--H', H + 'px');
+    const asmOffset = (H - (assembledC[7] + .17) * W) / 2;
+    layerEls.forEach((el, k) => {
+      const h = layers[k][2] * W;
+      el.dataset.a = asmOffset + assembledC[k] * W - h / 2;
+      el.dataset.e = explodedC[k] - h / 2;
+    });
+  }
+  function buildStack() {
+    layoutStack();
+    const labels = $$('.layer-label', stack);
+    if (RM) { layerEls.forEach(el => gsap.set(el, { y: +el.dataset.e })); return; }
+    const btl = gsap.timeline({ scrollTrigger: { trigger: '.build', start: 'top top', end: () => '+=' + innerHeight * 1.5, pin: '.build-pin', scrub: .9, invalidateOnRefresh: true } });
+    layerEls.forEach((el, k) => {
+      btl.fromTo(el, { y: () => +el.dataset.a, rotation: 0 }, { y: () => +el.dataset.e, rotation: (k % 2 ? 1.5 : -1.5), duration: .6, ease: 'power2.inOut' }, .12);
+    });
+    btl.fromTo(labels, { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', duration: .12, stagger: .05, ease: 'none' }, .62)
+       .to({}, { duration: .12 });
+  }
+
+  /* ---------------- kitchen pass ---------------- */
+  const plates = $$('.plate'), disc = $('#passDisc'), lbName = $('#lbName'), lbDesc = $('#lbDesc');
+  gsap.set(plates.slice(1), { autoAlpha: 0 });
+  const letterHTML = s => s.split(' ').map(w => `<span class="w">${[...w].map(c => `<span class="ch">${c.replace('&', '&amp;')}</span>`).join('')}</span>`).join('');
+  const jiggle = () => $$('.ch', lbName).forEach(c => gsap.set(c, { rotation: gsap.utils.random(-2.2, 2.2), y: gsap.utils.random(-1.5, 1.5) }));
+  lbName.innerHTML = letterHTML(dishes[0].name); jiggle();
+  let ki = 0, ktl;
+  function pass(dir) {
+    if (ktl && ktl.isActive()) ktl.progress(1);
+    const prev = ki; ki = (ki + dir + dishes.length) % dishes.length;
+    const out = plates[prev], inn = plates[ki], d = dishes[ki];
+    $('#kCount').textContent = `${ki + 1} / ${dishes.length}`;
+    $('#kStatus').textContent = `${d.name}, $${d.price}`;
+    kOdo.set(d.price, true);
+    if (RM) {
+      lbName.innerHTML = letterHTML(d.name); lbDesc.textContent = d.desc;
+      ktl = gsap.timeline().to(out, { autoAlpha: 0, duration: .3 }).to(inn, { autoAlpha: 1, duration: .4 }, 0);
+      return;
+    }
+    const oldCh = $$('.ch', lbName);
+    ktl = gsap.timeline()
+      .to(out, { rotation: -125 * dir, scale: .3, autoAlpha: 0, filter: 'blur(8px) brightness(.35)', duration: .66, ease: 'power3.in' }, 0)
+      .to(disc, { rotation: '+=' + dir * 160, duration: 1.5, ease: 'power3.inOut' }, 0)
+      .fromTo(inn, { rotation: 145 * dir, scale: .3, autoAlpha: 0, filter: 'blur(8px) brightness(.35)' },
+        { rotation: 0, scale: 1, autoAlpha: 1, filter: 'blur(0px) brightness(1)', duration: 1.1, ease: 'expo.out' }, .5)
+      .to(oldCh, { y: -16, autoAlpha: 0, rotation: () => gsap.utils.random(-25, 25), duration: .22, stagger: .012, ease: 'power2.in' }, 0)
+      .to(lbDesc, { autoAlpha: 0, y: -8, duration: .2 }, 0)
+      .add(() => {
+        lbName.innerHTML = letterHTML(d.name); lbDesc.textContent = d.desc;
+        const ch = $$('.ch', lbName);
+        gsap.fromTo(ch, { y: 22, autoAlpha: 0, rotation: () => gsap.utils.random(-18, 18) },
+          { y: () => gsap.utils.random(-1.5, 1.5), autoAlpha: 1, rotation: () => gsap.utils.random(-2.2, 2.2), duration: .55, stagger: .022, ease: 'expo.out' });
+        gsap.fromTo(lbDesc, { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .5, ease: 'expo.out', delay: .2 });
+      }, .36);
+  }
+  $('#kNext').addEventListener('click', () => pass(1));
+  $('#kPrev').addEventListener('click', () => pass(-1));
+  const passEl = $('#pass');
+  let px0 = null;
+  passEl.addEventListener('pointerdown', e => { px0 = e.clientX; });
+  passEl.addEventListener('pointerup', e => { if (px0 === null) return; const dx = e.clientX - px0; px0 = null; if (Math.abs(dx) > 40) pass(dx < 0 ? 1 : -1); });
+  let kitchenInView = false;
+  new IntersectionObserver(([en]) => { kitchenInView = en.isIntersecting; }, { threshold: .4 }).observe($('#kitchen'));
+  addEventListener('keydown', e => {
+    if (!kitchenInView || /input|textarea/i.test(document.activeElement.tagName)) return;
+    if (e.key === 'ArrowRight') pass(1);
+    if (e.key === 'ArrowLeft') pass(-1);
+  });
+
+  /* ---------------- scroll scenes ---------------- */
+  function scenes() {
+    // decomposition: pinned window, scroll drives the timeline with a little lag for smoothness
+    buildDecomp();
+    if (RM) { dtl.progress(1); }
+    else {
+      ScrollTrigger.create({
+        trigger: '.decomp', start: 'top top', end: () => '+=' + innerHeight * 1.7, pin: '.decomp-pin', invalidateOnRefresh: true,
+        onUpdate: s => { dTarget = s.progress; gsap.to(dtl, { progress: dTarget, duration: .7, ease: 'power3.out', overwrite: true }); }
+      });
+    }
+    buildStack();
+
+    if (!RM) {
+      // Piccologato: the cone lifts off the espresso, beans spread
+      gsap.timeline({ scrollTrigger: { trigger: '#pgStage', start: 'top 80%', end: 'center 40%', scrub: .9 } })
+        .fromTo('.pg-cone', { rotation: 172, xPercent: -40, yPercent: 62 }, { rotation: 10, xPercent: 0, yPercent: 0, ease: 'power2.inOut' }, 0)
+        .fromTo('.pg-beans', { xPercent: 40, yPercent: 10, scale: .7, autoAlpha: .3 }, { xPercent: 0, yPercent: 0, scale: 1, autoAlpha: 1, ease: 'power2.out' }, .1)
+        .fromTo('#pgStage .part-label', { clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0 0% 0 0)', stagger: .12, ease: 'none' }, .55);
+      // Window decals go up one at a time
+      gsap.from('#awards .award', { scale: .6, autoAlpha: 0, rotation: -25, duration: .9, ease: 'expo.out', stagger: .14,
+        scrollTrigger: { trigger: '#awards', start: 'top 80%', once: true } });
+      gsap.from('#decal', { scale: .7, rotation: -40, autoAlpha: 0, duration: 1.1, ease: 'expo.out',
+        scrollTrigger: { trigger: '#app', start: 'top 70%', once: true } });
+    }
+  }
+  scenes();
+
+  let lastW = innerWidth;
+  ScrollTrigger.addEventListener('refreshInit', () => {
+    layoutStack();
+    if (innerWidth === lastW) return;
+    lastW = innerWidth;
+    buildDecomp(); dtl.progress(RM ? 1 : dTarget);
+  });
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

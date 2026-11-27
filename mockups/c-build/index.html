@@ -1,0 +1,1315 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piccolo Me · The Build Manual</title>
+<meta name="description" content="Coffee, food and Mixolos from Piccolo Me, crafted for the everyday. See what goes into every build, then order it built.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500;700&family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="../../assets/web/cup-empty.webp">
+<link rel="preload" as="image" href="../../assets/web/mixolo-blue-dream.webp">
+<style>
+:root{
+  --paper:#E3EAEF; --paper-deep:#D5DEE5; --ink:#121417; --ink-2:#394148; --white:#FFFFFF; --yellow:#FFC845;
+  --hair:1.25px; --head:64px; --radius:6px;
+  --font:'Schibsted Grotesk',system-ui,sans-serif; --mono:'Martian Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;scrollbar-color:var(--ink) var(--paper);scrollbar-width:thin;text-size-adjust:100%}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;font-size:17px;line-height:1.55;background-color:var(--paper);
+  background-image:linear-gradient(rgba(18,20,23,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,20,23,.045) 1px,transparent 1px);
+  background-size:32px 32px;overflow-x:hidden}
+::selection{background:var(--yellow);color:var(--ink)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--paper)}
+::-webkit-scrollbar-thumb{background:var(--ink);border:3px solid var(--paper);border-radius:10px}
+:focus-visible{outline:2.5px solid var(--ink);outline-offset:3px;border-radius:4px}
+input{caret-color:var(--ink)}
+img{max-width:100%}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1.25px}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:.98;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--yellow);padding:10px 14px;border:var(--hair) solid var(--ink);border-radius:var(--radius);font-weight:700}
+.skip:focus{top:12px}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 22px;border-radius:var(--radius);font:700 16px/1 var(--font);text-decoration:none;cursor:pointer;border:var(--hair) solid var(--ink);transition:transform .2s var(--ease),background-color .2s,color .2s}
+.btn-ink{background:var(--ink);color:var(--yellow)}
+.btn-ink .mono{color:var(--white);font-weight:500;font-size:14px}
+.btn-ink:hover{transform:translateY(-2px);background:#000}
+.btn-ink:active{transform:translateY(0)}
+.btn-line{background:var(--white);color:var(--ink)}
+.btn-line:hover{background:var(--yellow)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- header ---------- */
+.site-head{position:fixed;inset:0 0 auto;height:var(--head);display:flex;align-items:stretch;gap:28px;padding:0 24px 0 28px;background:var(--paper);border-bottom:var(--hair) solid var(--ink);z-index:60}
+.wordmark{display:grid;grid-template-columns:auto auto;column-gap:6px;align-content:center;text-decoration:none;color:var(--ink);font-weight:800;letter-spacing:-.06em;font-size:25px;line-height:.74}
+.wordmark .w1{grid-column:1/3}
+.wordmark .w2{grid-column:1;position:relative}
+.wordmark .w2 sup{font-size:7px;letter-spacing:0;position:absolute;top:2px;right:-7px;font-weight:600}
+.wordmark .wt{grid-column:2;align-self:end;font-size:7.5px;line-height:1.05;letter-spacing:0;font-weight:600;padding:0 0 1px 6px}
+.tabs{display:flex;align-items:flex-end;margin-left:auto;list-style:none;padding:0;margin-top:0;margin-bottom:-1.25px}
+.tabs a{display:block;padding:9px 15px 11px;margin-left:-1.25px;border:var(--hair) solid var(--ink);border-bottom-color:var(--ink);border-radius:7px 7px 0 0;background:var(--paper);font-weight:600;font-size:14px;line-height:1;text-decoration:none;transition:background-color .2s,padding .25s var(--ease)}
+.tabs a:hover{background:var(--white);padding-bottom:15px}
+.tabs a[aria-current="true"]{background:var(--yellow);padding-bottom:15px;border-bottom-color:var(--yellow)}
+.head-order{align-self:center;padding:11px 16px;font-size:14px;white-space:nowrap;flex:none}
+.head-order .t-short{display:none}
+.contents-toggle{display:none}
+
+/* ---------- spread (hero + pinned assembly) ---------- */
+.spread-wrap{padding-top:var(--head)}
+.spread{position:relative;height:calc(100svh - var(--head));min-height:600px;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);grid-template-rows:minmax(0,1fr) auto;background-color:var(--paper);
+  background-image:linear-gradient(rgba(18,20,23,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,20,23,.045) 1px,transparent 1px);background-size:32px 32px;background-position:0 -64px}
+.page-left{position:relative;padding:clamp(16px,3vh,36px) 44px 14px 56px;display:flex;flex-direction:column;gap:clamp(8px,1.5vh,16px);min-height:0}
+.page-left .parts-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:repeat(3,auto);grid-auto-flow:column;column-gap:20px}
+.page-left .parts-list li{grid-template-columns:24px 28px minmax(0,1fr) auto;gap:8px;font-size:14px;line-height:1.2;padding:5px 0}
+.page-left .parts-list li .q{font-size:12px}
+.page-left .parts-list img{width:28px;height:28px}
+.page-left::after{content:"";position:absolute;inset:0 0 0 auto;width:70px;background:linear-gradient(270deg,rgba(18,20,23,.075),transparent);pointer-events:none}
+.page-right{position:relative;border-left:1px solid rgba(18,20,23,.3);min-height:0}
+.page-right::before{content:"";position:absolute;inset:0 auto 0 0;width:70px;background:linear-gradient(90deg,rgba(18,20,23,.075),transparent);pointer-events:none}
+.build-title{font-size:clamp(44px,5.2vw,78px)}
+.build-title .t-sub{display:block;font-weight:600;letter-spacing:-.015em;font-size:clamp(17px,1.45vw,21px);margin-top:14px;line-height:1.25;max-width:30ch}
+.build-desc{font-size:16px;max-width:38ch;color:var(--ink-2)}
+.build-meta{font:500 13px/1.3 var(--font);display:flex;gap:14px;flex-wrap:wrap}
+.build-meta span{display:inline-flex;gap:6px;align-items:center}
+.build-meta b{font-weight:700}
+.variants{display:flex;gap:8px;flex-wrap:wrap}
+.variant{display:inline-flex;align-items:center;gap:8px;padding:5px 14px 5px 5px;border:var(--hair) solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);font:600 14px/1 var(--font);cursor:pointer;transition:background-color .2s}
+.variant img{width:28px;height:38px;object-fit:contain}
+.variant .mono{font-size:12px}
+.variant:hover{background:var(--white)}
+.variant[aria-checked="true"]{background:var(--yellow)}
+.parts-box{background:var(--white);border:var(--hair) solid var(--ink);border-radius:var(--radius);padding:12px 16px 8px;min-height:0;overflow:hidden}
+.parts-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px}
+.parts-head h2{font-size:18px;letter-spacing:-.01em}
+.parts-head .note{font-size:13px;color:var(--ink-2)}
+.parts-list{list-style:none;margin:0;padding:0}
+.parts-list li{display:grid;grid-template-columns:26px 34px minmax(0,1fr) auto;align-items:center;gap:12px;padding:4px 0;border-top:1px dashed rgba(18,20,23,.28);font-weight:600;font-size:15px}
+.parts-list li .q{font:500 13px var(--mono)}
+.parts-list img{width:34px;height:30px;object-fit:contain}
+.num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;border:var(--hair) solid var(--ink);background:var(--white);font:500 12px/1 var(--mono)}
+.warning{display:flex;gap:10px;align-items:center;font-size:13px;line-height:1.35;color:var(--ink)}
+.warning svg{width:26px;height:24px;flex:none}
+.runfoot{margin-top:auto;display:flex;justify-content:space-between;gap:12px;font:500 12px/1.4 var(--font);color:var(--ink-2)}
+@media (max-height:840px) and (min-width:901px){
+  .build-title{font-size:clamp(38px,4.4vw,60px)}
+  .build-title .t-sub{margin-top:8px}
+  .runfoot,.build-meta{display:none}
+  .stepbar{min-height:76px}
+  .parts-head{margin-bottom:2px}
+  .parts-box{padding:10px 14px 6px}
+}
+.papa-toggle[hidden]{display:none}
+.parts-strip{display:none;list-style:none;margin:0;padding:0;gap:4px}
+.parts-strip li{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:5px 0 4px;border:1px dashed rgba(18,20,23,.4);border-radius:6px;background:rgba(255,255,255,.55)}
+.parts-strip img,.parts-strip svg{width:24px;height:24px;object-fit:contain}
+.parts-strip .mono{font-size:12px;line-height:1}
+.chk{width:16px;height:16px;flex:none}
+@media (max-width:380px){ .head-order .t-long{display:none} .head-order .t-short{display:inline} }
+.reg{position:absolute;width:22px;height:22px;pointer-events:none}
+.reg-tl{left:14px;top:14px}.reg-tr{right:14px;top:14px}
+
+.stage{position:absolute;inset:18px 28px 10px;container-type:size;display:grid;place-items:center}
+.board{position:relative;width:min(100cqw,110cqh);aspect-ratio:11/10}
+.board > *{position:absolute}
+.board .overlay{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.overlay line{stroke:var(--ink);stroke-width:1.25}
+.overlay ellipse{fill:none;stroke:var(--ink);stroke-width:1.25;stroke-dasharray:5 5}
+.cup-empty,.drink-full{display:block;z-index:1;filter:drop-shadow(0 18px 18px rgba(18,20,23,.16))}
+.drink-full{z-index:2;clip-path:inset(100% 0% 0% 0%)}
+.stream{z-index:3;width:7px;border-radius:4px;background:var(--liquid,#C9E86B);transform-origin:50% 0;transform:scaleY(0);opacity:0}
+.piece{z-index:4;will-change:transform}
+.piece img,.piece svg{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(18,20,23,.17))}
+.tag{z-index:6;width:26px;height:26px;margin:-13px 0 0 -13px;display:grid;place-items:center;border-radius:50%;border:var(--hair) solid var(--ink);background:var(--white);font:500 12px/1 var(--mono)}
+
+.stepbar{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;border-top:var(--hair) solid var(--ink);min-height:88px;background:var(--paper)}
+.dots{display:flex;align-items:center;gap:6px;padding:0 24px 0 56px;list-style:none;margin:0}
+.dots button{width:34px;height:34px;border-radius:50%;border:var(--hair) solid var(--ink);background:var(--paper);color:var(--ink);font:500 12px/1 var(--mono);cursor:pointer;padding:0;transition:background-color .25s,color .25s,transform .25s var(--ease)}
+.dots button:hover{transform:scale(1.08)}
+.dots button.done{background:var(--ink);color:var(--paper)}
+.dots button.active{background:var(--yellow);color:var(--ink)}
+.step-panel{display:flex;align-items:center;gap:22px;padding:0 28px;background:var(--yellow);border-left:var(--hair) solid var(--ink);border-right:var(--hair) solid var(--ink);overflow:hidden;min-width:0}
+.step-num{font:700 46px/1 var(--mono);letter-spacing:-.04em;min-width:1.2ch}
+.step-text{min-width:0}
+.step-cap{font:800 clamp(18px,1.7vw,25px)/1.12 var(--font);letter-spacing:-.02em}
+.step-hint{display:flex;align-items:center;gap:8px;margin-top:5px;font:600 13px/1 var(--font)}
+.step-hint svg{width:12px;height:14px}
+.order-cta{display:flex;align-items:center;gap:18px;padding:0 28px}
+.order-cta p{font-weight:700;font-size:15px;line-height:1.2;max-width:15ch}
+.order-cta.ready .btn-ink{animation:nudge .9s var(--ease) 1}
+@keyframes nudge{0%{transform:scale(1)}30%{transform:scale(1.07)}100%{transform:scale(1)}}
+
+/* ---------- shared section scaffolding ---------- */
+.sec{position:relative;border-top:var(--hair) solid var(--ink)}
+.sec-inner{max-width:1440px;margin:0 auto;padding:clamp(56px,9vh,104px) 56px}
+.sec-title{font-size:clamp(40px,4.6vw,68px)}
+.lede{font-size:19px;color:var(--ink-2);max-width:42ch;margin-top:16px}
+.footnote{font:400 13px/1.5 var(--font);color:var(--ink-2)}
+
+/* ---------- kitchen carousel ---------- */
+.kitchen .sec-inner{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:40px;align-items:center;min-height:calc(100svh - var(--head))}
+.k-card{margin-top:36px;background:var(--white);border:var(--hair) solid var(--ink);border-radius:var(--radius);padding:22px 24px;max-width:480px}
+.k-card > *{will-change:auto}
+.k-index{font:700 13px/1 var(--mono);display:flex;justify-content:space-between}
+.k-index .cat{font:500 13px/1 var(--font);color:var(--ink-2)}
+.k-name{font-size:clamp(30px,2.8vw,42px);margin-top:14px}
+.k-desc{margin-top:10px;color:var(--ink-2);min-height:3.1em}
+.k-parts{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.k-parts li{font:600 13px/1 var(--font);padding:6px 9px;border:1px dashed rgba(18,20,23,.45);border-radius:4px}
+.k-buy{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:18px;padding-top:16px;border-top:var(--hair) solid var(--ink)}
+.k-price{font:700 30px/1 var(--mono);letter-spacing:-.04em}
+.k-controls{display:flex;gap:10px;margin-top:22px}
+.k-btn{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border:var(--hair) solid var(--ink);border-radius:var(--radius);background:var(--paper);color:var(--ink);font:700 15px/1 var(--font);cursor:pointer;transition:background-color .2s}
+.k-btn:hover{background:var(--white)}
+.k-btn.next{background:var(--yellow)}
+.k-btn.next:hover{background:#ffd56e}
+.k-btn svg{width:22px;height:22px}
+.k-btn:active svg{transform:rotate(-30deg);transition:transform .15s}
+.k-btn.next:active svg{transform:rotate(30deg)}
+.k-stage{position:relative;container-type:inline-size;--ring:min(560px,96cqw);--plate:min(440px,76cqw);height:min(760px,calc(100svh - var(--head) - 130px));min-height:620px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.k-ring{position:absolute;left:50%;top:0;width:var(--ring);aspect-ratio:1;transform:translateX(-50%)}
+.k-ring svg{width:100%;height:100%;overflow:visible}
+.k-plate{position:absolute;left:50%;top:calc((var(--ring) - var(--plate)) / 2);width:var(--plate);aspect-ratio:1;margin-left:calc(var(--plate) / -2);object-fit:contain;filter:drop-shadow(0 26px 24px rgba(18,20,23,.22));will-change:transform}
+.k-plate.b{opacity:0}
+.k-nextbox{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:230px;display:grid;grid-template-columns:86px 1fr;align-items:center;gap:12px;padding:12px;border:var(--hair) dashed var(--ink);border-radius:var(--radius);background:rgba(255,255,255,.55)}
+.k-nextbox .lbl{font:500 13px/1.2 var(--font);color:var(--ink-2)}
+.k-nextbox .nm{font-weight:700;font-size:15px;line-height:1.15;margin-top:4px}
+.k-thumb{width:86px;height:86px;object-fit:contain}
+
+/* ---------- papa piccolo (pinned) ---------- */
+.papa{position:relative;height:calc(100svh - var(--head));min-height:600px;display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);background-color:var(--paper);border-top:var(--hair) solid var(--ink);
+  background-image:linear-gradient(rgba(18,20,23,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(18,20,23,.045) 1px,transparent 1px);background-size:32px 32px}
+.papa-info{padding:clamp(28px,5vh,56px) 44px 28px 56px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.papa-info .parts-list li{grid-template-columns:26px minmax(0,1fr) auto;font-size:15px}
+.papa-cap{margin-top:auto;display:flex;gap:14px;align-items:center;background:var(--yellow);border:var(--hair) solid var(--ink);border-radius:var(--radius);padding:14px 18px;font-weight:800;font-size:19px;line-height:1.2}
+.papa-cap .mono{font-size:30px;font-weight:700}
+.papa-buy{display:flex;align-items:center;gap:16px}
+.papa-buy .k-price{font-size:26px}
+.papa-stage{position:relative;border-left:1px solid rgba(18,20,23,.3);container-type:size}
+.papa-board{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);height:min(94cqh,118cqw);aspect-ratio:10/12.4}
+.papa-board > *{position:absolute}
+.layer{left:18%;width:46%;will-change:transform}
+.layer img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(18,20,23,.16))}
+.ptag{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;white-space:nowrap;transform:translateY(-50%);z-index:20}
+.papa-board .overlay{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:19}
+.papa-plate{left:8%;width:84%;top:16%;opacity:0;filter:drop-shadow(0 26px 24px rgba(18,20,23,.22));z-index:30}
+.view-note{right:4%;bottom:2%;display:flex;gap:8px;align-items:center;font:600 13px/1.2 var(--font);opacity:0;z-index:31}
+.view-note svg{width:30px;height:20px}
+
+/* ---------- coffee ---------- */
+.coffee-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:44px;border:var(--hair) solid var(--ink);border-radius:var(--radius);background:var(--white);overflow:hidden}
+.coffee-grid > article{padding:28px 32px 32px;display:flex;flex-direction:column;gap:12px}
+.coffee-grid > article + article{border-left:var(--hair) solid var(--ink)}
+.c-name{font-size:34px}
+.c-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
+.c-price{font:700 24px/1 var(--mono)}
+.c-board{position:relative;width:min(100%,460px);aspect-ratio:1;margin:8px auto 0}
+.c-board > *{position:absolute}
+.c-board .overlay{inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.c-piece{z-index:3;will-change:transform}
+.c-piece img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 14px 14px rgba(18,20,23,.17))}
+.c-tag{z-index:5;display:flex;gap:8px;align-items:center;font-weight:600;font-size:13px;white-space:nowrap;transform:translate(0,-50%)}
+.sparky-svg{width:100%;max-width:540px;margin:22px auto 0;display:block;overflow:visible}
+.sparky-svg text{font-family:var(--font);font-weight:600;font-size:14px;fill:var(--ink)}
+.more{margin-top:36px;width:100%;border-collapse:collapse;font-size:16px}
+.more caption{text-align:left;font-weight:800;font-size:22px;letter-spacing:-.02em;padding-bottom:10px}
+.more td{padding:11px 0;border-top:1px dashed rgba(18,20,23,.35)}
+.more td:last-child{text-align:right;font:500 15px var(--mono)}
+.more td .d{color:var(--ink-2);font-size:14px;display:block}
+
+/* ---------- app ---------- */
+.app .sec-inner{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:56px;align-items:center}
+.phone-wrap{position:relative;display:grid;place-items:center;padding:20px 0}
+.phone{position:relative;width:280px;aspect-ratio:9/18.5;border:var(--hair) solid var(--ink);border-radius:40px;background:var(--white);padding:12px;box-shadow:0 30px 40px -20px rgba(18,20,23,.35)}
+.phone::before{content:"";position:absolute;left:50%;top:20px;width:72px;height:18px;margin-left:-36px;border-radius:12px;background:var(--ink)}
+.screen{height:100%;border-radius:30px;background:var(--yellow);border:var(--hair) solid var(--ink);padding:58px 20px 22px;display:flex;flex-direction:column;gap:12px}
+.screen .wordmark{font-size:34px}
+.screen .wordmark .wt{font-size:10px}
+.screen .s-line{font-weight:800;font-size:24px;line-height:1.05;letter-spacing:-.03em;margin-top:18px}
+.screen .s-card{margin-top:auto;background:var(--white);border:var(--hair) solid var(--ink);border-radius:12px;padding:12px;font:600 13px/1.35 var(--font)}
+.screen .s-btn{background:var(--ink);color:var(--yellow);border-radius:10px;text-align:center;padding:12px;font-weight:700;font-size:14px}
+.dim{position:absolute;font:600 13px/1 var(--font);color:var(--ink-2)}
+.dim-v{left:calc(50% - 190px);top:20px;bottom:20px;width:20px;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.dim-v::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px solid var(--ink)}
+.dim-v span{position:absolute;top:50%;left:-6px;transform:translate(-100%,-50%) rotate(-90deg);transform-origin:100% 50%;white-space:nowrap;background:var(--paper);padding:0 6px}
+.tools{margin-top:26px;border:var(--hair) solid var(--ink);border-radius:var(--radius);background:var(--white);padding:16px 18px;max-width:460px}
+.tools h3{font-size:18px;letter-spacing:-.01em}
+.tools li{display:flex;justify-content:space-between;padding:8px 0;border-top:1px dashed rgba(18,20,23,.3);font-weight:600}
+.tools ul{list-style:none;padding:0;margin:8px 0 0}
+.badges{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
+.badges .btn{padding:13px 18px}
+
+/* ---------- stores ---------- */
+.stores .sec-inner{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:56px}
+.field{margin-top:28px;display:flex;flex-direction:column;gap:8px;max-width:420px}
+.field label{font:600 14px/1 var(--font)}
+.field input{font:600 18px var(--font);padding:14px 16px;border:var(--hair) solid var(--ink);border-radius:var(--radius);background:var(--white);color:var(--ink)}
+.field input::placeholder{color:#5B646C}
+.store-count{font:500 14px/1.3 var(--font);margin-top:14px;color:var(--ink-2)}
+.store-list{list-style:none;margin:0;padding:0;border:var(--hair) solid var(--ink);border-radius:var(--radius);background:var(--white);overflow:hidden}
+.store-list li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;align-items:center;padding:15px 20px;border-top:1px dashed rgba(18,20,23,.3)}
+.store-list li:first-child{border-top:none}
+.store-list .s-name{font-weight:700;font-size:17px}
+.store-list .s-addr{color:var(--ink-2);font-size:14px}
+.store-list .s-hrs{font:500 12px/1.3 var(--mono);text-align:right}
+.store-list .s-go{font-weight:700;font-size:14px}
+.store-list li[hidden]{display:none}
+.empty{padding:22px 20px;font-weight:600}
+.empty[hidden]{display:none}
+.regions{margin-top:16px;font-size:15px}
+
+/* ---------- back page ---------- */
+.back .sec-inner{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:44px}
+.back h2{font-size:clamp(34px,3.4vw,52px)}
+.back h3{font-size:20px;letter-spacing:-.01em;margin-bottom:12px}
+.story p + p{margin-top:12px}
+.story p{color:var(--ink-2);max-width:48ch}
+.certs{list-style:none;padding:0;margin:0;border:var(--hair) solid var(--ink);border-radius:var(--radius);background:var(--white)}
+.certs li{display:grid;grid-template-columns:64px 1fr;gap:12px;padding:14px 16px;border-top:1px dashed rgba(18,20,23,.3)}
+.certs li:first-child{border-top:none}
+.certs .y{font:700 15px/1.3 var(--mono)}
+.certs .t{font-weight:700;line-height:1.3}
+.certs .s{display:block;font-weight:500;color:var(--ink-2);font-size:14px}
+.routes{list-style:none;padding:0;margin:0}
+.routes a{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:16px 0;border-top:var(--hair) solid var(--ink);text-decoration:none}
+.routes a:hover .r-t{text-decoration:underline}
+.routes .r-t{font-weight:800;font-size:20px;letter-spacing:-.02em}
+.routes .r-d{grid-column:1;color:var(--ink-2);font-size:15px}
+.routes svg{grid-row:1/3;grid-column:2;align-self:center;width:22px;height:22px;transition:transform .25s var(--ease)}
+.routes a:hover svg{transform:translateX(4px)}
+
+/* ---------- footer ---------- */
+.foot{border-top:var(--hair) solid var(--ink);background:var(--ink);color:var(--paper)}
+.foot .sec-inner{padding-top:56px;padding-bottom:40px;display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px}
+.foot .wordmark{color:var(--yellow);font-size:34px}
+.foot .wordmark .wt{font-size:10px}
+.foot h3{font-size:14px;font-family:var(--font);font-weight:700;letter-spacing:0;color:#AEB8C0;margin-bottom:12px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.foot a{text-decoration:none;font-weight:600}
+.foot a:hover{color:var(--yellow);text-decoration:underline}
+.foot :focus-visible{outline-color:var(--yellow)}
+.foot .colophon{grid-column:1/-1;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:22px;border-top:1px solid rgba(227,234,239,.25);font:400 13px/1.6 var(--font);color:#AEB8C0}
+.foot .line{margin-top:14px;color:#C9D2D9;max-width:28ch}
+
+/* ---------- mobile ---------- */
+@media (max-width:900px){
+  :root{--head:56px}
+  .site-head{gap:12px;padding:0 14px}
+  .tabs{display:none;position:fixed;top:var(--head);left:0;right:0;flex-direction:column;align-items:stretch;background:var(--paper);border-bottom:var(--hair) solid var(--ink);margin:0;padding:8px 14px 14px}
+  .tabs.open{display:flex}
+  .tabs a{border-radius:var(--radius);margin:6px 0 0;padding:13px 14px}
+  .tabs a:hover,.tabs a[aria-current="true"]{padding-bottom:13px}
+  .contents-toggle{display:inline-flex;margin-left:auto;align-self:center;align-items:center;gap:8px;padding:10px 12px;border:var(--hair) solid var(--ink);border-radius:var(--radius);background:var(--paper);font:600 14px/1 var(--font);color:var(--ink)}
+  .contents-toggle svg{width:16px;height:16px}
+  .head-order{padding:10px 12px;font-size:13px}
+  .head-order .mono{display:none}
+  .spread{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+  .page-left{padding:14px 16px 6px;gap:8px}
+  .page-left::after,.page-right::before,.runfoot,.reg,.page-left .parts-box,.build-desc{display:none}
+  .build-title{font-size:34px}
+  .build-title .t-sub{font-size:14px;margin-top:6px}
+  .build-meta{display:none}
+  .variants{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .variant{min-width:0;gap:6px;padding:4px 8px 4px 4px;border-radius:10px;font-size:12.5px;line-height:1.1;text-align:left}
+  .variant .mono{display:none}
+  .variant img{width:18px;height:28px;flex:none}
+  .warning{font-size:12px}
+  .warning svg{width:20px;height:18px}
+  .page-right{border-left:none;border-top:1px solid rgba(18,20,23,.25)}
+  .stage{inset:6px 8px 4px}
+  .stepbar{grid-template-columns:1fr;grid-template-rows:auto auto auto;min-height:0}
+  .dots{padding:8px 16px;gap:5px;justify-content:center}
+  .dots button{width:30px;height:30px;font-size:12px}
+  .step-panel{border:none;border-top:var(--hair) solid var(--ink);border-bottom:var(--hair) solid var(--ink);padding:10px 16px;gap:14px;min-height:64px}
+  .step-num{font-size:34px}
+  .step-cap{font-size:17px}
+  .order-cta{padding:10px 16px;justify-content:space-between;gap:12px}
+  .order-cta p{font-size:13px}
+  .order-cta .btn{padding:12px 16px;font-size:15px}
+  .parts-mobile{display:block!important}
+  .sec-inner{padding:56px 18px}
+  .kitchen .sec-inner{grid-template-columns:1fr;min-height:0;gap:20px}
+  .k-card{margin-top:22px}
+  .k-stage{height:auto;min-height:0;aspect-ratio:1/1.32;--ring:94cqw;--plate:72cqw}
+  .k-nextbox{width:210px;grid-template-columns:64px 1fr}
+  .k-thumb{width:64px;height:64px}
+  .papa{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .papa-info{padding:16px 16px 8px;gap:8px}
+  .papa-info .parts-list,.papa-info .lede{display:none}
+  .papa-info .sec-title{font-size:34px}
+  .papa-cap{margin-top:4px;font-size:15px;padding:10px 14px}
+  .papa-cap .mono{font-size:22px}
+  .papa-stage{border-left:none;border-top:1px solid rgba(18,20,23,.25)}
+  .ptag{font-size:12px;gap:6px;white-space:normal;line-height:1.15}
+  .layer{left:5%;width:50%}
+  .view-note{right:auto;left:4%}
+  .c-tag{font-size:12px;white-space:normal;line-height:1.2;max-width:40%}
+  .parts-strip{display:flex!important}
+  .coffee-grid{grid-template-columns:1fr}
+  .coffee-grid > article + article{border-left:none;border-top:var(--hair) solid var(--ink)}
+  .coffee-grid > article{padding:22px 18px 26px}
+  .app .sec-inner,.stores .sec-inner,.back .sec-inner{grid-template-columns:1fr;gap:36px}
+  .dim-v{display:none}
+  .store-list li{grid-template-columns:1fr auto;gap:6px 14px}
+  .store-list .s-hrs{grid-column:1;text-align:left}
+  .store-list .s-go{grid-row:1/3;grid-column:2}
+  .foot .sec-inner{grid-template-columns:1fr 1fr}
+  .foot .brand{grid-column:1/-1}
+}
+.parts-mobile{display:none}
+.parts-mobile .parts-box{margin:0 18px;padding-bottom:10px}
+.parts-mobile{padding:28px 0 8px;border-top:var(--hair) solid var(--ink)}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- shared SVG symbols -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-cw" viewBox="0 0 24 24"><path d="M19.5 12a7.5 7.5 0 1 1-2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M18.2 2.8v4.4h-4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-ccw" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><path d="M5.8 2.8v4.4h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-down" viewBox="0 0 12 14"><path d="M6 1v11M1.5 7.5 6 12l4.5-4.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 26 24"><path d="M13 2 24.5 22h-23Z" fill="#FFC845" stroke="#121417" stroke-width="1.4" stroke-linejoin="round"/><path d="M13 9v6.5" stroke="#121417" stroke-width="1.8" stroke-linecap="round"/><circle cx="13" cy="18.6" r="1.1" fill="#121417"/></symbol>
+    <symbol id="i-reg" viewBox="0 0 22 22"><circle cx="11" cy="11" r="6" fill="none" stroke="#121417" stroke-width="1"/><path d="M11 0v22M0 11h22" stroke="#121417" stroke-width="1"/></symbol>
+    <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v12M7 10.5l5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 16 16"><path d="M2.5 8.6 6.2 12 13.5 4.2" fill="none" stroke="#121417" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 16 16"><path d="M2 4h12M2 8h12M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 30 20"><path d="M1.5 10S7 2 15 2s13.5 8 13.5 8S23 18 15 18 1.5 10 1.5 10Z" fill="none" stroke="#121417" stroke-width="1.3"/><circle cx="15" cy="10" r="4" fill="#FFC845" stroke="#121417" stroke-width="1.3"/></symbol>
+  </defs>
+</svg>
+
+<header class="site-head">
+  <a class="wordmark" href="#top" aria-label="Piccolo Me, home">
+    <span class="w1">piccolo</span><span class="w2">me<sup>™</sup></span><span class="wt">crafted for<br>the everyday</span>
+  </a>
+  <button class="contents-toggle" aria-expanded="false" aria-controls="tabs"><svg><use href="#i-menu"/></svg>Contents</button>
+  <nav aria-label="Contents">
+    <ul class="tabs" id="tabs" style="height:100%">
+      <li><a href="#mixolos">Mixolos</a></li>
+      <li><a href="#kitchen">Kitchen</a></li>
+      <li><a href="#papa">Papa Piccolo</a></li>
+      <li><a href="#coffee">Coffee</a></li>
+      <li><a href="#app">App</a></li>
+      <li><a href="#stores">Stores</a></li>
+      <li><a href="#story">Our story</a></li>
+    </ul>
+  </nav>
+  <a class="btn btn-ink head-order" href="https://piccolome.bitebusiness.com/"><span class="t-long">Start your order</span><span class="t-short">Order now</span></a>
+</header>
+
+<main id="main">
+<!-- ============ HERO SPREAD: pinned assembly ============ -->
+<section class="spread-wrap" id="mixolos" aria-labelledby="build-title">
+  <span id="top"></span>
+  <div class="spread">
+    <svg class="reg reg-tl"><use href="#i-reg"/></svg>
+    <div class="page-left">
+      <h1 class="build-title" id="build-title"><span data-v="full">Blue Dream Mixolo</span><span class="t-sub">Six parts. Zero instructions you have to follow.</span></h1>
+      <p class="build-desc" data-v="desc">Sudachi Lime Red Bull infused with calamansi and blue curacao.</p>
+      <p class="build-meta"><span><b class="mono" data-v="count">6</b> parts</span><span><b class="mono">1</b> drink</span><span class="mono">$9.50</span><span>Piccolo Me × Red Bull</span></p>
+      <ol class="parts-strip" data-v="strip" aria-label="Parts"></ol>
+      <div class="variants" role="radiogroup" aria-label="Choose a Mixolo to build">
+        <button class="variant" role="radio" aria-checked="true" data-variant="blue"><img src="../../assets/web/mixolo-blue-dream.webp" alt=""><span class="mono">A</span>Blue Dream</button>
+        <button class="variant" role="radio" aria-checked="false" data-variant="cherry"><img src="../../assets/web/mixolo-cherry-kiss.webp" alt=""><span class="mono">B</span>Cherry Kiss</button>
+        <button class="variant" role="radio" aria-checked="false" data-variant="citrus"><img src="../../assets/web/mixolo-citrus-blast.webp" alt=""><span class="mono">C</span>Citrus Blast</button>
+      </div>
+      <div class="parts-box">
+        <div class="parts-head"><h2>Parts</h2><span class="note">Not to scale. Very much to taste.</span></div>
+        <ol class="parts-list" data-v="parts"></ol>
+      </div>
+      <p class="warning"><svg><use href="#i-warn"/></svg><span><b>Contains caffeine.</b> Not recommended for children.</span></p>
+      <div class="runfoot"><span>Piccolo Me Build Manual</span><span>Nov 2026 · p.1</span></div>
+    </div>
+    <div class="page-right">
+      <svg class="reg reg-tr"><use href="#i-reg"/></svg>
+      <div class="stage"><div class="board" id="board" role="img" aria-label="Exploded view of the drink and its parts"></div></div>
+    </div>
+    <div class="stepbar">
+      <ol class="dots" aria-label="Build steps"></ol>
+      <div class="step-panel">
+        <span class="step-num" aria-hidden="true">1</span>
+        <div class="step-text">
+          <p class="step-cap" aria-live="polite">Ice in. All of it.</p>
+          <p class="step-hint"><svg><use href="#i-down"/></svg><span>Scroll to build it</span></p>
+        </div>
+      </div>
+      <div class="order-cta">
+        <p>Skip the build. Order it built.</p>
+        <a class="btn btn-ink" href="https://piccolome.bitebusiness.com/">Start your order <span class="mono">$9.50</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="parts-mobile">
+  <div class="parts-box">
+    <div class="parts-head"><h2>Parts</h2><span class="note">Not to scale.</span></div>
+    <ol class="parts-list" data-v="parts"></ol>
+  </div>
+</div>
+
+<!-- ============ KITCHEN carousel ============ -->
+<section class="sec kitchen" id="kitchen" aria-labelledby="k-title">
+  <div class="sec-inner">
+    <div class="k-info">
+      <h2 class="sec-title" id="k-title">Kitchen builds</h2>
+      <p class="lede">Brekkie through lunch. Rotate the plate for the next build.</p>
+      <div class="k-card">
+        <div class="k-index mono"><span><span data-k="i">01</span> / <span data-k="n">06</span></span><span class="cat" data-k="cat">Breakfast</span></div>
+        <div aria-live="polite">
+          <h3 class="k-name" data-k="name">Smashed Avo &amp; Feta</h3>
+          <p class="k-desc" data-k="desc">Smashed avo &amp; feta on sourdough toast with lemon &amp; micro herbs.</p>
+        </div>
+        <ul class="k-parts" data-k="parts"></ul>
+        <div class="k-buy"><span class="k-price" data-k="price">$12.00</span><a class="btn btn-line" href="https://piccolome.bitebusiness.com/">Order this build <svg><use href="#i-arrow"/></svg></a></div>
+      </div>
+      <div class="k-controls">
+        <button class="k-btn prev" type="button" aria-label="Previous build"><svg><use href="#i-ccw"/></svg>Back</button>
+        <button class="k-btn next" type="button" aria-label="Next build"><svg><use href="#i-cw"/></svg>Rotate to next build</button>
+      </div>
+    </div>
+    <div class="k-stage" aria-roledescription="carousel" aria-label="Kitchen builds">
+      <div class="k-ring" aria-hidden="true">
+        <svg viewBox="0 0 600 600"><g class="rot" id="ring"></g></svg>
+      </div>
+      <img class="k-plate a" src="../../assets/web/plate-smashed-avo.webp" alt="Smashed Avo &amp; Feta, from above">
+      <img class="k-plate b" src="../../assets/web/plate-papa-piccolo.webp" alt="" aria-hidden="true">
+      <div class="k-nextbox" aria-hidden="true">
+        <img class="k-thumb" src="../../assets/web/flat-white.webp" alt="">
+        <div><div class="lbl">Previous build</div><div class="nm" data-k="prev">Flat White</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PAPA PICCOLO (pinned) ============ -->
+<section class="papa-wrap" id="papa" aria-labelledby="papa-title">
+  <div class="papa">
+    <div class="papa-info">
+      <h2 class="sec-title" id="papa-title">Papa Piccolo</h2>
+      <p class="lede" style="margin-top:0">Chicken, cheese, lettuce, avocado, tomato &amp; pesto mayo. Eight parts, one sandwich, no allen key.</p>
+      <ol class="parts-list" id="papa-parts"></ol>
+      <div class="papa-buy"><span class="k-price">$14.90</span><a class="btn btn-ink" href="https://piccolome.bitebusiness.com/">Order this build</a><button class="btn btn-line papa-toggle" type="button" hidden>Show it stacked</button></div>
+      <p class="papa-cap" aria-live="polite"><span class="mono">8</span><span data-papa="cap">Exploded view. Scroll to stack it.</span></p>
+    </div>
+    <div class="papa-stage">
+      <div class="papa-board" id="papa-board" role="img" aria-label="Exploded view of the Papa Piccolo sandwich, layer by layer"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ COFFEE ============ -->
+<section class="sec" id="coffee" aria-labelledby="c-title">
+  <div class="sec-inner">
+    <h2 class="sec-title" id="c-title">Bar builds</h2>
+    <p class="lede">Serious coffee. Some of it with gelato in it.</p>
+    <div class="coffee-grid">
+      <article aria-labelledby="pg-name">
+        <div class="c-head"><h3 class="c-name" id="pg-name">Piccologato</h3><span class="c-price">$8.90</span></div>
+        <p>Espresso served with a chocolate Bambino cone. Dip, bite, repeat.</p>
+        <div class="c-board" id="pg-board" role="img" aria-label="Piccologato: an espresso and a chocolate Bambino cone coming together"></div>
+      </article>
+      <article aria-labelledby="sp-name">
+        <div class="c-head"><h3 class="c-name" id="sp-name">The Sparky</h3><span class="c-price">$5.50</span></div>
+        <p>Triple ristretto &amp; 3/4 flat white. When your day needs a jump start.</p>
+        <svg class="sparky-svg" id="sparky" viewBox="0 0 560 300" role="img" aria-label="Diagram: three ristretto shots plus three quarters of a flat white equals The Sparky">
+          <defs>
+            <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="7" stroke="#121417" stroke-width="1.1"/></pattern>
+            <clipPath id="cl-r1"><path d="M22 120h56l-6 62a8 8 0 0 1-8 7H36a8 8 0 0 1-8-7Z"/></clipPath>
+            <clipPath id="cl-r2"><path d="M92 120h56l-6 62a8 8 0 0 1-8 7h-28a8 8 0 0 1-8-7Z"/></clipPath>
+            <clipPath id="cl-r3"><path d="M162 120h56l-6 62a8 8 0 0 1-8 7h-28a8 8 0 0 1-8-7Z"/></clipPath>
+            <clipPath id="cl-fw"><path d="M282 70h120l-12 150a12 12 0 0 1-12 11h-72a12 12 0 0 1-12-11Z"/></clipPath>
+          </defs>
+          <g fill="none" stroke="#121417" stroke-width="1.4">
+            <g clip-path="url(#cl-r1)"><rect class="fill-r" x="20" y="140" width="60" height="50" fill="#121417" stroke="none"/></g>
+            <g clip-path="url(#cl-r2)"><rect class="fill-r" x="90" y="140" width="60" height="50" fill="#121417" stroke="none"/></g>
+            <g clip-path="url(#cl-r3)"><rect class="fill-r" x="160" y="140" width="60" height="50" fill="#121417" stroke="none"/></g>
+            <path d="M22 120h56l-6 62a8 8 0 0 1-8 7H36a8 8 0 0 1-8-7Z"/>
+            <path d="M92 120h56l-6 62a8 8 0 0 1-8 7h-28a8 8 0 0 1-8-7Z"/>
+            <path d="M162 120h56l-6 62a8 8 0 0 1-8 7h-28a8 8 0 0 1-8-7Z"/>
+            <g clip-path="url(#cl-fw)">
+              <rect class="fill-fw" x="280" y="195" width="125" height="40" fill="#121417" stroke="none"/>
+              <rect class="fill-milk" x="280" y="108" width="125" height="87" fill="url(#hatch)" stroke="none"/>
+            </g>
+            <path d="M282 70h120l-12 150a12 12 0 0 1-12 11h-72a12 12 0 0 1-12-11Z"/>
+            <path d="M268 108h150" stroke-dasharray="4 4"/>
+            <path d="M248 155h14M255 148v14" stroke-width="2"/>
+            <path d="M430 150h16M430 158h16" stroke-width="2"/>
+            <path class="bolt" d="M500 92 470 160h24l-14 52 46-74h-26l18-46Z" fill="#FFC845" stroke-linejoin="round"/>
+          </g>
+          <text x="120" y="222" text-anchor="middle">3 × ristretto</text>
+          <text x="342" y="258" text-anchor="middle">3/4 flat white</text>
+          <text x="422" y="104">3/4</text>
+          <text x="496" y="242" text-anchor="middle">= Sparky</text>
+        </svg>
+      </article>
+    </div>
+    <table class="more">
+      <caption>More from the bar</caption>
+      <tbody>
+        <tr><td>Piccolo Latte<span class="d">Are you really not going to try a Piccolo!</span></td><td>$4.20</td></tr>
+        <tr><td>Dirty Chai<span class="d">Signature coffee blend mixed in with chai.</span></td><td>$5.20</td></tr>
+        <tr><td>Sticky Chai<span class="d">Brewed on order with black tea, pure Australian honey and secret spices.</span></td><td>$5.20</td></tr>
+        <tr><td>Piccotella Bomb</td><td>$5.50</td></tr>
+        <tr><td>Guylian Mocha<span class="d">Melted Guylian Belgian chocolate with our signature blend.</span></td><td>$7.00</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<section class="sec app" id="app" aria-labelledby="app-title">
+  <div class="sec-inner">
+    <div class="phone-wrap">
+      <div class="dim dim-v" aria-hidden="true"><span>1× phone, any size</span></div>
+      <div class="phone" id="phone" aria-hidden="true">
+        <div class="screen">
+          <span class="wordmark"><span class="w1">piccolo</span><span class="w2">me</span><span class="wt">crafted for<br>the everyday</span></span>
+          <p class="s-line">Get Piccolo'd &amp; skip the queue.</p>
+          <div class="s-card">Your first coffee<br>is on us.<br>T&amp;Cs apply.</div>
+          <div class="s-btn">Start order</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <h2 class="sec-title" id="app-title">Tools required: 1× phone.</h2>
+      <p class="lede">Get Piccolo'd &amp; skip the queue. Order ahead in the Piccolo Me app and your first coffee is on us.</p>
+      <div class="tools">
+        <h3>What you get</h3>
+        <ul>
+          <li><span>Order ahead, skip the queue</span><svg class="chk" role="img" aria-label="Included"><use href="#i-check"/></svg></li>
+          <li><span>Earn points, redeem for a coffee</span><svg class="chk" role="img" aria-label="Included"><use href="#i-check"/></svg></li>
+          <li><span>First coffee on us</span><span>T&amp;Cs apply</span></li>
+        </ul>
+      </div>
+      <div class="badges">
+        <a class="btn btn-ink" href="https://apps.apple.com/au/app/piccolo-me/id1556176620"><svg><use href="#i-dl"/></svg>App Store</a>
+        <a class="btn btn-ink" href="https://play.google.com/store/apps/details?id=com.piccolome"><svg><use href="#i-dl"/></svg>Google Play</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STORES ============ -->
+<section class="sec stores" id="stores" aria-labelledby="st-title">
+  <div class="sec-inner">
+    <div>
+      <h2 class="sec-title" id="st-title">Where to build it</h2>
+      <p class="lede">Some of our stores open at 5am. Find yours and order ahead.</p>
+      <div class="field">
+        <label for="store-q">Suburb, street or postcode</label>
+        <input id="store-q" type="search" placeholder="Try Parramatta or 2150" autocomplete="off">
+      </div>
+      <p class="store-count" aria-live="polite" id="store-count"></p>
+      <p class="regions">In NSW, VIC, ACT, SA and <a href="https://piccolome.com.au/lb">Lebanon</a>. <a href="https://piccolome.com.au/locations/">See every location</a>.</p>
+    </div>
+    <div>
+      <ul class="store-list" id="store-list"></ul>
+      <p class="empty" id="store-empty" hidden>No store matches that yet. Try a nearby suburb, or <a href="https://piccolome.com.au/locations/">see every location</a>.</p>
+      <p class="footnote" style="margin-top:10px">Friday hours shown. Hours vary by day; check the store before you go.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BACK PAGE ============ -->
+<section class="sec back" id="story" aria-labelledby="story-title">
+  <div class="sec-inner">
+    <div class="story">
+      <h2 id="story-title">Family owned since 2012.</h2>
+      <p style="margin-top:18px">Charlie and Roy grew up around their dad's hospitality work, making food and coffee every day. Charlie started as a barista and went on to win Sydney's favourite café award. Roy pulled shots while studying marketing.</p>
+      <p>They built Piccolo Me to be fun, loud and a little cheeky. Making coffee and food is, in their words, the only thing they know how to do.</p>
+    </div>
+    <div>
+      <h3>Certificates</h3>
+      <ul class="certs">
+        <li><span class="y">2017</span><span class="t">QSR Media Awards<span class="s">Rising Star</span></span></li>
+        <li><span class="y">2023</span><span class="t">QSR Media Awards<span class="s">Delivery Initiative</span></span></li>
+        <li><span class="y">2024</span><span class="t">QSR Media Awards<span class="s">Editor's Choice</span></span></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Other builds</h3>
+      <ul class="routes">
+        <li><a href="https://catering.piccolome.com.au/"><span class="r-t">Build for a crowd</span><span class="r-d">Catering platters for the office or the party.</span><svg><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://piccolome.com.au/franchise/become-a-franchisee/"><span class="r-t">Build a store</span><span class="r-d">We're expanding. Franchise with Piccolo Me.</span><svg><use href="#i-arrow"/></svg></a></li>
+        <li><a href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs"><span class="r-t">Build the crew</span><span class="r-d">Join our caffeinated family. We're hiring.</span><svg><use href="#i-arrow"/></svg></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="sec-inner">
+    <div class="brand">
+      <span class="wordmark"><span class="w1">piccolo</span><span class="w2">me<sup>™</sup></span><span class="wt">crafted for<br>the everyday</span></span>
+      <p class="line">Built on family, powered by caffeine.</p>
+    </div>
+    <div><h3>Order</h3><ul>
+      <li><a href="https://piccolome.bitebusiness.com/">Start your order</a></li>
+      <li><a href="https://apps.apple.com/au/app/piccolo-me/id1556176620">App Store</a></li>
+      <li><a href="https://play.google.com/store/apps/details?id=com.piccolome">Google Play</a></li>
+      <li><a href="https://catering.piccolome.com.au/">Catering</a></li>
+    </ul></div>
+    <div><h3>Company</h3><ul>
+      <li><a href="https://piccolome.com.au/locations/">Locations</a></li>
+      <li><a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchising</a></li>
+      <li><a href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs">Careers</a></li>
+      <li><a href="https://piccolome.com.au/lb">Piccolo Me Lebanon</a></li>
+    </ul></div>
+    <div><h3>Social</h3><ul>
+      <li><a href="https://www.instagram.com/piccolome/">Instagram</a></li>
+      <li><a href="https://www.tiktok.com/@piccolome">TikTok</a></li>
+      <li><a href="https://www.facebook.com/piccolomeau">Facebook</a></li>
+      <li><a href="https://au.linkedin.com/company/piccolome">LinkedIn</a></li>
+    </ul></div>
+    <div class="colophon">
+      <span>© 2026 Piccolo Me. <a href="https://piccolome.com.au/terms-conditions/">Terms</a> · <a href="https://piccolome.com.au/privacy-policy/">Privacy</a></span>
+      <span>Mockup. Product images are illustrative renders; build steps are for fun, not the bar recipe. Prices as listed Nov 2026, Church St Parramatta.</span>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+'use strict';
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const A = n => `../../assets/web/${n}.webp`;
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]reduce=1\b/.test(location.search);
+const isMobile = () => innerWidth <= 900;
+const DIMS = {'calamansi-half':[822,856],'calamansi-whole':[849,900],'can-cherry':[336,900],'can-lime':[329,900],'cherries':[857,900],'coffee-beans':[900,897],'cup-empty':[858,1300],'espresso-shot':[874,817],'flat-white':[867,878],'gelato-cone':[455,900],'ice-cube-a':[816,858],'ice-cube-b':[900,609],'layer-avocado':[989,362],'layer-bread-bottom':[992,319],'layer-bread-top':[996,360],'layer-cheese':[1008,294],'layer-chicken':[1016,267],'layer-lettuce':[982,306],'layer-pesto-mayo':[957,132],'layer-tomato':[1007,351],'mixolo-blue-dream':[768,1300],'mixolo-cherry-kiss':[755,1300],'mixolo-citrus-blast':[801,1300],'orange-wheel':[815,875],'plate-almond-croissant':[938,960],'plate-bacon-egg-roll':[943,957],'plate-burger-fries':[951,973],'plate-papa-piccolo':[959,984],'plate-smashed-avo':[929,960],'splash-blue':[900,857],'splash-cherry':[891,900]};
+const ar = n => DIMS[n] ? `${DIMS[n][0]}/${DIMS[n][1]}` : '1/1';
+const center = el => ({ x: el.offsetLeft + el.offsetWidth / 2, y: el.offsetTop + el.offsetHeight / 2 });
+const hasGsap = !!window.gsap;
+
+/* ---------------- data ---------------- */
+const CAN_SVG = `<svg viewBox="0 0 66 180" aria-hidden="true"><rect x="4" y="10" width="58" height="164" rx="9" fill="#fff" stroke="#121417" stroke-width="1.6"/><ellipse cx="33" cy="12" rx="27" ry="5" fill="#E3EAEF" stroke="#121417" stroke-width="1.4"/><rect x="4" y="62" width="58" height="56" fill="#FFC845" stroke="#121417" stroke-width="1.4"/><text x="33" y="94" font-family="Martian Mono,monospace" font-size="9" text-anchor="middle" fill="#121417" transform="rotate(-90 33 90)">ORIGINAL</text><path d="M10 26v130" stroke="#121417" stroke-width=".8" stroke-dasharray="2 3"/></svg>`;
+const VARIANTS = {
+  blue: {
+    full: 'Blue Dream Mixolo', desc: 'Sudachi Lime Red Bull infused with calamansi and blue curacao.', hero: 'mixolo-blue-dream', liquid: '#C6E46A',
+    parts: [['Ice', 'Lots', 'ice-cube-a'], ['Calamansi', '2×', 'calamansi-half'], ['Blue curacao', '1 splash', 'splash-blue'], ['Red Bull Sudachi Lime', '1 can', 'can-lime'], ['Dried orange wheel', '1×', 'orange-wheel'], ['Cup', '1×', 'cup-empty']],
+    pieces: [
+      { id: 'ice1', img: 'ice-cube-a', n: 1, x: 72, y: 4, w: 15, r: -8 },
+      { id: 'ice2', img: 'ice-cube-b', n: 1, x: 80, y: 27, w: 16, r: 6 },
+      { id: 'cal1', img: 'calamansi-half', n: 2, x: 4, y: 49, w: 13, r: -12 },
+      { id: 'cal2', img: 'calamansi-whole', n: 2, x: 14, y: 71, w: 11, r: 18 },
+      { id: 'spl', img: 'splash-blue', n: 3, x: 71, y: 55, w: 21, r: 0 },
+      { id: 'can', img: 'can-lime', n: 4, x: 12, y: 6, w: 9.5, r: -6 },
+      { id: 'orw', img: 'orange-wheel', n: 5, x: 43, y: 0, w: 14, r: -10 }
+    ],
+    steps: [
+      { cap: 'Ice in. All of it.', go: ['ice1', 'ice2'] },
+      { cap: 'Calamansi. Drop from a respectable height.', go: ['cal1', 'cal2'] },
+      { cap: 'Blue curacao first. Gravity does the gradient.', go: ['spl'], fill: 71 },
+      { cap: 'Crack the Sudachi Lime Red Bull. Pour.', pour: 'can', fill: 17 },
+      { cap: "Dried orange wheel on top. Chef's kiss.", go: ['orw'], fill: 0 },
+      { cap: "Get Piccolo'd.", done: true }
+    ]
+  },
+  cherry: {
+    full: 'Cherry Kiss Mixolo', desc: 'Cherry Red Bull infused with calamansi.', hero: 'mixolo-cherry-kiss', liquid: '#E2466C',
+    parts: [['Ice', 'Lots', 'ice-cube-a'], ['Calamansi', '2×', 'calamansi-half'], ['Red Bull Cherry', '1 can', 'can-cherry'], ['Cherries', '2×', 'cherries'], ['Dried orange wheel', '1×', 'orange-wheel'], ['Cup', '1×', 'cup-empty']],
+    pieces: [
+      { id: 'ice1', img: 'ice-cube-a', n: 1, x: 72, y: 4, w: 15, r: -8 },
+      { id: 'ice2', img: 'ice-cube-b', n: 1, x: 80, y: 27, w: 16, r: 6 },
+      { id: 'cal1', img: 'calamansi-half', n: 2, x: 4, y: 49, w: 13, r: -12 },
+      { id: 'cal2', img: 'calamansi-half', n: 2, x: 14, y: 71, w: 11, r: 160 },
+      { id: 'can', img: 'can-cherry', n: 3, x: 12, y: 6, w: 9.5, r: -6 },
+      { id: 'spl', img: 'splash-cherry', n: 3, x: 71, y: 55, w: 21, r: 0 },
+      { id: 'chr', img: 'cherries', n: 4, x: 59, y: 1, w: 12, r: 8 },
+      { id: 'orw', img: 'orange-wheel', n: 5, x: 36, y: 0, w: 13, r: -10 }
+    ],
+    steps: [
+      { cap: 'Ice in. All of it.', go: ['ice1', 'ice2'] },
+      { cap: 'Calamansi, halved. Squeeze if you like.', go: ['cal1', 'cal2'] },
+      { cap: 'Crack the Cherry Red Bull. Pour.', pour: 'can', with: ['spl'], fill: 17 },
+      { cap: 'Two cherries. Not one. Not three.', go: ['chr'] },
+      { cap: 'Dried orange wheel on top.', go: ['orw'], fill: 0 },
+      { cap: "Get Piccolo'd.", done: true }
+    ]
+  },
+  citrus: {
+    full: 'Citrus Blast Mixolo', desc: 'Original Red Bull infused with calamansi.', hero: 'mixolo-citrus-blast', liquid: '#F6B632',
+    parts: [['Ice', 'Lots', 'ice-cube-a'], ['Calamansi', '2×', 'calamansi-half'], ['Red Bull Original', '1 can', null], ['Dried orange wheel', '1×', 'orange-wheel'], ['Cup', '1×', 'cup-empty']],
+    pieces: [
+      { id: 'ice1', img: 'ice-cube-a', n: 1, x: 72, y: 4, w: 15, r: -8 },
+      { id: 'ice2', img: 'ice-cube-b', n: 1, x: 80, y: 27, w: 16, r: 6 },
+      { id: 'cal1', img: 'calamansi-half', n: 2, x: 4, y: 49, w: 13, r: -12 },
+      { id: 'cal2', img: 'calamansi-whole', n: 2, x: 14, y: 71, w: 11, r: 18 },
+      { id: 'can', svg: true, n: 3, x: 12, y: 6, w: 9.5, r: -6 },
+      { id: 'orw', img: 'orange-wheel', n: 4, x: 43, y: 0, w: 14, r: -10 }
+    ],
+    steps: [
+      { cap: 'Ice in. All of it.', go: ['ice1', 'ice2'] },
+      { cap: 'Calamansi. The secret is there is no secret.', go: ['cal1', 'cal2'] },
+      { cap: 'Crack the Original Red Bull. Pour.', pour: 'can', fill: 17 },
+      { cap: 'Dried orange wheel. Every single time.', go: ['orw'], fill: 0 },
+      { cap: "Get Piccolo'd.", done: true }
+    ]
+  }
+};
+// geometry of the cup in board % (board is 11:10)
+const CUP = { left: 32.6, top: 34, w: 34.8 };          // cup-empty: height 58% of board height
+const DRINK_H = 68.4;                                  // drink image height in % of board height, bottom aligned with cup
+
+/* ---------------- header: contents + scrollspy ---------------- */
+const toggle = $('.contents-toggle'), tabs = $('#tabs');
+toggle.addEventListener('click', () => {
+  const open = tabs.classList.toggle('open');
+  toggle.setAttribute('aria-expanded', open);
+});
+$$('.tabs a').forEach(a => a.addEventListener('click', () => { tabs.classList.remove('open'); toggle.setAttribute('aria-expanded', 'false'); }));
+const spy = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    $$('.tabs a').forEach(a => a.toggleAttribute('aria-current', false));
+    const a = $(`.tabs a[href="#${e.target.id}"]`);
+    if (a) a.setAttribute('aria-current', 'true');
+  });
+}, { rootMargin: '-45% 0px -50% 0px' });
+['mixolos', 'kitchen', 'papa', 'coffee', 'app', 'stores', 'story'].forEach(id => { const el = document.getElementById(id); if (el) spy.observe(el); });
+
+/* ---------------- stores filter ---------------- */
+const STORES = [
+  ['Eastern Creek', '10 Battalion Close, Eastern Creek NSW 2766', '5:30am – 2:15pm'],
+  ['Silverwater', '13/1 Millennium Court, Silverwater NSW 2128', '5:00am – 2:30pm'],
+  ['Church St, Parramatta', '460 Church St, Parramatta NSW 2150', '7:00am – 3:00pm'],
+  ['Elizabeth St, Sydney CBD', '80 Elizabeth St, Sydney NSW 2000', '7:00am – 2:15pm'],
+  ['Royal Botanic Gardens', 'Opposite 143 Macquarie St, Sydney NSW 2000', '6:30am – 2:30pm'],
+  ['WSU Westmead', '160 Hawkesbury Rd, Westmead NSW 2145', '6:30am – 4:30pm'],
+  ['Ryde Hospital', 'Denistone Rd, Denistone NSW 2114', '6:45am – 2:00pm'],
+  ['Penrith', '121 Henry St, Penrith NSW 2750', '6:30am – 2:00pm'],
+  ['Lonsdale St, Melbourne', '456 Lonsdale St, Melbourne VIC 3000', '7:00am – 2:30pm'],
+  ['Anketell St, Canberra', '229/150 Anketell St, Greenway ACT', '6:30am – 2:30pm'],
+  ['Innovation Campus, Wollongong', '68 Squires Way, North Wollongong NSW 2500', 'See store']
+];
+const list = $('#store-list');
+list.innerHTML = STORES.map(([n, a, h]) => `<li data-s="${(n + ' ' + a).toLowerCase()}"><div><div class="s-name">${n}</div><div class="s-addr">${a}</div></div><div class="s-hrs">Fri<br>${h}</div><a class="s-go" href="https://piccolome.bitebusiness.com/">Order</a></li>`).join('');
+const q = $('#store-q'), count = $('#store-count'), empty = $('#store-empty');
+const filter = () => {
+  const v = q.value.trim().toLowerCase();
+  let shown = 0;
+  $$('li', list).forEach(li => { const hit = !v || li.dataset.s.includes(v); li.hidden = !hit; if (hit) shown++; });
+  list.hidden = shown === 0; empty.hidden = shown !== 0;
+  count.textContent = v ? `${shown} of our stores ${shown === 1 ? 'matches' : 'match'} “${q.value.trim()}”` : `Showing ${STORES.length} of our stores`;
+};
+q.addEventListener('input', filter); filter();
+
+/* ---------------- parts lists ---------------- */
+const partsHTML = v => v.parts.map(([label, qty, img], i) =>
+  `<li><span class="num">${i + 1}</span>${img ? `<img src="${A(img)}" alt="" loading="lazy">` : `<svg viewBox="0 0 66 180" style="width:34px;height:30px">${CAN_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, '')}</svg>`}<span>${label}</span><span class="q">${qty}</span></li>`).join('');
+const CAN_INNER = CAN_SVG.replace(/^<svg[^>]*>|<\/svg>$/g, '');
+const shortQty = qty => qty.replace(/^1 (can|splash)$/, '1×').replace('Lots', 'lots');
+const stripHTML = v => v.parts.map(([label, qty, img]) =>
+  `<li>${img ? `<img src="${A(img)}" alt="">` : `<svg viewBox="0 0 66 180" aria-hidden="true">${CAN_INNER}</svg>`}<span class="mono">${shortQty(qty)}</span><span class="vh">${label}</span></li>`).join('');
+const PAPA = [
+  ['layer-bread-top', 'Bread, top'], ['layer-chicken', 'Chicken'], ['layer-cheese', 'Cheese'], ['layer-lettuce', 'Lettuce'],
+  ['layer-avocado', 'Avocado'], ['layer-tomato', 'Tomato'], ['layer-pesto-mayo', 'Pesto mayo'], ['layer-bread-bottom', 'Bread, bottom']
+];
+$('#papa-parts').innerHTML = PAPA.map(([, l], i) => `<li><span class="num">${i + 1}</span><span>${l}</span><span class="q">1×</span></li>`).join('');
+
+/* ---------------- kitchen data ---------------- */
+const PLATES = [
+  { img: 'plate-smashed-avo', name: 'Smashed Avo & Feta', price: '$12.00', cat: 'Breakfast', desc: 'Smashed avo & feta on sourdough toast with lemon & micro herbs.', parts: ['Sourdough', 'Smashed avo', 'Feta', 'Lemon', 'Micro herbs'] },
+  { img: 'plate-papa-piccolo', name: 'Papa Piccolo', price: '$14.90', cat: 'Sandwiches', desc: 'Chicken, cheese, lettuce, avocado, tomato & pesto mayo.', parts: ['Chicken', 'Cheese', 'Lettuce', 'Avocado', 'Tomato', 'Pesto mayo'] },
+  { img: 'plate-bacon-egg-roll', name: 'Bacon & Egg Roll', price: '$9.50', cat: 'All day', desc: 'On a soft roll with your choice of sauce.', parts: ['Soft roll', 'Bacon', 'Egg', 'Your sauce'] },
+  { img: 'plate-burger-fries', name: "Piccolo'd Meal", price: '$24.90', cat: 'Limited time', desc: 'Any burger or wrap, a 600ml bottle drink, side fries and a Gelatissimo Bambino cone. T&Cs apply.', parts: ['Burger or wrap', '600ml drink', 'Side fries', 'Bambino cone'] },
+  { img: 'plate-almond-croissant', name: 'Almond Croissant', price: '$7.00', cat: 'Sweets & treats', desc: 'One part. No assembly required. Just eat it.', parts: ['Almond croissant'] },
+  { img: 'flat-white', name: 'Flat White', price: '$4.70', cat: 'Hot drinks', desc: 'Our signature coffee blend. Step one: drink it.', parts: ['Signature blend', 'Milk'] }
+];
+
+/* ---------------- ring ticks ---------------- */
+(() => {
+  let s = '<circle cx="300" cy="300" r="286" fill="none" stroke="#121417" stroke-width="1.25"/><circle cx="300" cy="300" r="246" fill="none" stroke="#121417" stroke-width=".8" stroke-dasharray="3 6"/>';
+  for (let d = 0; d < 360; d += 5) {
+    const big = d % 30 === 0, a = (d - 90) * Math.PI / 180, r1 = 286, r2 = big ? 266 : 276;
+    s += `<line x1="${300 + r1 * Math.cos(a)}" y1="${300 + r1 * Math.sin(a)}" x2="${300 + r2 * Math.cos(a)}" y2="${300 + r2 * Math.sin(a)}" stroke="#121417" stroke-width="${big ? 1.4 : .8}"/>`;
+    if (d % 90 === 0) s += `<text x="${300 + 252 * Math.cos(a)}" y="${300 + 252 * Math.sin(a) + 4}" text-anchor="middle" font-family="Martian Mono,monospace" font-size="12" fill="#121417">${d}°</text>`;
+  }
+  s += '<path d="M300 6l-7 -12h14z" fill="#FFC845" stroke="#121417" stroke-width="1.2"/>';
+  $('#ring').innerHTML = s;
+})();
+
+/* =====================================================================
+   HERO ASSEMBLY
+   ===================================================================== */
+const board = $('#board');
+let vKey = 'blue', V = VARIANTS.blue, tl = null, st = null, lastIdx = -1, lenis = null, capTl = null;
+const state = { p: 0 };
+
+function setVariantText() {
+  $$('[data-v="full"]').forEach(e => e.textContent = V.full);
+  $$('[data-v="desc"]').forEach(e => e.textContent = V.desc);
+  $$('[data-v="count"]').forEach(e => e.textContent = V.parts.length);
+  $$('[data-v="parts"]').forEach(e => e.innerHTML = partsHTML(V));
+  $$('[data-v="strip"]').forEach(e => e.innerHTML = stripHTML(V));
+  $('.t-sub').textContent = `${['Zero', 'One', 'Two', 'Three', 'Four', 'Five', 'Six'][V.parts.length] || V.parts.length} parts. Zero instructions you have to follow.`;
+  $$('.variant').forEach(b => b.setAttribute('aria-checked', b.dataset.variant === vKey));
+  board.setAttribute('aria-label', `Exploded view of the ${V.full} and its parts`);
+}
+
+function buildBoard() {
+  const dh = DRINK_H, [dw0, dh0] = DIMS[V.hero];
+  const drinkW = (dh / 100) * (10 / 11) * (dw0 / dh0) * 100;   // % of board width
+  const drinkTop = 92 - dh;
+  board.innerHTML =
+    `<svg class="overlay" aria-hidden="true"></svg>` +
+    `<img class="cup-empty" src="${A('cup-empty')}" alt="" style="left:${CUP.left}%;top:${CUP.top}%;width:${CUP.w}%;aspect-ratio:${ar('cup-empty')}">` +
+    `<img class="drink-full" src="${A(V.hero)}" alt="" style="left:${50 - drinkW / 2}%;top:${drinkTop}%;width:${drinkW}%;aspect-ratio:${ar(V.hero)}">` +
+    `<div class="stream" style="--liquid:${V.liquid}"></div>` +
+    V.pieces.map(p => `<div class="piece" data-id="${p.id}" data-n="${p.n}" style="left:${p.x}%;top:${p.y}%;width:${p.w}%;aspect-ratio:${p.svg ? '66/180' : ar(p.img)};transform:rotate(${p.r || 0}deg)">${p.svg ? CAN_SVG : `<img src="${A(p.img)}" alt="">`}</div>`).join('');
+}
+
+function drawOverlay() {
+  const W = board.clientWidth, H = board.clientHeight, svg = $('.overlay', board), cup = $('.cup-empty', board);
+  const cb = { x: cup.offsetLeft, y: cup.offsetTop, w: cup.offsetWidth, h: cup.offsetHeight };
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let out = `<ellipse cx="${W / 2}" cy="${cb.y + cb.h * .985}" rx="${cb.w * .66}" ry="${Math.max(8, H * .026)}"/>`;
+  $$('.tag', board).forEach(t => t.remove());
+  const seen = new Set(), cx = W / 2, cy = H * .55;
+  let tags = '';
+  V.pieces.forEach(p => {
+    if (seen.has(p.n)) return; seen.add(p.n);
+    const el = $(`.piece[data-id="${p.id}"]`, board), c = center(el);
+    let dx = c.x - cx, dy = c.y - cy; const len = Math.hypot(dx, dy) || 1; dx /= len; dy /= len;
+    const r = Math.max(el.offsetWidth, el.offsetHeight) / 2;
+    const tx = Math.min(W - 14, Math.max(14, c.x + dx * (r * .78 + 26)));
+    const ty = Math.min(H - 14, Math.max(14, c.y + dy * (r * .78 + 26)));
+    out += `<line data-n="${p.n}" x1="${c.x + dx * r * .4}" y1="${c.y + dy * r * .4}" x2="${tx - dx * 13}" y2="${ty - dy * 13}"/>`;
+    tags += `<span class="tag" data-n="${p.n}" style="left:${tx}px;top:${ty}px">${p.n}</span>`;
+  });
+  const cn = V.parts.length, tx = cb.x + cb.w + 30, ty = cb.y + cb.h * .62;
+  out += `<line data-n="${cn}" x1="${cb.x + cb.w * .9}" y1="${ty}" x2="${tx - 13}" y2="${ty}"/>`;
+  tags += `<span class="tag" data-n="${cn}" style="left:${tx}px;top:${ty}px">${cn}</span>`;
+  svg.innerHTML = out;
+  board.insertAdjacentHTML('beforeend', tags);
+  return cb;
+}
+
+function buildTimeline() {
+  const W = board.clientWidth, H = board.clientHeight;
+  const cb = drawOverlay();
+  const cup = $('.cup-empty', board), drink = $('.drink-full', board), stream = $('.stream', board);
+  const mouth = { x: cb.x + cb.w / 2, y: cb.y + cb.h * .1 };
+  const streamTop = cb.y - H * .07;
+  Object.assign(stream.style, { left: `${mouth.x - 3.5}px`, top: `${streamTop}px`, height: `${cb.y + cb.h * .9 - streamTop}px` });
+  gsap.set(drink, { clipPath: 'inset(100% 0% 0% 0%)' });
+  const t = gsap.timeline({ paused: true });
+  const n = V.steps.length;
+  t.set({}, {}, n);
+  const fadeNums = (nums, at) => {
+    const els = nums.flatMap(k => $$(`[data-n="${k}"]`, board).filter(e => !e.classList.contains('piece')));
+    if (els.length) t.to(els, { opacity: 0, duration: .22, ease: 'none' }, at);
+  };
+  const fly = (id, at, k) => {
+    const el = $(`.piece[data-id="${id}"]`, board); if (!el) return;
+    const c = center(el);
+    t.to(el, { x: mouth.x - c.x, y: mouth.y - c.y + cb.h * .06, scale: .26, rotation: `+=${k % 2 ? 80 : -80}`, opacity: 0, duration: .62, ease: 'power3.in' }, at);
+  };
+  V.steps.forEach((s, i) => {
+    if (s.go) {
+      fadeNums([...new Set(s.go.map(id => V.pieces.find(p => p.id === id).n))], i + .02);
+      s.go.forEach((id, k) => fly(id, i + .1 + k * .1, k));
+    }
+    if (s.pour) {
+      const can = $(`.piece[data-id="${s.pour}"]`, board), c = center(can), h = can.offsetHeight;
+      const rad = 112 * Math.PI / 180, mv = { x: Math.sin(rad) * h / 2, y: -Math.cos(rad) * h / 2 };
+      const tgt = { x: mouth.x - 2 - mv.x, y: streamTop - mv.y };
+      fadeNums([V.pieces.find(p => p.id === s.pour).n], i + .02);
+      t.to(can, { x: tgt.x - c.x, y: tgt.y - c.y, rotation: 112, duration: .34, ease: 'power2.inOut' }, i + .04)
+       .fromTo(stream, { scaleY: 0, opacity: 1 }, { scaleY: 1, duration: .12, ease: 'none', immediateRender: false }, i + .38)
+       .to(stream, { opacity: 0, duration: .08, ease: 'none' }, i + .84)
+       .to(can, { x: `-=${W * .1}`, y: `-=${H * .14}`, rotation: 48, opacity: 0, duration: .16, ease: 'power2.in' }, i + .84);
+      (s.with || []).forEach((id, k) => fly(id, i + .3 + k * .05, 1));
+    }
+    if (s.fill != null) t.to(drink, { clipPath: `inset(${s.fill}% 0% 0% 0%)`, duration: s.pour ? .42 : .34, ease: 'none' }, s.pour ? i + .42 : i + .5);
+    if (s.fill === 0) {
+      t.to(cup, { opacity: 0, duration: .24, ease: 'none' }, i + .72);
+      fadeNums([V.parts.length], i + .7);
+    }
+    if (s.done) {
+      t.to(drink, { scale: 1.05, transformOrigin: '50% 100%', duration: .25, ease: 'power2.out' }, i + .08)
+       .to(drink, { scale: 1, duration: .45, ease: 'power3.out' }, i + .33)
+       .to($('.overlay ellipse', board), { strokeDasharray: '1 0', duration: .2 }, i + .1);
+    }
+  });
+  return t;
+}
+
+function stepFromTime(time) { return Math.max(0, Math.min(V.steps.length - 1, Math.floor(time + 1e-4))); }
+function buildDots() {
+  const ol = $('.dots');
+  ol.innerHTML = V.steps.map((s, i) => `<li><button type="button" data-step="${i}" aria-label="Step ${i + 1}: ${s.cap}">${i + 1}</button></li>`).join('');
+  $$('button', ol).forEach(b => b.addEventListener('click', () => goToStep(+b.dataset.step)));
+}
+function updateStepUI(force) {
+  const n = V.steps.length, time = state.p * n, idx = stepFromTime(time);
+  $$('.dots button').forEach((b, i) => {
+    b.classList.toggle('active', i === idx);
+    b.classList.toggle('done', i !== idx && time >= i + .85);
+    b.toggleAttribute('aria-current', i === idx);
+  });
+  $('.step-hint').style.visibility = time < .12 ? 'visible' : 'hidden';
+  if (idx === lastIdx && !force) return;
+  lastIdx = idx;
+  const cap = $('.step-cap'), num = $('.step-num');
+  const s = V.steps[idx];
+  const swap = () => { cap.textContent = s.cap; num.textContent = idx + 1; };
+  if (hasGsap && !reduce) {
+    if (capTl) capTl.kill();
+    capTl = gsap.timeline().to([num, cap], { yPercent: -60, opacity: 0, duration: .14, ease: 'power2.in' })
+      .add(swap).fromTo([num, cap], { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: .45, ease: 'expo.out', stagger: .04 });
+  } else swap();
+  $('.order-cta').classList.toggle('ready', !!s.done);
+}
+function applyProgress() { if (tl) tl.progress(state.p); updateStepUI(); }
+
+function goToStep(i) {
+  const n = V.steps.length, time = i === 0 ? 0 : Math.min(n, i + .9);
+  if (reduce || !st) {
+    gsap.to(board, { opacity: 0, duration: .15, onComplete: () => { state.p = time / n; applyProgress(); gsap.to(board, { opacity: 1, duration: .3 }); } });
+    return;
+  }
+  const y = st.start + (time / n) * (st.end - st.start);
+  if (lenis) lenis.scrollTo(y, { duration: 1.1 }); else scrollTo({ top: y, behavior: 'smooth' });
+}
+
+function rebuild() {
+  if (tl) tl.kill();
+  buildBoard();
+  tl = buildTimeline();
+  tl.progress(state.p);
+  buildDots(); lastIdx = -1; updateStepUI(true);
+}
+
+function setVariant(key) {
+  if (key === vKey) return;
+  vKey = key; V = VARIANTS[key];
+  setVariantText();
+  if (!hasGsap) { buildBoard(); return; }
+  gsap.to(board, { opacity: 0, scale: reduce ? 1 : .97, duration: .18, ease: 'power2.in', onComplete: () => {
+    rebuild();
+    gsap.to(board, { opacity: 1, scale: 1, duration: reduce ? .3 : .5, ease: 'expo.out' });
+  } });
+}
+$$('.variant').forEach(b => {
+  b.addEventListener('click', () => setVariant(b.dataset.variant));
+  b.addEventListener('keydown', e => {
+    if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(e.key)) return;
+    e.preventDefault();
+    const bs = $$('.variant'), i = bs.indexOf(b), d = (e.key === 'ArrowRight' || e.key === 'ArrowDown') ? 1 : -1;
+    const nb = bs[(i + d + bs.length) % bs.length]; nb.focus(); setVariant(nb.dataset.variant);
+  });
+});
+
+setVariantText();
+buildBoard();
+buildDots();
+
+if (!hasGsap) return;   // no-JS-library fallback: static exploded views stay visible
+
+gsap.registerPlugin(ScrollTrigger);
+ScrollTrigger.config({ ignoreMobileResize: true });
+// preload every hero image so variant swaps never measure an empty box
+Object.values(VARIANTS).forEach(v => { const i = new Image(); i.src = A(v.hero); });
+PLATES.forEach(p => { const i = new Image(); i.src = A(p.img); });
+
+if (!reduce && window.Lenis) {
+  lenis = new Lenis({ lerp: .09, wheelMultiplier: .9 });
+  lenis.on('scroll', ScrollTrigger.update);
+  gsap.ticker.add(t => lenis.raf(t * 1000));
+  gsap.ticker.lagSmoothing(0);
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const el = id === '#top' ? 0 : $(id); if (el === null) return;
+    e.preventDefault();
+    const head = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--head')) || 64;
+    lenis.scrollTo(el, { offset: (id === '#top' || id === '#mixolos') ? 0 : -head, duration: 1.3 });
+  }));
+}
+
+tl = buildTimeline();
+updateStepUI(true);
+
+if (!reduce) {
+  st = ScrollTrigger.create({
+    trigger: '#mixolos', start: 'top top', end: () => '+=' + innerHeight * (isMobile() ? 2.6 : 3.6),
+    pin: '.spread', pinSpacing: true, anticipatePin: 1,
+    onUpdate: self => gsap.to(state, { p: self.progress, duration: .55, ease: 'power3.out', overwrite: true, onUpdate: applyProgress })
+  });
+}
+
+/* entrance: parts drift in from their exploded homes (already visible by default) */
+if (!reduce) {
+  gsap.from($$('.piece', board), { opacity: 0, scale: .6, y: 30, duration: 1.1, ease: 'expo.out', stagger: .06, delay: .15, clearProps: 'opacity' });
+  gsap.from($('.cup-empty', board), { y: 40, opacity: 0, duration: 1, ease: 'expo.out' });
+  gsap.from(['.build-title', '.build-desc', '.build-meta', '.variants', '.page-left .parts-box', '.warning'], { y: 24, opacity: 0, duration: .9, ease: 'expo.out', stagger: .06 });
+}
+
+/* =====================================================================
+   KITCHEN CAROUSEL
+   ===================================================================== */
+const plates = [$('.k-plate.a'), $('.k-plate.b')];
+const ring = $('#ring'), nextbox = $('.k-nextbox'), thumb = $('.k-thumb');
+let ki = 0, cur = 0, kTl = null, cardTl = null, ringAngle = 0;
+const pad = n => String(n).padStart(2, '0');
+$('[data-k="n"]').textContent = pad(PLATES.length);
+function fillCard(i) {
+  const p = PLATES[i];
+  $('[data-k="i"]').textContent = pad(i + 1);
+  $('[data-k="name"]').textContent = p.name;
+  $('[data-k="desc"]').textContent = p.desc;
+  $('[data-k="price"]').textContent = p.price;
+  $('[data-k="cat"]').textContent = p.cat;
+  $('[data-k="parts"]').innerHTML = p.parts.map(x => `<li><span class="mono">1×</span> ${x}</li>`).join('');
+}
+const prevOf = i => (i - 1 + PLATES.length) % PLATES.length;
+function setBox(i) { thumb.src = A(PLATES[i].img); $('[data-k="prev"]').textContent = PLATES[i].name; }
+fillCard(0);
+gsap.set(ring, { svgOrigin: '300 300' });
+
+function swapCard(i) {
+  const els = [$('.k-index'), $('.k-name'), $('.k-desc'), $('.k-parts'), $('.k-buy')];
+  if (cardTl) cardTl.progress(1);
+  if (reduce) { cardTl = gsap.timeline().to(els, { opacity: 0, duration: .15 }).add(() => fillCard(i)).to(els, { opacity: 1, duration: .25 }); return; }
+  cardTl = gsap.timeline()
+    .to(els, { y: -14, opacity: 0, duration: .16, ease: 'power2.in', stagger: .02 })
+    .add(() => fillCard(i))
+    .fromTo(els, { y: 22, opacity: 0 }, { y: 0, opacity: 1, duration: .6, ease: 'expo.out', stagger: .045 });
+}
+
+function goPlate(dir) {
+  if (kTl) kTl.progress(1);
+  const next = (ki + dir + PLATES.length) % PLATES.length;
+  const out = plates[cur], inn = plates[1 - cur];
+  inn.src = A(PLATES[next].img); inn.alt = `${PLATES[next].name}, from above`; inn.removeAttribute('aria-hidden');
+  out.alt = ''; out.setAttribute('aria-hidden', 'true');
+  inn.style.zIndex = 3; out.style.zIndex = 2;
+  swapCard(next);
+  const was = ki;
+  if (reduce) {
+    kTl = gsap.timeline().to(out, { opacity: 0, duration: .3 }).fromTo(inn, { opacity: 0, x: 0, y: 0, rotation: 0, scale: 1, filter: 'blur(0px)' }, { opacity: 1, duration: .3 }, 0)
+      .add(() => setBox(prevOf(next)), .3);
+  } else {
+    // the dashed box holds the previous build: Next drops the outgoing plate into it,
+    // Back lifts the plate out of it into the ring.
+    const stageR = $('.k-stage').getBoundingClientRect(), tr = thumb.getBoundingClientRect();
+    const pc = { x: inn.offsetLeft + inn.offsetWidth / 2, y: inn.offsetTop + inn.offsetHeight / 2 };
+    const tc = { x: tr.left - stageR.left + tr.width / 2, y: tr.top - stageR.top + tr.height / 2 };
+    const s0 = tr.width / inn.offsetWidth, rise = inn.offsetHeight * .55;
+    gsap.set(thumb, { scale: 1, rotation: 0 });
+    ringAngle += dir > 0 ? -120 : 120;
+    kTl = gsap.timeline({ defaults: { overwrite: 'auto' }, onComplete: () => { kTl = null; } });
+    kTl.to(ring, { rotation: ringAngle, duration: 1.2, ease: 'expo.out' }, 0);
+    if (dir > 0) {
+      out.style.zIndex = 4; inn.style.zIndex = 3;
+      kTl.to(thumb, { opacity: 0, duration: .14, ease: 'none' }, 0)
+        .fromTo(out, { x: 0, y: 0, scale: 1, rotation: 0, opacity: 1, filter: 'blur(0px)' },
+          { x: tc.x - pc.x, y: tc.y - pc.y, scale: s0, rotation: -360, duration: .82, ease: 'power3.inOut' }, 0)
+        .add(() => { setBox(was); gsap.set(thumb, { opacity: 1 }); gsap.set(out, { opacity: 0 }); }, .82)
+        .fromTo(inn, { x: 0, y: rise, scale: .62, rotation: 180, opacity: 0, filter: 'blur(8px)' },
+          { y: 0, scale: 1, rotation: 0, opacity: 1, filter: 'blur(0px)', duration: 1.05, ease: 'expo.out' }, .2);
+    } else {
+      inn.style.zIndex = 4; out.style.zIndex = 3;
+      kTl.set(thumb, { opacity: 0 }, 0)
+        .fromTo(inn, { x: tc.x - pc.x, y: tc.y - pc.y, scale: s0, rotation: -360, opacity: 1, filter: 'blur(0px)' },
+          { x: 0, y: 0, scale: 1, rotation: 0, duration: .95, ease: 'power3.inOut' }, 0)
+        .to(out, { y: '+=' + rise, scale: .62, rotation: '+=180', opacity: 0, filter: 'blur(8px)', duration: .55, ease: 'power2.in' }, 0)
+        .add(() => setBox(prevOf(next)), .6)
+        .fromTo(thumb, { opacity: 0, scale: .7 }, { opacity: 1, scale: 1, duration: .5, ease: 'expo.out' }, .62);
+    }
+  }
+  cur = 1 - cur; ki = next;
+}
+$('.k-btn.next').addEventListener('click', () => goPlate(1));
+$('.k-btn.prev').addEventListener('click', () => goPlate(-1));
+let kIn = false;
+new IntersectionObserver(([e]) => { kIn = e.intersectionRatio > .45; }, { threshold: [0, .45, 1] }).observe($('#kitchen'));
+document.addEventListener('keydown', e => {
+  if (!kIn || /input|textarea|select/i.test(document.activeElement.tagName)) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); goPlate(1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goPlate(-1); }
+});
+let px0 = null;
+const kStage = $('.k-stage');
+kStage.addEventListener('pointerdown', e => { px0 = e.clientX; });
+kStage.addEventListener('pointerup', e => { if (px0 == null) return; const dx = e.clientX - px0; px0 = null; if (Math.abs(dx) > 40) goPlate(dx < 0 ? 1 : -1); });
+kStage.addEventListener('pointercancel', () => { px0 = null; });
+if (!reduce) {
+  gsap.from(plates[0], { scrollTrigger: { trigger: '#kitchen', start: 'top 70%' }, rotation: 120, scale: .7, opacity: 0, duration: 1.3, ease: 'expo.out' });
+  gsap.from(ring, { scrollTrigger: { trigger: '#kitchen', start: 'top 70%' }, rotation: -90, duration: 1.6, ease: 'expo.out', svgOrigin: '300 300' });
+}
+
+/* =====================================================================
+   PAPA PICCOLO (pinned scrub)
+   ===================================================================== */
+const pb = $('#papa-board');
+let papaTl = null, papaST = null;
+const VIS = [.5, .44, .42, .46, .48, .44, .55, 1];   // how much of each layer stays visible once stacked
+function buildPapa() {
+  pb.innerHTML = `<svg class="overlay" aria-hidden="true"></svg>` +
+    PAPA.map(([img], i) => `<div class="layer" data-i="${i}" style="aspect-ratio:${ar(img)};z-index:${10 - i}"><img src="${A(img)}" alt=""></div>`).join('') +
+    `<img class="papa-plate" src="${A('plate-papa-piccolo')}" alt="" style="aspect-ratio:${ar('plate-papa-piccolo')}">` +
+    `<p class="view-note"><svg><use href="#i-eye"/></svg>View from above</p>`;
+  const H = pb.clientHeight, W = pb.clientWidth, layers = $$('.layer', pb);
+  const hs = layers.map(l => l.offsetHeight), sum = hs.reduce((a, b) => a + b, 0);
+  const gap = Math.max(4, (H * .97 - sum) / (layers.length - 1));
+  let y = H * .015; const ex = [];
+  hs.forEach(h => { ex.push(y); y += h + gap; });
+  // assembled stack, centred
+  const as = []; let ya = 0;
+  hs.forEach((h, i) => { as.push(ya); ya += h * VIS[i]; });
+  const stackH = as[as.length - 1] + hs[hs.length - 1], off = (H - stackH) / 2 - H * .02;
+  layers.forEach((l, i) => { l.style.top = ex[i] + 'px'; });
+  // tags with leader lines to the right
+  const svg = $('.overlay', pb); svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  let lines = '', tags = '';
+  const narrow = W < 460, tagX = W * (narrow ? .6 : .76), tagMax = W - tagX - 4;
+  layers.forEach((l, i) => {
+    const cy = ex[i] + hs[i] / 2, x1 = l.offsetLeft + l.offsetWidth * .9;
+    lines += `<line x1="${x1}" y1="${cy}" x2="${tagX - 4}" y2="${cy}" stroke="#121417" stroke-width="1.25"/>`;
+    tags += `<span class="ptag" style="left:${tagX}px;top:${cy}px;max-width:${tagMax}px"><span class="num">${i + 1}</span>${PAPA[i][1]}</span>`;
+  });
+  svg.innerHTML = lines; pb.insertAdjacentHTML('beforeend', tags);
+  const cx = W / 2 - (layers[0].offsetLeft + layers[0].offsetWidth / 2);
+  return { layers, ex, as: as.map(a => a + off), W, H, cx };
+}
+function papaTimeline(g) {
+  const t = gsap.timeline({ paused: true });
+  t.set({}, {}, 1);
+  t.to([$('.overlay', pb), ...$$('.ptag', pb)], { opacity: 0, duration: .14, ease: 'none' }, .04);
+  g.layers.forEach((l, i) => t.to(l, { y: g.as[i] - g.ex[i], duration: .5, ease: 'power3.inOut' }, .06 + (g.layers.length - 1 - i) * .018));
+  t.to(g.layers, { x: g.cx, scale: 1.22, transformOrigin: '50% 50%', duration: .2, ease: 'power2.inOut' }, .5);
+  t.to(g.layers, { scaleY: '-=.04', duration: .05, ease: 'power2.in' }, .7).to(g.layers, { scaleY: 1.22, duration: .08, ease: 'power2.out' }, .75);
+  t.to(g.layers, { opacity: 0, scale: .9, rotation: 0, duration: .1, ease: 'power2.in' }, .84);
+  t.fromTo($('.papa-plate', pb), { opacity: 0, rotation: 60, scale: .75 }, { opacity: 1, rotation: 0, scale: 1, duration: .14, ease: 'power3.out' }, .86);
+  t.to($('.view-note', pb), { opacity: 1, duration: .06 }, .9);
+  return t;
+}
+const papaCaps = [[0, 8, 'Exploded view. Scroll to stack it.'], [.18, 7, 'Stack in order. Bread last. Obviously.'], [.62, 6, 'Give it a press. Gently.'], [.84, 1, 'View from above. Papa Piccolo, $14.90.']];
+let papaCapI = -1;
+function papaCap(p) {
+  let i = 0; papaCaps.forEach((c, k) => { if (p >= c[0]) i = k; });
+  if (i === papaCapI) return; papaCapI = i;
+  $('.papa-cap .mono').textContent = papaCaps[i][1];
+  $('[data-papa="cap"]').textContent = papaCaps[i][2];
+}
+function initPapa() {
+  const prog = papaTl ? papaTl.progress() : 0;
+  if (papaTl) papaTl.kill();
+  const g = buildPapa();
+  papaTl = papaTimeline(g);
+  papaTl.progress(prog);
+}
+initPapa();
+if (reduce) {
+  // no scroll scrub: a crossfade toggle reaches both the exploded layers and the plate
+  const btn = $('.papa-toggle'); btn.hidden = false;
+  btn.addEventListener('click', () => {
+    const toEnd = papaTl.progress() < .5;
+    gsap.to(pb, { opacity: 0, duration: .15, onComplete: () => {
+      papaTl.progress(toEnd ? 1 : 0); papaCapI = -1; papaCap(toEnd ? 1 : 0);
+      btn.textContent = toEnd ? 'Show exploded view' : 'Show it stacked';
+      gsap.to(pb, { opacity: 1, duration: .3 });
+    } });
+  });
+} else {
+  const pState = { p: 0 };
+  papaST = ScrollTrigger.create({
+    trigger: '#papa', start: 'top top+=' + parseInt(getComputedStyle(document.documentElement).getPropertyValue('--head')), end: () => '+=' + innerHeight * (isMobile() ? 1.6 : 2.1),
+    pin: '.papa', anticipatePin: 1,
+    onUpdate: self => { papaCap(self.progress); gsap.to(pState, { p: self.progress, duration: .5, ease: 'power3.out', overwrite: true, onUpdate: () => papaTl.progress(pState.p) }); }
+  });
+}
+
+/* =====================================================================
+   COFFEE: Piccologato scrub + Sparky fill
+   ===================================================================== */
+const pg = $('#pg-board');
+function buildPiccologato() {
+  pg.innerHTML = `<svg class="overlay" aria-hidden="true"></svg>
+    <div class="c-piece" data-c="esp" style="left:26%;top:50%;width:46%;aspect-ratio:${ar('espresso-shot')}"><img src="${A('espresso-shot')}" alt=""></div>
+    <div class="c-piece" data-c="cone" style="left:41%;top:2%;width:16.5%;aspect-ratio:${ar('gelato-cone')};z-index:4"><img src="${A('gelato-cone')}" alt=""></div>
+    <div class="c-piece" data-c="beans" style="left:0%;top:64%;width:25%;aspect-ratio:${ar('coffee-beans')}"><img src="${A('coffee-beans')}" alt=""></div>`;
+  const W = pg.clientWidth, H = pg.clientHeight, esp = $('[data-c="esp"]', pg), cone = $('[data-c="cone"]', pg), beans = $('[data-c="beans"]', pg);
+  const items = [[cone, '1', 'Chocolate Bambino cone', 1], [esp, '2', 'Espresso', 1], [beans, '3', 'Signature blend, pre-espresso', -1]];
+  let lines = '', tags = '';
+  items.forEach(([el, n, label, side]) => {
+    const c = center(el), x1 = side > 0 ? el.offsetLeft + el.offsetWidth * .86 : c.x, y1 = side > 0 ? c.y : el.offsetTop + el.offsetHeight * .1;
+    const tx = side > 0 ? Math.min(W * (W < 420 ? .6 : .74), el.offsetLeft + el.offsetWidth + 30) : el.offsetLeft + el.offsetWidth * .1, ty = side > 0 ? c.y : el.offsetTop - 24;
+    lines += `<line x1="${x1}" y1="${y1}" x2="${tx - (side > 0 ? 2 : 0)}" y2="${ty + (side > 0 ? 0 : 10)}" stroke="#121417" stroke-width="1.25"/>`;
+    tags += `<span class="c-tag" style="left:${tx}px;top:${ty}px"><span class="num">${n}</span>${label}</span>`;
+  });
+  pg.querySelector('.overlay').setAttribute('viewBox', `0 0 ${W} ${H}`);
+  pg.querySelector('.overlay').innerHTML = lines; pg.insertAdjacentHTML('beforeend', tags);
+  const ec = center(esp), cc = center(cone), ch = cone.offsetHeight;
+  const target = { x: ec.x + esp.offsetWidth * .06, y: esp.offsetTop + esp.offsetHeight * .2 - ch * .5 + ch * .12 };
+  const t = gsap.timeline({ scrollTrigger: { trigger: pg, start: 'center 72%', end: 'center 28%', scrub: .8 } });
+  t.to([pg.querySelector('.overlay'), ...$$('.c-tag', pg)], { opacity: 0, duration: .15 }, .05)
+   .to(cone, { x: target.x - cc.x, y: target.y - cc.y, rotation: 158, duration: .7, ease: 'power2.inOut' }, .1)
+   .to(beans, { x: W * .08, y: -H * .04, rotation: 25, duration: .7, ease: 'power2.inOut' }, .1)
+   .to(esp, { y: H * .015, duration: .15, ease: 'power2.out' }, .72).to(esp, { y: 0, duration: .15, ease: 'power2.inOut' }, .87);
+  return t;
+}
+let pgTl = reduce ? null : buildPiccologato();
+if (reduce) { /* static exploded layout, built without motion */ pg.innerHTML = ''; buildPiccologatoStatic(); }
+function buildPiccologatoStatic() {
+  pg.innerHTML = `<div class="c-piece" style="left:26%;top:50%;width:46%;aspect-ratio:${ar('espresso-shot')}"><img src="${A('espresso-shot')}" alt=""></div>
+    <div class="c-piece" style="left:41%;top:2%;width:16.5%;aspect-ratio:${ar('gelato-cone')}"><img src="${A('gelato-cone')}" alt=""></div>
+    <div class="c-piece" style="left:0;top:64%;width:25%;aspect-ratio:${ar('coffee-beans')}"><img src="${A('coffee-beans')}" alt=""></div>`;
+}
+if (!reduce) {
+  gsap.set('.fill-r', { scaleY: 0, transformOrigin: '50% 100%' });
+  gsap.set('.fill-fw', { scaleY: 0, transformOrigin: '50% 100%' });
+  gsap.set('.fill-milk', { scaleY: 0, transformOrigin: '50% 100%' });
+  gsap.timeline({ scrollTrigger: { trigger: '#sparky', start: 'top 80%', end: 'bottom 50%', scrub: .8 } })
+    .to('.fill-r', { scaleY: 1, duration: .3, stagger: .1, ease: 'none' })
+    .to('.fill-fw', { scaleY: 1, duration: .15, ease: 'none' })
+    .to('.fill-milk', { scaleY: 1, duration: .3, ease: 'none' })
+    .fromTo('.bolt', { scale: .4, opacity: 0, svgOrigin: '498 152' }, { scale: 1, opacity: 1, duration: .2, ease: 'back.out(3)' });
+  gsap.fromTo('#phone', { rotation: 10, y: 60 }, { rotation: -3, y: -20, ease: 'none', scrollTrigger: { trigger: '#app', start: 'top bottom', end: 'bottom top', scrub: .6 } });
+}
+
+/* =====================================================================
+   resize: rebuild measured geometry
+   ===================================================================== */
+const sizeOf = el => el.clientWidth + 'x' + el.clientHeight;
+let sizes = { b: sizeOf(board), p: sizeOf(pb), g: sizeOf(pg) };
+function refreshGeometry(force) {
+  const now = { b: sizeOf(board), p: sizeOf(pb), g: sizeOf(pg) };
+  if (force || now.b !== sizes.b) rebuild();
+  if (force || now.p !== sizes.p) initPapa();
+  if (pgTl && (force || now.g !== sizes.g)) { pgTl.scrollTrigger && pgTl.scrollTrigger.kill(); pgTl.kill(); pgTl = buildPiccologato(); }
+  sizes = now;
+  ScrollTrigger.refresh();
+}
+let rw = innerWidth, rT = null;
+addEventListener('resize', () => {
+  clearTimeout(rT);
+  rT = setTimeout(() => { if (Math.abs(innerWidth - rw) < 2) return; rw = innerWidth; refreshGeometry(false); }, 220);
+});
+addEventListener('load', () => refreshGeometry(false));
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => refreshGeometry(false));
+})();
+</script>
+</body>
+</html>

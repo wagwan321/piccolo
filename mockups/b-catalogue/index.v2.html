@@ -1,0 +1,1000 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piccolo Me · The catalogue</title>
+<meta name="description" content="New Mixolos, Piccolo Me x Red Bull. Serious coffee and craveable food from your local Piccolo Me, set out like a catalogue.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/BigShouldersDisplay-Black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/BigShouldersDisplay-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+/* Static instances with overlaps removed (the variable font shows seams where strokes overlap). OFL, from Google Fonts. */
+@font-face{font-family:'BSD';src:url(fonts/BigShouldersDisplay-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'BSD';src:url(fonts/BigShouldersDisplay-ExtraBold.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'BSD';src:url(fonts/BigShouldersDisplay-Black.ttf) format('truetype');font-weight:900;font-display:swap}
+:root{
+  --y:#FFC845; --y2:#F2B22C; --ink:#111; --ink-2:#3a2f12; --rule:rgba(17,17,17,.2);
+  --cream-on-ink:#EAD49A; --rule-ink:rgba(255,200,69,.26);
+  --m:clamp(20px,5.56vw,80px); --g:clamp(14px,1.67vw,24px); --sp:clamp(72px,8.9vw,128px);
+  --r:4px; --mast:72px;
+  --disp:'BSD','Archivo Narrow',sans-serif; --body:'Archivo',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--y);scrollbar-color:var(--ink) var(--y);scrollbar-width:thin;scroll-padding-top:var(--mast)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;font:400 clamp(17px,1.25vw,18px)/1.5 var(--body);color:var(--ink);background:var(--y);caret-color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--y)}
+.ink ::selection,footer ::selection{background:var(--y);color:var(--ink)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--y)}::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--y);border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.ink :focus-visible,footer :focus-visible{outline-color:var(--y)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0}
+h1,h2,h3{margin:0}
+
+/* ---------- grid ---------- */
+.wrap{width:min(1280px,100% - 2*var(--m));margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+/* every spread opens on the section padding and closes on its folio rule */
+.sec{padding:var(--sp) 0 clamp(18px,1.8vw,26px);position:relative}
+.y2{background:var(--y2)}
+.ink{background:var(--ink);color:var(--y)}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.grid>*{grid-column:1/-1!important}}
+
+/* ---------- type ---------- */
+.d-xl{font:900 min(11vw,158px)/.82 var(--disp);text-transform:uppercase;letter-spacing:0}
+.d-l{font:800 clamp(44px,5vw,84px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+.d-m{font:800 clamp(22px,2vw,30px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.lead{max-width:62ch;color:var(--ink-2)}
+.ink .lead,.ink p{color:var(--cream-on-ink)}
+.lbl{font:600 13px/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.fine{font:500 13px/1.45 var(--body);color:var(--ink-2)}
+.ink .fine,footer .fine{color:var(--cream-on-ink)}
+.price{font-family:var(--disp);font-weight:800;line-height:1;display:inline-flex;align-items:flex-start;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.price .c,.price sup{font-size:.52em;line-height:1;margin-top:.07em}
+.price .c{margin-right:.04em}
+.price sup{vertical-align:0;margin-left:.04em}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 22px;border:0;border-radius:var(--r);background:var(--ink);color:var(--y);font:700 15px/1 var(--body);letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background .25s}
+.btn:hover{background:#2c2a26}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn.sm{height:40px;padding:0 14px;font-size:14px;gap:8px}
+.btn.sm svg{width:15px;height:15px}
+.ink .btn,footer .btn{background:var(--y);color:var(--ink)}
+.ink .btn:hover,footer .btn:hover{background:#ffd775}
+.link{display:inline-flex;align-items:center;gap:8px;font:700 15px/1.3 var(--body);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em;color:inherit}
+.link svg{width:16px;height:16px;flex:none;transition:transform .35s var(--ease)}
+.link:hover svg{transform:translateX(3px)}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctl{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:var(--r);background:transparent;transition:background .2s,color .2s}
+.ctl:hover{background:var(--ink);color:var(--y)}
+.ctl svg{width:20px;height:20px}
+
+/* ---------- price row ---------- */
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--rule);padding:14px 0 0}
+.prow .price{font-size:clamp(28px,2.4vw,36px)}
+.ink .prow{border-top-color:var(--rule-ink)}
+
+/* ---------- masthead ---------- */
+.mast{position:sticky;top:0;z-index:60;background:var(--y);border-bottom:1px solid transparent;transition:border-color .3s}
+.mast.scrolled{border-bottom-color:var(--rule)}
+.mast-in{height:var(--mast);display:flex;align-items:center;gap:32px}
+.wordmark{display:inline-grid;grid-template-columns:auto auto;align-items:end;column-gap:.42em;text-decoration:none;font:800 22px/.78 var(--body);letter-spacing:-.055em;color:inherit}
+.wordmark .p{grid-column:1/3}.wordmark .m{grid-column:1}
+.wordmark .t{grid-column:2;font:600 8px/1.05 var(--body);letter-spacing:0;padding-bottom:.2em}
+.mast nav{display:flex;gap:28px;margin-left:auto}
+.mast nav a{font:600 15px/1 var(--body);text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
+.mast nav a:hover{background-size:100% 1.5px}
+.mast .mob{display:none;margin-left:auto;align-items:center;gap:10px}
+.menu-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:var(--r);background:transparent}
+.menu-btn svg{width:20px;height:20px}
+.drawer{position:fixed;inset:var(--mast) 0 auto 0;z-index:59;background:var(--y);border-bottom:1px solid var(--rule);padding:8px var(--m) 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.drawer.open{opacity:1;transform:none;visibility:visible;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.drawer a:not(.btn){display:block;padding:15px 0;border-bottom:1px solid var(--rule);font:800 26px/1 var(--disp);text-transform:uppercase;text-decoration:none}
+.drawer .btn{margin-top:20px;width:100%}
+@media (max-width:960px){.mast nav,.mast-in>.btn{display:none}.mast .mob{display:flex}}
+
+/* ---------- cover ---------- */
+.cover{min-height:calc(100svh - var(--mast));display:flex;flex-direction:column;padding-top:clamp(24px,3vw,40px);overflow-x:clip}
+.cover-grid{flex:1;align-items:stretch}
+.cover-copy{grid-column:1/6;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(8px,2vw,24px) 40px;position:relative;z-index:2}
+.cover h1 .ln{display:block;overflow:hidden;padding-top:.04em;margin-top:-.04em}
+.cover h1 .ln>span{display:block}
+.byline{margin-top:28px}
+.cover .lead{margin-top:12px;max-width:34ch}
+.each{display:flex;align-items:baseline;gap:10px;margin-top:22px;font:600 15px/1 var(--body)}
+.each .price{font-size:clamp(34px,3vw,44px)}
+.actions{display:flex;align-items:center;gap:14px 24px;flex-wrap:wrap;margin-top:28px}
+.cover-art{grid-column:6/13;position:relative;min-height:540px}
+.cup{position:absolute;margin:0;bottom:84px}
+.cup img{height:100%;width:auto;filter:drop-shadow(0 28px 26px rgba(96,58,0,.28))}
+.cup.c-cherry{left:1%;height:calc(100% - 196px);z-index:1}
+.cup.c-citrus{right:1%;height:calc(100% - 196px);z-index:1}
+.cup.c-blue{left:50%;translate:-50% 0;height:calc(100% - 118px);z-index:2;bottom:76px}
+.names{position:absolute;left:0;right:0;bottom:0;height:64px}
+.names{height:46px}
+.names>span{position:absolute;bottom:0;translate:-50% 0;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
+.names>span::before{content:'';position:absolute;left:50%;bottom:calc(100% + 6px);height:22px;border-left:1px solid var(--ink)}
+.names .code{color:var(--ink-2);position:absolute;left:calc(100% + 8px);bottom:.2em}
+.names .n-cherry{left:19%}.names .n-blue{left:50%}.names .n-citrus{left:81%}
+.cover-base{display:flex;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;border-top:1px solid var(--rule);padding:16px 0 22px}
+@media (max-width:760px){
+  .cover{min-height:0}
+  .cover h1{font-size:calc((100vw - 2*var(--m)) / 3.34)}
+  .cover-copy{padding-bottom:12px}
+  .cover-art{min-height:0;height:min(118vw,560px);margin-inline:calc(var(--m)*-1)}
+  .cup{bottom:66px}.cup.c-blue{bottom:58px;height:calc(100% - 74px)}
+  .cup.c-cherry,.cup.c-citrus{height:calc(100% - 136px)}
+  .cup.c-cherry{left:-3%}.cup.c-citrus{right:-3%}
+  .names{height:40px}.names .d-m{font-size:20px}.names .code{display:none}
+}
+
+/* ---------- section head ---------- */
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+.folio{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px,6vw,88px);padding-top:14px;border-top:1px solid var(--rule)}
+.ink .folio{border-top-color:var(--rule-ink)}
+.folio .lbl{color:var(--ink-2)}
+.ink .folio .lbl{color:var(--cream-on-ink)}
+
+/* ---------- inside (decomposition) ---------- */
+.inside{padding:0}
+.inside-pin{height:calc(100svh - var(--mast));min-height:660px;display:grid;grid-template-rows:auto 1fr auto auto;padding:clamp(40px,4.4vw,64px) 0 clamp(18px,1.8vw,26px)}
+.inside .folio{margin-top:16px}
+.tabs{display:flex;gap:28px}
+.d-tab{background:none;border:0;padding:8px 0;border-bottom:2px solid transparent;display:inline-flex;justify-content:center;font:700 15px/1 var(--body);color:var(--ink-2);white-space:nowrap;transition:border-color .3s,color .3s}
+.d-tab:hover{color:var(--ink)}
+.d-tab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--ink)}
+.diagram{position:relative;margin:8px 0 0;min-height:0}
+.set{position:absolute;inset:0;--cupy:56}
+.js .set:not(.on){visibility:hidden;opacity:0}
+.set .cup-full,.set .cup-empty{position:absolute;left:50%;top:calc(var(--cupy)*1%);height:84%;width:auto;translate:-50% -50%;filter:drop-shadow(0 24px 24px rgba(96,58,0,.22))}
+.set .cup-empty{opacity:0}
+.ing{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*1%);translate:-50% -50%;rotate:calc(var(--r,0)*1deg);z-index:2;filter:drop-shadow(0 12px 12px rgba(96,58,0,.2))}
+.leaders{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:1;pointer-events:none}
+.leaders line{stroke:var(--ink);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:0}
+.leaders circle{fill:var(--ink)}
+.co{position:absolute;left:calc(var(--lx)*1%);top:calc(var(--ly)*1%);width:max-content;max-width:min(260px,19vw);z-index:3}
+.co[data-side="r"]{translate:14px -50%}
+.co[data-side="l"]{translate:calc(-100% - 14px) -50%;text-align:right}
+.co strong{display:block;font:800 clamp(22px,2vw,30px)/.95 var(--disp);text-transform:uppercase}
+.co span{display:block;margin-top:5px;font:500 14px/1.4 var(--body);color:var(--ink-2)}
+.inside-foot{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:baseline;border-top:1px solid var(--rule);padding-top:18px}
+.inside-foot .nameprice{grid-column:1/4;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.inside-foot .nameprice .price{font-size:clamp(28px,2.4vw,36px)}
+.inside-foot .desc{grid-column:4/8;color:var(--ink-2)}
+.inside-foot .act{grid-column:8/10}
+.inside-foot .fine{grid-column:10/13;text-align:right}
+.legend{display:none}
+@media (max-width:960px){.inside-foot .desc{grid-column:4/9}.inside-foot .act{grid-column:9/13;justify-self:end}.inside-foot .fine{grid-column:1/-1;text-align:left;margin-top:12px}}
+@media (max-width:760px){
+  .inside{padding-block:var(--sp)}
+  .inside-pin{height:auto;min-height:0;padding:0;display:block}
+  .diagram{height:118vw;max-height:520px;margin-top:20px}
+  .set .cup-full,.set .cup-empty{height:80%}
+  .ing{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);width:calc(var(--mw)*1%)}
+  .tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;width:100%}
+  .co,.leaders{display:none}
+  .legend{display:block;list-style:none;margin:8px 0 24px;padding:0}
+  .legend li{padding:12px 0;border-top:1px solid var(--rule)}
+  .legend strong{display:block;font:800 22px/1 var(--disp);text-transform:uppercase}
+  .legend span{font:500 15px/1.4 var(--body);color:var(--ink-2)}
+  .inside-foot{display:flex;flex-direction:column;align-items:stretch;gap:16px}
+  .inside-foot .fine{text-align:left}
+}
+
+/* ---------- kitchen ---------- */
+.k-info{grid-column:1/6;align-self:center;display:flex;flex-direction:column}
+.k-name{min-height:1.8em;display:flex;align-items:flex-end}
+.k-desc{margin-top:20px;max-width:40ch;color:var(--ink-2);min-height:3em}
+.k-info .prow{margin-top:28px}
+.k-meta{color:var(--ink-2)}
+.k-pictured{margin-top:8px;min-height:1.45em}
+.k-actions{display:flex;align-items:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.k-count{min-width:72px;text-align:center}
+.k-actions .btn{margin-left:auto}
+/* stage capped so the six-item index stays above the fold at desktop heights */
+.k-stage{grid-column:7/13;position:relative;aspect-ratio:1;width:min(100%,600px,calc(100svh - var(--mast) - var(--sp) - 160px));justify-self:end;align-self:center;overflow:hidden;touch-action:pan-y}
+.k-plate{position:absolute;left:7%;top:5%;width:86%;filter:blur(0px) drop-shadow(0px 30px 28px rgba(96,58,0,.3))}
+.js .k-plate:not(:first-of-type){opacity:0;visibility:hidden}
+.k-index{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:var(--g);list-style:none;margin:clamp(28px,3vw,44px) 0 0;padding:0}
+.k-thumb{width:100%;display:grid;grid-template-columns:44px 1fr;column-gap:12px;row-gap:4px;align-items:center;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:14px 0 4px;transition:border-color .3s}
+.k-thumb img{width:44px;height:44px;object-fit:contain;grid-row:1/3}
+.k-thumb b{font:700 15px/1.25 var(--body);align-self:end}
+.k-thumb .spec{display:flex;justify-content:space-between;align-items:baseline;gap:8px;align-self:start}
+.k-thumb .lbl{color:var(--ink-2)}
+.k-thumb .price{font-size:26px;font-weight:700}
+.k-thumb:hover b{text-decoration:underline;text-underline-offset:.25em}
+.k-thumb[aria-current="true"]{border-top:2px solid var(--ink);padding-top:13px}
+@media (max-width:1100px){.k-index{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:8px}}
+@media (max-width:760px){
+  .k-stage{margin-top:28px;width:100%}
+  .k-index{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .k-actions .btn{margin-left:0;width:100%}
+}
+
+/* ---------- papa ---------- */
+.papa-copy{grid-column:1/6;align-self:center}
+.papa .sub{margin-top:14px;color:var(--y)}
+.papa .lead{margin-top:24px}
+.papa .prow{margin-top:32px}
+.papa .btn{margin-top:28px}
+.stack{grid-column:6/13;--lw:min(420px,32vw);position:relative;height:calc(var(--lw)*.2*7 + var(--lw)*.5)}
+.layer{position:absolute;left:42%;top:calc(var(--lw)*.22 + var(--i)*var(--lw)*.2);width:var(--lw);translate:-50% -50%;z-index:calc(10 - var(--i))}
+.lab{position:absolute;left:calc(42% + var(--lw)*.5 + 44px);top:calc(var(--lw)*.22 + var(--i)*var(--lw)*.2);translate:0 -50%;display:flex;align-items:baseline;gap:12px;white-space:nowrap;z-index:12}
+.lab::before{content:'';position:absolute;right:calc(100% + 10px);top:50%;width:calc(var(--lw)*.07 + 30px);border-top:1px solid rgba(255,200,69,.6)}
+.lab .lbl{color:var(--cream-on-ink)}
+.lab b{font:800 clamp(20px,1.8vw,26px)/1 var(--disp);text-transform:uppercase}
+@media (max-width:760px){.stack{--lw:58vw;margin-top:40px}.layer{left:34%}.lab{left:calc(34% + var(--lw)*.5 + 22px);gap:6px}.lab::before{width:16px}.lab .lbl{display:none}.lab b{font-size:18px}}
+
+/* ---------- coffee ---------- */
+.pg{grid-column:1/7}
+.pg-stage{position:relative;height:clamp(320px,32vw,460px);margin-top:32px;container-type:inline-size}
+.pg-cup{position:absolute;left:48%;bottom:3%;width:46%;translate:-50% 0;filter:drop-shadow(0 24px 24px rgba(96,58,0,.3));z-index:2}
+.pg-cone{position:absolute;left:86%;top:4%;width:16%;translate:-50% 0;filter:drop-shadow(0 20px 20px rgba(96,58,0,.3));z-index:3}
+.pg-beans{position:absolute;left:0;bottom:0;width:22%;filter:drop-shadow(0 16px 16px rgba(96,58,0,.28));z-index:1}
+/* label sits left of its anchor; a horizontal hairline runs from the anchor to the object's edge */
+.pg-lab{position:absolute;z-index:4;max-width:13ch;text-align:right;translate:calc(-100% - 12px) -50%}
+.pg-lab::after{content:'';position:absolute;left:calc(100% + 12px);top:50%;width:var(--lead);border-top:1px solid var(--ink)}
+.pg-lab b{display:block;font:800 clamp(20px,1.8vw,26px)/.95 var(--disp);text-transform:uppercase}
+.pg-lab.a{left:70%;top:17%;--lead:8cqw}
+.pg-lab.b{left:20%;top:52%;--lead:6cqw}
+@media (max-width:760px){
+  .pg-cup{left:56%}
+  .pg-lab b{font-size:18px}
+  .pg-lab.b{left:29%;--lead:4cqw}
+}
+.pg .prow{margin-top:24px}
+.pg .lead{margin-top:14px}
+.sparky{grid-column:8/13;display:flex;flex-direction:column}
+.sparky .lead{margin-top:20px}
+.sparky .prow{margin-top:24px}
+.plist-h{margin-top:clamp(48px,5vw,72px)}
+.plist{list-style:none;margin:16px 0 0;padding:0}
+.plist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;border-top:1px solid var(--rule);font:600 17px/1.3 var(--body)}
+.plist li:last-child{border-bottom:1px solid var(--rule)}
+.plist .price{font-size:26px;font-weight:700}
+.sparky .btn{margin-top:28px;align-self:flex-start}
+@media (max-width:760px){.sparky{margin-top:72px}}
+
+/* ---------- app panel ---------- */
+.panel{grid-column:1/-1;background:var(--y2);border-radius:var(--r);padding:clamp(32px,5vw,80px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center}
+.panel .txt{grid-column:1/7}
+.panel .lead{margin-top:20px;color:var(--ink-2)}
+.panel .stores{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.panel .btn svg.glyph{width:20px;height:20px;fill:currentColor;stroke:none}
+.panel .btn span{display:grid;text-align:left;font:500 13px/1.1 var(--body)}
+.panel .btn span b{font:700 16px/1.15 var(--body)}
+.panel .btn:hover svg{transform:none}
+.panel figure{grid-column:8/12;margin:0}
+.panel figure img{filter:drop-shadow(0 30px 28px rgba(96,58,0,.3))}
+@media (max-width:760px){.panel{grid-template-columns:1fr}.panel .txt,.panel figure{grid-column:1/-1}.panel figure{margin-top:36px;max-width:320px}}
+
+/* ---------- stores ---------- */
+.loc-copy{grid-column:1/5;align-self:start}
+@media (min-width:761px){.loc-copy{position:sticky;top:calc(var(--mast) + 40px)}}
+.loc-copy .lead{margin-top:16px}
+.search{display:flex;align-items:center;gap:10px;border:1px solid var(--ink);border-radius:var(--r);background:var(--y);padding:0 14px;margin-top:32px;height:52px;max-width:400px}
+.search svg{width:18px;height:18px;flex:none}
+.search input{border:0;background:transparent;font:500 17px/1.2 var(--body);flex:1;min-width:0;color:var(--ink)}
+.search input::placeholder{color:#5e4f28}
+.search input:focus{outline:none}
+.search:focus-within{outline:2px solid var(--ink);outline-offset:3px}
+.s-count{margin-top:12px;min-height:17px;color:var(--ink-2)}
+.loc-copy .link{margin-top:20px}
+.slist{grid-column:6/13;list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule)}
+.slist li{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:4px 28px;align-items:center;padding:16px 0;border-top:1px solid var(--rule)}
+.slist strong{display:block;font:800 clamp(22px,2vw,28px)/1 var(--disp);text-transform:uppercase}
+.slist .addr{display:block;margin-top:4px;font:500 15px/1.4 var(--body);color:var(--ink-2)}
+.slist .hrs{font:600 14px/1.2 var(--body);white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink-2)}
+.s-empty{grid-column:6/13;padding:20px 0;color:var(--ink-2)}
+@media (max-width:760px){.slist{margin-top:40px}.slist li{grid-template-columns:1fr auto}.slist .hrs{grid-column:1}.slist .link{grid-row:1/3;grid-column:2}}
+
+/* ---------- family ---------- */
+.fam{grid-column:1/7}
+.fam p{margin-top:20px;max-width:58ch}
+.fam .d-l+p{margin-top:28px}
+.fam .motto{margin-top:32px;color:var(--y)}
+.ledger{grid-column:8/13;align-self:end}
+.ledger h3{color:var(--cream-on-ink);margin-bottom:12px}
+/* one shared year column: rows are subgrids of the list */
+.ledger ol{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--rule-ink);display:grid;grid-template-columns:max-content 1fr;column-gap:28px}
+.ledger li{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:baseline;padding:18px 0;border-top:1px solid var(--rule-ink)}
+.ledger .yr{font:800 clamp(44px,4.4vw,72px)/.9 var(--disp);font-variant-numeric:tabular-nums}
+.ledger .aw{font:600 17px/1.35 var(--body);color:#fff4d6}
+.ledger .aw small{display:block;font:500 14px/1.4 var(--body);color:var(--cream-on-ink);margin-top:2px}
+@media (max-width:760px){.ledger{margin-top:56px}}
+
+/* ---------- routes ---------- */
+.route{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;padding:clamp(24px,2.8vw,40px) 0;border-top:1px solid var(--rule);text-decoration:none}
+.route:last-child{border-bottom:1px solid var(--rule)}
+.route .d-l{grid-column:1/6}
+.route p{grid-column:6/10;color:var(--ink-2)}
+.route .link{grid-column:10/13;justify-self:end}
+.route:hover .link svg{transform:translateX(3px)}
+@media (max-width:760px){.route{grid-template-columns:1fr;row-gap:10px}.route .d-l,.route p,.route .link{grid-column:1/-1;justify-self:start}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--y);padding:clamp(64px,7vw,104px) 0 32px}
+.f-grid{row-gap:44px}
+footer .wordmark{font-size:44px}
+footer .wordmark .t{font-size:14px}
+.f-brand{grid-column:1/4}
+.f-col{grid-column:span 2}
+.f-news{grid-column:9/13}
+footer h3{color:var(--cream-on-ink);margin-bottom:16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer ul a{text-decoration:none;font:600 15px/1.3 var(--body)}
+footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
+.f-news p{color:var(--cream-on-ink);margin-bottom:16px;font-size:15px}
+.news{display:flex;gap:8px}
+.news input{flex:1;min-width:0;height:52px;background:transparent;border:1px solid var(--rule-ink);border-radius:var(--r);color:#fff4d6;font:500 16px/1 var(--body);padding:0 14px;caret-color:var(--y)}
+.news input::placeholder{color:#b9a46c}
+.news input:focus{outline:2px solid var(--y);outline-offset:2px}
+.news-msg{min-height:1.45em;margin-top:10px}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{width:44px;height:44px;border:1px solid var(--rule-ink);border-radius:var(--r);display:grid;place-items:center;transition:background .2s,color .2s}
+.socials a:hover{background:var(--y);color:var(--ink)}
+.socials svg{width:20px;height:20px}
+.f-base{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;border-top:1px solid var(--rule-ink);margin-top:56px;padding-top:20px}
+.f-base a{color:inherit}
+.f-base .disclose{flex-basis:100%}
+@media (max-width:960px){.f-brand{grid-column:1/-1}.f-col{grid-column:span 6}.f-news{grid-column:1/-1}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="arrow-l" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="wordmark" href="#top" aria-label="Piccolo Me home"><span class="p">piccolo</span><span class="m">me</span><span class="t">crafted for<br>the everyday</span></a>
+    <nav aria-label="Main">
+      <a href="#inside">Mixolos</a>
+      <a href="#kitchen">Kitchen</a>
+      <a href="#coffee">Coffee</a>
+      <a href="#locals">Stores</a>
+      <a href="https://catering.piccolome.com.au/">Catering</a>
+      <a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchise</a>
+    </nav>
+    <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div class="mob">
+      <a class="btn sm" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="#inside">Mixolos</a><a href="#kitchen">Kitchen</a><a href="#coffee">Coffee</a><a href="#locals">Stores</a>
+  <a href="https://catering.piccolome.com.au/">Catering</a><a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchise</a>
+  <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+
+<main id="top">
+<!-- ================= COVER ================= -->
+<section class="cover" aria-labelledby="cover-h">
+  <div class="wrap grid cover-grid">
+    <div class="cover-copy">
+      <h1 class="d-xl" id="cover-h"><span class="ln"><span>New</span></span><span class="ln"><span>Mixolos</span></span></h1>
+      <p class="byline d-m">Piccolo Me × Red Bull</p>
+      <p class="lead">Real Red Bull, infused with calamansi and poured over plenty of ice.</p>
+      <p class="each"><span class="price" aria-label="$9.50"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">9</span><sup aria-hidden="true">50</sup></span>each</p>
+      <div class="actions">
+        <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="link" href="#app">Get the app, first coffee's on us<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="cover-art">
+      <figure class="cup c-cherry"><img src="../../assets/web/mixolo-cherry-kiss.webp" width="755" height="1300" alt="Cherry Kiss Mixolo: a pink-red iced drink topped with cherries and a dried orange wheel"></figure>
+      <figure class="cup c-citrus"><img src="../../assets/web/mixolo-citrus-blast.webp" width="801" height="1300" alt="Citrus Blast Mixolo: a golden iced drink with calamansi and a dried orange wheel"></figure>
+      <figure class="cup c-blue"><img src="../../assets/web/mixolo-blue-dream.webp" width="768" height="1300" alt="Blue Dream Mixolo: an iced drink fading from electric blue to lime, with calamansi and a dried orange wheel"></figure>
+      <div class="names">
+        <span class="n-cherry"><span class="d-m">Cherry Kiss</span><span class="code lbl">MX-02</span></span>
+        <span class="n-blue"><span class="d-m">Blue Dream</span><span class="code lbl">MX-01</span></span>
+        <span class="n-citrus"><span class="d-m">Citrus Blast</span><span class="code lbl">MX-03</span></span>
+      </div>
+    </div>
+  </div>
+  <div class="wrap cover-base">
+    <p class="fine">Prices as at Church St, Parramatta, Nov 2026. May vary by store. Contains caffeine. Not recommended for children.</p>
+    <span class="lbl folio-n">01</span>
+  </div>
+</section>
+
+<!-- ================= INSIDE ================= -->
+<section class="y2 inside" id="inside" aria-labelledby="inside-h">
+  <div class="wrap inside-pin">
+    <div class="shead">
+      <h2 class="d-l" id="inside-h">What's inside<br>a <span class="dname">Blue Dream</span>?</h2>
+      <div class="tabs" role="tablist" aria-label="Choose a Mixolo">
+        <button class="d-tab" role="tab" aria-selected="true" aria-controls="diagram" data-drink="blue">Blue Dream</button>
+        <button class="d-tab" role="tab" aria-selected="false" aria-controls="diagram" data-drink="cherry" tabindex="-1">Cherry Kiss</button>
+        <button class="d-tab" role="tab" aria-selected="false" aria-controls="diagram" data-drink="citrus" tabindex="-1">Citrus Blast</button>
+      </div>
+    </div>
+
+    <div class="diagram" id="diagram" role="tabpanel" aria-labelledby="inside-h">
+      <div class="set on" data-set="blue">
+        <img class="cup-full" src="../../assets/web/mixolo-blue-dream.webp" width="768" height="1300" alt="Blue Dream Mixolo, assembled">
+        <img class="cup-empty" src="../../assets/web/cup-empty.webp" width="858" height="1300" alt="">
+        <svg class="leaders" aria-hidden="true"></svg>
+        <img class="ing" data-id="splash" src="../../assets/web/splash-blue.webp" width="900" height="857" alt="" style="--x:50;--y:12;--w:10.5;--mx:50;--my:9;--mw:34">
+        <img class="ing" data-id="orange" src="../../assets/web/orange-wheel.webp" width="815" height="875" alt="" style="--x:33;--y:17;--w:6.2;--mx:13;--my:13;--mw:19">
+        <img class="ing" data-id="can" src="../../assets/web/can-lime.webp" width="329" height="900" alt="" style="--x:30.5;--y:46;--w:4;--mx:10;--my:44;--mw:11">
+        <img class="ing" data-id="ice" src="../../assets/web/ice-cube-a.webp" width="816" height="858" alt="" style="--x:30;--y:80;--w:6.4;--mx:12;--my:78;--mw:21">
+        <img class="ing" data-id="cal" src="../../assets/web/calamansi-half.webp" width="822" height="856" alt="" style="--x:68.5;--y:30;--w:6.8;--mx:87;--my:28;--mw:21">
+        <img class="ing" data-id="cal2" src="../../assets/web/calamansi-whole.webp" width="849" height="900" alt="" style="--x:71;--y:63;--w:5.8;--mx:88;--my:58;--mw:18">
+        <img class="ing" data-id="ice2" src="../../assets/web/ice-cube-b.webp" width="900" height="609" alt="" style="--x:36.5;--y:92;--w:5.4;--mx:20;--my:93;--mw:16">
+        <div class="co" data-side="r" data-for="splash" style="--lx:78;--ly:12"><strong>Blue curacao</strong><span>The colour. And the dream.</span></div>
+        <div class="co" data-side="l" data-for="can" style="--lx:22;--ly:46"><strong>Red Bull Sudachi Lime</strong><span>The base. Fizz with a lime bite.</span></div>
+        <div class="co" data-side="r" data-for="cal" style="--lx:78;--ly:30"><strong>Calamansi</strong><span>Tiny lime, big sour.</span></div>
+        <div class="co" data-side="r" data-for="cal2" style="--lx:78;--ly:63"><strong>More calamansi</strong><span>Infused right through.</span></div>
+        <div class="co" data-side="l" data-for="ice" style="--lx:22;--ly:80"><strong>Ice</strong><span>Plenty of it.</span></div>
+        <div class="co" data-side="l" data-for="orange" style="--lx:22;--ly:17"><strong>Dried orange</strong><span>The garnish on top.</span></div>
+      </div>
+      <div class="set" data-set="cherry">
+        <img class="cup-full" src="../../assets/web/mixolo-cherry-kiss.webp" width="755" height="1300" alt="Cherry Kiss Mixolo, assembled" loading="lazy">
+        <img class="cup-empty" src="../../assets/web/cup-empty.webp" width="858" height="1300" alt="" loading="lazy">
+        <svg class="leaders" aria-hidden="true"></svg>
+        <img class="ing" data-id="splash" src="../../assets/web/splash-cherry.webp" width="891" height="900" alt="" loading="lazy" style="--x:50;--y:12;--w:10.5;--mx:50;--my:9;--mw:34">
+        <img class="ing" data-id="orange" src="../../assets/web/orange-wheel.webp" width="815" height="875" alt="" loading="lazy" style="--x:33;--y:17;--w:6.2;--mx:13;--my:13;--mw:19">
+        <img class="ing" data-id="can" src="../../assets/web/can-cherry.webp" width="336" height="900" alt="" loading="lazy" style="--x:30.5;--y:46;--w:4;--mx:10;--my:44;--mw:11">
+        <img class="ing" data-id="ice" src="../../assets/web/ice-cube-a.webp" width="816" height="858" alt="" loading="lazy" style="--x:30;--y:80;--w:6.4;--mx:12;--my:78;--mw:21">
+        <img class="ing" data-id="cherries" src="../../assets/web/cherries.webp" width="857" height="900" alt="" loading="lazy" style="--x:68.5;--y:30;--w:7;--mx:87;--my:28;--mw:22">
+        <img class="ing" data-id="cal" src="../../assets/web/calamansi-half.webp" width="822" height="856" alt="" loading="lazy" style="--x:71;--y:63;--w:6.2;--mx:88;--my:58;--mw:19">
+        <img class="ing" data-id="ice2" src="../../assets/web/ice-cube-b.webp" width="900" height="609" alt="" loading="lazy" style="--x:36.5;--y:92;--w:5.4;--mx:20;--my:93;--mw:16">
+        <div class="co" data-side="r" data-for="splash" style="--lx:78;--ly:12"><strong>The pour</strong><span>Cherry Red Bull meets calamansi.</span></div>
+        <div class="co" data-side="l" data-for="can" style="--lx:22;--ly:46"><strong>Cherry Red Bull</strong><span>The base. Sweet, sharp, fizzy.</span></div>
+        <div class="co" data-side="r" data-for="cherries" style="--lx:78;--ly:30"><strong>Cherries</strong><span>On top, obviously.</span></div>
+        <div class="co" data-side="r" data-for="cal" style="--lx:78;--ly:63"><strong>Calamansi</strong><span>The sour that makes it a kiss.</span></div>
+        <div class="co" data-side="l" data-for="ice" style="--lx:22;--ly:80"><strong>Ice</strong><span>Plenty of it.</span></div>
+        <div class="co" data-side="l" data-for="orange" style="--lx:22;--ly:17"><strong>Dried orange</strong><span>The garnish on top.</span></div>
+      </div>
+      <div class="set" data-set="citrus">
+        <img class="cup-full" src="../../assets/web/mixolo-citrus-blast.webp" width="801" height="1300" alt="Citrus Blast Mixolo, assembled" loading="lazy">
+        <img class="cup-empty" src="../../assets/web/cup-empty.webp" width="858" height="1300" alt="" loading="lazy">
+        <svg class="leaders" aria-hidden="true"></svg>
+        <img class="ing" data-id="orange" src="../../assets/web/orange-wheel.webp" width="815" height="875" alt="" loading="lazy" style="--x:33;--y:17;--w:6.6;--mx:13;--my:13;--mw:20">
+        <img class="ing" data-id="ice" src="../../assets/web/ice-cube-a.webp" width="816" height="858" alt="" loading="lazy" style="--x:30;--y:80;--w:6.4;--mx:12;--my:78;--mw:21">
+        <img class="ing" data-id="cal" src="../../assets/web/calamansi-half.webp" width="822" height="856" alt="" loading="lazy" style="--x:68.5;--y:30;--w:6.8;--mx:87;--my:28;--mw:21">
+        <img class="ing" data-id="cal2" src="../../assets/web/calamansi-whole.webp" width="849" height="900" alt="" loading="lazy" style="--x:71;--y:63;--w:5.8;--mx:88;--my:58;--mw:18">
+        <img class="ing" data-id="ice2" src="../../assets/web/ice-cube-b.webp" width="900" height="609" alt="" loading="lazy" style="--x:36.5;--y:92;--w:5.4;--mx:20;--my:93;--mw:16">
+        <div class="co" data-side="l" data-target="40.5,47" style="--lx:22;--ly:47"><strong>Original Red Bull</strong><span>The original, poured over ice.</span></div>
+        <div class="co" data-side="r" data-for="cal" style="--lx:78;--ly:30"><strong>Calamansi</strong><span>Tiny lime, big sour.</span></div>
+        <div class="co" data-side="r" data-for="cal2" style="--lx:78;--ly:63"><strong>More calamansi</strong><span>Infused right through.</span></div>
+        <div class="co" data-side="l" data-for="ice" style="--lx:22;--ly:80"><strong>Ice</strong><span>Plenty of it.</span></div>
+        <div class="co" data-side="l" data-for="orange" style="--lx:22;--ly:17"><strong>Dried orange</strong><span>The garnish on top.</span></div>
+      </div>
+    </div>
+    <ol class="legend" aria-label="Ingredients"></ol>
+
+    <div class="inside-foot">
+      <div class="nameprice"><span class="d-m dname2">Blue Dream</span><span class="price" aria-label="$9.50"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">9</span><sup aria-hidden="true">50</sup></span></div>
+      <p class="desc" aria-live="polite">Sudachi Lime Red Bull infused with calamansi and blue curacao.</p>
+      <div class="act"><a class="btn" href="https://piccolome.bitebusiness.com/"><span>Order a <span class="oname">Blue Dream</span></span><svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <p class="fine">Contains caffeine. Not recommended for children.</p>
+    </div>
+    <div class="folio"><span class="lbl">Piccolo Me · What's inside</span><span class="lbl">02</span></div>
+  </div>
+</section>
+
+<!-- ================= KITCHEN ================= -->
+<section class="sec kitchen" id="kitchen" aria-label="From the kitchen">
+  <div class="wrap grid">
+    <div class="k-info">
+      <div class="k-swap">
+        <h2 class="d-l k-name">Smashed Avo &amp; Feta</h2>
+        <p class="k-desc">Smashed avo &amp; feta on sourdough toast with lemon &amp; micro herbs.</p>
+      </div>
+      <div class="prow"><span class="k-meta lbl">BK-01 · Brekkie · 2390 kJ</span><span class="price k-price" aria-label="$12.00"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">12</span><sup aria-hidden="true">00</sup></span></div>
+      <p class="k-pictured fine"></p>
+      <div class="k-actions">
+        <button class="ctl k-prev" aria-label="Previous dish"><svg class="ico"><use href="#arrow-l"/></svg></button>
+        <span class="k-count lbl" aria-hidden="true">01 / 06</span>
+        <button class="ctl k-next" aria-label="Next dish"><svg class="ico"><use href="#arrow"/></svg></button>
+        <a class="btn" href="https://piccolome.bitebusiness.com/">Order this<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <p class="sr" aria-live="polite" id="k-live"></p>
+    </div>
+    <div class="k-stage" tabindex="0" aria-label="Dish display. Use the left and right arrow keys or swipe to turn.">
+      <img class="k-plate" src="../../assets/web/plate-smashed-avo.webp" width="929" height="960" alt="Smashed avo and feta on sourdough, from above">
+      <img class="k-plate" src="../../assets/web/plate-bacon-egg-roll.webp" width="943" height="957" alt="Bacon and egg roll, from above" loading="lazy">
+      <img class="k-plate" src="../../assets/web/plate-papa-piccolo.webp" width="959" height="984" alt="Papa Piccolo sandwich cut in half, from above" loading="lazy">
+      <img class="k-plate" src="../../assets/web/plate-burger-fries.webp" width="951" height="973" alt="Burger and fries, from above" loading="lazy">
+      <img class="k-plate" src="../../assets/web/plate-almond-croissant.webp" width="938" height="960" alt="Almond croissant, from above" loading="lazy">
+      <img class="k-plate" src="../../assets/web/flat-white.webp" width="867" height="878" alt="Flat white with latte art, from above" loading="lazy">
+    </div>
+    <ol class="k-index" aria-label="Jump to a dish"></ol>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · The kitchen</span><span class="lbl">03</span></div>
+</section>
+
+<!-- ================= PAPA ================= -->
+<section class="sec ink papa" id="papa" aria-labelledby="papa-h">
+  <div class="wrap grid">
+    <div class="papa-copy">
+      <h2 class="d-l" id="papa-h">Papa Piccolo</h2>
+      <p class="sub d-m">Eight layers deep</p>
+      <p class="lead">Chicken, cheese, lettuce, avocado, tomato &amp; pesto mayo. The sandwich the whole family is named after. Probably.</p>
+      <div class="prow"><span class="lbl">LN-01 · 2680 kJ</span><span class="price" aria-label="$14.90"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">14</span><sup aria-hidden="true">90</sup></span></div>
+      <a class="btn" href="https://piccolome.bitebusiness.com/">Order a Papa Piccolo<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="stack" aria-label="Papa Piccolo, layer by layer">
+      <img class="layer" style="--i:0" src="../../assets/web/layer-bread-top.webp" width="996" height="360" alt="" loading="lazy">
+      <img class="layer" style="--i:1" src="../../assets/web/layer-chicken.webp" width="1016" height="267" alt="" loading="lazy">
+      <img class="layer" style="--i:2" src="../../assets/web/layer-cheese.webp" width="1008" height="294" alt="" loading="lazy">
+      <img class="layer" style="--i:3" src="../../assets/web/layer-lettuce.webp" width="982" height="306" alt="" loading="lazy">
+      <img class="layer" style="--i:4" src="../../assets/web/layer-avocado.webp" width="989" height="362" alt="" loading="lazy">
+      <img class="layer" style="--i:5" src="../../assets/web/layer-tomato.webp" width="1007" height="351" alt="" loading="lazy">
+      <img class="layer" style="--i:6" src="../../assets/web/layer-pesto-mayo.webp" width="957" height="132" alt="" loading="lazy">
+      <img class="layer" style="--i:7" src="../../assets/web/layer-bread-bottom.webp" width="992" height="319" alt="" loading="lazy">
+      <span class="lab" style="--i:0"><span class="lbl">01</span><b>Bread</b></span>
+      <span class="lab" style="--i:1"><span class="lbl">02</span><b>Chicken</b></span>
+      <span class="lab" style="--i:2"><span class="lbl">03</span><b>Cheese</b></span>
+      <span class="lab" style="--i:3"><span class="lbl">04</span><b>Lettuce</b></span>
+      <span class="lab" style="--i:4"><span class="lbl">05</span><b>Avocado</b></span>
+      <span class="lab" style="--i:5"><span class="lbl">06</span><b>Tomato</b></span>
+      <span class="lab" style="--i:6"><span class="lbl">07</span><b>Pesto mayo</b></span>
+      <span class="lab" style="--i:7"><span class="lbl">08</span><b>Bread</b></span>
+    </div>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · Sandwiches</span><span class="lbl">04</span></div>
+</section>
+
+<!-- ================= COFFEE ================= -->
+<section class="sec y2 coffee" id="coffee" aria-label="Coffee">
+  <div class="wrap grid">
+    <div class="pg">
+      <h2 class="d-l">The Piccologato</h2>
+      <div class="pg-stage">
+        <img class="pg-beans" src="../../assets/web/coffee-beans.webp" width="900" height="897" alt="" loading="lazy">
+        <img class="pg-cup" src="../../assets/web/espresso-shot.webp" width="874" height="817" alt="An espresso with golden crema in a small glass" loading="lazy">
+        <img class="pg-cone" src="../../assets/web/gelato-cone.webp" width="455" height="900" alt="A mini chocolate gelato cone" loading="lazy">
+        <span class="pg-lab a"><b>Chocolate Bambino cone</b></span>
+        <span class="pg-lab b"><b>Espresso</b></span>
+      </div>
+      <div class="prow"><span class="lbl">CF-02 · Espresso + Bambino cone</span><span class="price" aria-label="$8.90"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">8</span><sup aria-hidden="true">90</sup></span></div>
+      <p class="lead">Espresso served with a chocolate Bambino cone. Dip it, or don't.</p>
+    </div>
+    <div class="sparky">
+      <h2 class="d-l">The Sparky</h2>
+      <p class="lead">A triple ristretto and three quarters of a flat white. When your day needs a jump start.</p>
+      <div class="prow"><span class="lbl">CF-03 · 528 kJ</span><span class="price" aria-label="$5.50"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">5</span><sup aria-hidden="true">50</sup></span></div>
+      <h3 class="d-m plist-h">More from the machine</h3>
+      <ul class="plist">
+        <li><span>Piccolo Latte</span><span class="price" aria-label="$4.20"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">4</span><sup aria-hidden="true">20</sup></span></li>
+        <li><span>Matcha</span><span class="price" aria-label="$4.90"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">4</span><sup aria-hidden="true">90</sup></span></li>
+        <li><span>Dirty Chai</span><span class="price" aria-label="$5.20"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">5</span><sup aria-hidden="true">20</sup></span></li>
+        <li><span>Sticky Chai</span><span class="price" aria-label="$5.20"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">5</span><sup aria-hidden="true">20</sup></span></li>
+        <li><span>Piccotella Bomb</span><span class="price" aria-label="$5.50"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">5</span><sup aria-hidden="true">50</sup></span></li>
+        <li><span>Guylian Mocha</span><span class="price" aria-label="$7.00"><span class="c" aria-hidden="true">$</span><span aria-hidden="true">7</span><sup aria-hidden="true">00</sup></span></li>
+      </ul>
+      <a class="btn" href="https://piccolome.bitebusiness.com/">Order a coffee<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · Coffee</span><span class="lbl">05</span></div>
+</section>
+
+<!-- ================= APP ================= -->
+<section class="sec app" id="app" aria-labelledby="app-h">
+  <div class="wrap grid">
+    <div class="panel">
+      <div class="txt">
+        <h2 class="d-l" id="app-h">First coffee's on us</h2>
+        <p class="lead">Get the Piccolo Me app, order ahead and skip the queue. Your first coffee is on us. T&amp;Cs apply.</p>
+        <div class="stores">
+          <a class="btn" href="https://apps.apple.com/au/app/piccolo-me/id1556176620"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.6 0-3 .9-3.8 2.3-1.6 2.8-.4 6.9 1.2 9.2.8 1.1 1.7 2.3 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.6zM14.2 5.6c.6-.8 1.1-1.8 1-2.9-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.8 1 .1 2.1-.5 2.7-1.3z"/></svg><span>Download on the<b>App Store</b></span></a>
+          <a class="btn" href="https://play.google.com/store/apps/details?id=com.piccolome"><svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2.8v18.4c0 .5.5.8.9.6l16-9.2c.4-.2.4-.9 0-1.1l-16-9.3c-.4-.2-.9.1-.9.6z"/></svg><span>Get it on<b>Google Play</b></span></a>
+        </div>
+      </div>
+      <figure><img src="../../assets/web/flat-white.webp" width="867" height="878" alt="A flat white with rosetta latte art" loading="lazy"></figure>
+    </div>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · The app</span><span class="lbl">06</span></div>
+</section>
+
+<!-- ================= STORES ================= -->
+<section class="sec y2 locals" id="locals" aria-labelledby="locals-h">
+  <div class="wrap grid">
+    <div class="loc-copy">
+      <h2 class="d-l" id="locals-h">Your local</h2>
+      <p class="lead">Across NSW, VIC, ACT and SA, and in Lebanon. Order ahead from the one on your way.</p>
+      <label class="search"><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="sr">Search stores</span><input id="store-q" type="search" placeholder="Suburb, postcode or campus" autocomplete="off"></label>
+      <p class="s-count lbl" aria-live="polite"></p>
+      <a class="link" href="https://piccolome.com.au/locations/">See every store on the map<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <ul class="slist">
+      <li data-text="eastern creek 10 battalion close nsw 2766 western sydney"><div><strong>Eastern Creek</strong><span class="addr">10 Battalion Close, Eastern Creek NSW 2766</span></div><span class="hrs">Fri 5:30am–2:15pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="silverwater 13/1 millennium court nsw 2128"><div><strong>Silverwater</strong><span class="addr">13/1 Millennium Court, Silverwater NSW 2128</span></div><span class="hrs">Fri 5:00am–2:30pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="church st parramatta 460 church st nsw 2150"><div><strong>Church St, Parramatta</strong><span class="addr">460 Church St, Parramatta NSW 2150</span></div><span class="hrs">Fri 7:00am–3:00pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="elizabeth st sydney cbd 80 elizabeth st nsw 2000 city"><div><strong>Elizabeth St, Sydney CBD</strong><span class="addr">80 Elizabeth St, Sydney NSW 2000</span></div><span class="hrs">Fri 7:00am–2:15pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="royal botanic gardens macquarie st sydney nsw 2000 city"><div><strong>Royal Botanic Gardens</strong><span class="addr">Opposite 143 Macquarie St, Sydney NSW 2000</span></div><span class="hrs">Fri 6:30am–2:30pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="wsu westmead 160 hawkesbury rd nsw 2145 campus uni university western sydney university"><div><strong>WSU Westmead</strong><span class="addr">160 Hawkesbury Rd, Westmead NSW 2145</span></div><span class="hrs">Fri 6:30am–4:30pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="ryde hospital denistone rd denistone nsw 2114"><div><strong>Ryde Hospital</strong><span class="addr">Denistone Rd, Denistone NSW 2114</span></div><span class="hrs">Fri 6:45am–2:00pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="penrith 121 henry st nsw 2750"><div><strong>Penrith</strong><span class="addr">121 Henry St, Penrith NSW 2750</span></div><span class="hrs">Fri 6:30am–2:00pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="lonsdale st melbourne 456 lonsdale st vic 3000"><div><strong>Lonsdale St, Melbourne</strong><span class="addr">456 Lonsdale St, Melbourne VIC 3000</span></div><span class="hrs">Fri 7:00am–2:30pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="anketell st canberra greenway act 2900"><div><strong>Anketell St, Canberra</strong><span class="addr">229/150 Anketell St, Greenway ACT</span></div><span class="hrs">Fri 6:30am–2:30pm</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+      <li data-text="innovation campus wollongong 68 squires way north wollongong nsw 2500 uni"><div><strong>Innovation Campus, Wollongong</strong><span class="addr">68 Squires Way, North Wollongong NSW 2500</span></div><span class="hrs">See store for hours</span><a class="link" href="https://piccolome.bitebusiness.com/">Order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></li>
+    </ul>
+    <p class="s-empty" hidden>No store here matches that. Try a suburb or postcode, or <a href="https://piccolome.com.au/locations/">see every store on the map</a>.</p>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · Stores</span><span class="lbl">07</span></div>
+</section>
+
+<!-- ================= FAMILY ================= -->
+<section class="sec ink family" id="family" aria-labelledby="family-h">
+  <div class="wrap grid">
+    <div class="fam">
+      <h2 class="d-l" id="family-h">Family owned since 2012</h2>
+      <p>Charlie and Roy grew up surrounded by family, and their dad was in hospitality for most of their teenage years. So they made coffee and food every day. Charlie started as a barista and went on to win Sydney's favourite café award. Roy was on the machine too, while studying marketing full time.</p>
+      <p>They wanted a place that broke the mould: fun, energetic, a bit cheeky, and serious about the coffee. To put it simply, it's the only thing they know how to do.</p>
+      <p class="d-m motto">Built on family, powered by caffeine.</p>
+    </div>
+    <div class="ledger">
+      <h3 class="lbl">QSR Media Awards</h3>
+      <ol>
+        <li><span class="yr">2024</span><span class="aw">Editor's Choice<small>Recognises some of the best and unique chains in Australia</small></span></li>
+        <li><span class="yr">2023</span><span class="aw">Delivery Initiative</span></li>
+        <li><span class="yr">2017</span><span class="aw">Rising Star</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · Since 2012</span><span class="lbl">08</span></div>
+</section>
+
+<!-- ================= ROUTES ================= -->
+<section class="sec routes" aria-label="More from Piccolo Me">
+  <div class="wrap">
+    <a class="route" href="https://catering.piccolome.com.au/"><span class="d-l">Catering</span><p>We're really popular at parties. Platters for the office, the footy, the birthday.</p><span class="link">See the catering menu<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    <a class="route" href="https://piccolome.com.au/franchise/become-a-franchisee/"><span class="d-l">Franchise</span><p>We're expanding. Become part of the Piccolo Me crew.</p><span class="link">Franchise with us<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    <a class="route" href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs"><span class="d-l">Careers</span><p>Join our caffeinated family. We're hiring.</p><span class="link">View jobs<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · Work with us</span><span class="lbl">09</span></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap grid f-grid">
+    <div class="f-brand">
+      <a class="wordmark" href="#top" aria-label="Piccolo Me home"><span class="p">piccolo</span><span class="m">me</span><span class="t">crafted for<br>the everyday</span></a>
+      <div class="socials">
+        <a href="https://www.instagram.com/piccolome/" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></a>
+        <a href="https://www.tiktok.com/@piccolome" aria-label="TikTok"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.2 4.2 5 4.5"/></svg></a>
+        <a href="https://www.facebook.com/piccolomeau" aria-label="Facebook"><svg class="ico" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 10h8"/></svg></a>
+        <a href="https://au.linkedin.com/company/piccolome" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24"><path d="M5 10v10M5 5.5v.01M10 20v-6a3.5 3.5 0 0 1 7 0v6M10 10v10"/></svg></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h3 class="lbl">Eat &amp; drink</h3>
+      <ul><li><a href="https://piccolome.bitebusiness.com/">Order online</a></li><li><a href="#app">Get the app</a></li><li><a href="https://piccolome.com.au/locations/">Locations</a></li><li><a href="https://catering.piccolome.com.au/">Catering</a></li></ul>
+    </div>
+    <div class="f-col">
+      <h3 class="lbl">Work with us</h3>
+      <ul><li><a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchising</a></li><li><a href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs">Careers</a></li><li><a href="https://piccolome.com.au/franchise/wholesale-registration/">Wholesale</a></li><li><a href="https://piccolome.com.au/contact-us/">Contact us</a></li></ul>
+    </div>
+    <div class="f-news">
+      <h3 class="lbl">Stay in the know</h3>
+      <p>Special offers and new menu drops, straight to your inbox.</p>
+      <form class="news" novalidate><label class="sr" for="news-e">Email</label><input id="news-e" type="email" placeholder="you@email.com" autocomplete="email"><button class="btn" type="submit">Subscribe</button></form>
+      <p class="news-msg fine" aria-live="polite"></p>
+    </div>
+  </div>
+  <div class="wrap f-base fine">
+    <span>© 2026 Piccolo Me. All rights reserved. · <a href="https://piccolome.com.au/lb">Piccolo Me Lebanon</a></span>
+    <span><a href="https://piccolome.com.au/terms-conditions/">Terms &amp; Conditions</a> · <a href="https://piccolome.com.au/privacy-policy/">Privacy Policy</a></span>
+    <span class="disclose">Design mockup. Product photography is AI-generated for illustration; the wordmark is set in type, not the official logo file.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MAST = 72;
+  const priceHTML = v => { const [d, c] = v.split('.'); return `<span class="c" aria-hidden="true">$</span><span aria-hidden="true">${d}</span><sup aria-hidden="true">${c}</sup>`; };
+
+  /* ---------- menu, newsletter, store filter (no GSAP needed) ---------- */
+  const menuBtn = $('.menu-btn'), drawer = $('#drawer');
+  const closeMenu = () => { drawer.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.addEventListener('click', () => { const o = drawer.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+  $('.news').addEventListener('submit', e => {
+    e.preventDefault();
+    const v = $('#news-e').value.trim();
+    $('.news-msg').textContent = /.+@.+\..+/.test(v) ? "You're on the list (mockup: not connected yet)." : 'That email looks off. Try name@example.com.';
+  });
+  const q = $('#store-q'), rows = $$('.slist li'), empty = $('.s-empty'), count = $('.s-count');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase(); let n = 0;
+    rows.forEach(r => { const m = !v || (r.dataset.text + ' ' + r.textContent.toLowerCase()).includes(v); r.hidden = !m; if (m) n++; });
+    empty.hidden = n > 0;
+    count.textContent = v ? `${n} ${n === 1 ? 'store matches' : 'stores match'}` : '';
+    // the list height changed: every scroll trigger below it must re-measure
+    clearTimeout(fT); fT = setTimeout(() => window.ScrollTrigger && ScrollTrigger.refresh(), 150);
+  });
+  let fT;
+  const mast = $('.mast');
+  addEventListener('scroll', () => mast.classList.toggle('scrolled', scrollY > 8), { passive: true });
+
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('js');
+
+  /* ---------- smooth scroll ---------- */
+  let lenis = null;
+  if (!RM && window.Lenis) {
+    lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+    const id = a.getAttribute('href'); if (id.length < 2) return;
+    const t = $(id); if (!t) return;
+    e.preventDefault(); closeMenu();
+    if (lenis) lenis.scrollTo(t, { offset: -MAST, duration: 1.2 }); else t.scrollIntoView({ behavior: RM ? 'auto' : 'smooth' });
+  }));
+
+  // GSAP folds CSS translate/rotate into its own transform, so it owns them explicitly where it animates.
+  const base = (node, o) => { node.style.translate = 'none'; node.style.rotate = 'none'; gsap.set(node, Object.assign({ xPercent: -50, yPercent: -50, x: 0, y: 0, rotation: 0 }, o)); };
+  const tilt = node => parseFloat(node.style.getPropertyValue('--r')) || 0;
+  const px = (el, p) => parseFloat(getComputedStyle(el)[p]) || 0;
+
+  /* ---------- cover: calm rise ---------- */
+  if (!RM) {
+    gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
+      .from('.cover h1 .ln > span', { yPercent: 100, duration: 1.1, stagger: .08 })
+      .from('.byline, .cover .lead, .each, .actions', { y: 16, autoAlpha: 0, duration: .9, stagger: .06 }, .3)
+      .from('.cover .cup img', { y: 36, autoAlpha: 0, duration: 1.2, ease: 'power4.out', stagger: .1 }, .2)
+      .from('.names > span', { y: 10, autoAlpha: 0, duration: .8, stagger: .06 }, .8)
+      .from('.cover-base', { autoAlpha: 0, duration: .8 }, .9);
+  }
+
+  /* ---------- decomposition (scroll-scrubbed) ---------- */
+  const DRINKS = {
+    blue:   { name: 'Blue Dream',   desc: 'Sudachi Lime Red Bull infused with calamansi and blue curacao.' },
+    cherry: { name: 'Cherry Kiss',  desc: 'Cherry Red Bull infused with calamansi.' },
+    citrus: { name: 'Citrus Blast', desc: 'Original Red Bull infused with calamansi.' }
+  };
+  const sets = {};
+  $$('.set').forEach(el => { sets[el.dataset.set] = { el, tl: null, labels: null }; });
+  let active = 'blue', target = RM ? 1 : 0;
+
+  function drawLeaders(set) {
+    const el = set.el, svg = $('.leaders', el);
+    const W = el.clientWidth, H = el.clientHeight;
+    svg.setAttribute('viewBox', `0 0 ${W} ${H}`);
+    // Every leader is horizontal: it runs at the callout's height to the facing edge of its object.
+    let html = '';
+    $$('.co', el).forEach(co => {
+      const ax = px(co, 'left'), ay = px(co, 'top'), right = co.dataset.side === 'r';
+      let tx;
+      if (co.dataset.target) tx = +co.dataset.target.split(',')[0] / 100 * W;
+      else {
+        const ing = $(`.ing[data-id="${co.dataset.for}"]`, el), half = ing.offsetWidth / 2;
+        tx = px(ing, 'left') + (right ? half - 8 : -half + 8);
+      }
+      const ty = ay;
+      html += `<line x1="${ax.toFixed(1)}" y1="${ty.toFixed(1)}" x2="${tx.toFixed(1)}" y2="${ty.toFixed(1)}" pathLength="1"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="2.5"/>`;
+    });
+    svg.innerHTML = html;
+  }
+  function buildTl(set) {
+    const el = set.el;
+    const cupY = () => el.clientHeight * (parseFloat(getComputedStyle(el).getPropertyValue('--cupy')) || 56) / 100;
+    base($('.cup-full', el)); base($('.cup-empty', el));
+    $$('.ing', el).forEach(n => base(n, { rotation: tilt(n) }));
+    $$('.co', el).forEach(co => base(co, co.dataset.side === 'l' ? { xPercent: -100, x: -14 } : { xPercent: 0, x: 14 }));
+    const tl = gsap.timeline({ paused: true });
+    tl.to($('.cup-full', el), { opacity: 0, duration: .32, ease: 'none' }, .1)
+      .to($('.cup-empty', el), { opacity: 1, duration: .32, ease: 'none' }, .1);
+    $$('.ing', el).forEach((ing, i) => {
+      const r = tilt(ing);
+      tl.fromTo(ing,
+        { x: () => el.clientWidth / 2 - px(ing, 'left'), y: () => cupY() - px(ing, 'top'), scale: .25, rotation: r + (i % 2 ? 1 : -1) * 60, opacity: 0 },
+        { x: 0, y: 0, scale: 1, rotation: r, opacity: 1, duration: .55, ease: 'expo.out' }, .06 + i * .045);
+    });
+    tl.fromTo($$('.leaders line', el), { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: .26, stagger: .035, ease: 'power2.inOut' }, .5)
+      .fromTo($$('.leaders circle', el), { opacity: 0 }, { opacity: 1, duration: .14, stagger: .035 }, .5);
+    return tl;
+  }
+  // Callout text is never scrubbed: hidden or fully opaque, so a paused scroll never leaves it dimmed.
+  const LABEL_AT = .6;
+  function setLabels(s, on, instant) {
+    if (s.labels === on) return; s.labels = on;
+    const t = $$('.co', s.el);
+    if (instant || RM) { gsap.set(t, { opacity: on ? 1 : 0, y: 0 }); return; }
+    gsap.to(t, on ? { opacity: 1, y: 0, duration: .5, stagger: .04, ease: 'expo.out', overwrite: true }
+                  : { opacity: 0, y: 6, duration: .18, ease: 'power2.in', overwrite: true });
+  }
+  function rebuild() {
+    Object.values(sets).forEach(s => {
+      const p = s.tl ? s.tl.progress() : (RM ? 1 : 0);
+      if (s.tl) s.tl.progress(0).kill();
+      gsap.set($$('.ing, .co, .cup-full, .cup-empty', s.el), { clearProps: 'transform,opacity,translate,rotate' });
+      drawLeaders(s); s.tl = buildTl(s); s.tl.progress(p);
+      s.labels = null; setLabels(s, p > LABEL_AT, true);
+    });
+  }
+  rebuild();
+  const legend = $('.legend');
+  function buildLegend() {
+    legend.innerHTML = $$('.co', sets[active].el).map(co =>
+      `<li><strong>${$('strong', co).textContent}</strong><span>${$('span', co).textContent}</span></li>`).join('');
+  }
+  buildLegend();
+  let rT; addEventListener('resize', () => { clearTimeout(rT); rT = setTimeout(() => { rebuild(); buildLegend(); }, 180); });
+
+  const drive = () => { gsap.to(sets[active].tl, { progress: target, duration: .8, ease: 'power3.out', overwrite: true }); setLabels(sets[active], target > LABEL_AT); };
+  if (!RM) {
+    gsap.matchMedia().add({ desk: '(min-width: 761px)', mob: '(max-width: 760px)' }, ctx => {
+      const { desk } = ctx.conditions;
+      const st = ScrollTrigger.create({
+        trigger: '#inside', start: desk ? `top top+=${MAST}` : 'top 70%', end: desk ? '+=150%' : 'bottom 75%',
+        pin: desk ? '.inside-pin' : false, anticipatePin: 1,
+        onUpdate: self => { target = gsap.utils.clamp(0, 1, (self.progress - (desk ? .05 : 0)) / (desk ? .62 : .7)); drive(); },
+        onToggle: self => $$('#diagram .ing').forEach(i => i.style.willChange = self.isActive ? 'transform,opacity' : '')
+      });
+      return () => st.kill();
+    });
+  } else { Object.values(sets).forEach(s => { s.tl.progress(1); s.labels = null; setLabels(s, true, true); }); }
+
+  const tabs = $$('.d-tab');
+  function setDrink(key, focus) {
+    if (key === active) return;
+    const prev = sets[active], next = sets[key];
+    tabs.forEach(t => { const on = t.dataset.drink === key; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; if (on && focus) t.focus(); });
+    gsap.to(prev.el, { autoAlpha: 0, duration: .3, onComplete: () => prev.tl.progress(0) });
+    gsap.set(next.el, { autoAlpha: 1 });
+    next.el.classList.add('on'); prev.el.classList.remove('on');
+    if (RM) { next.tl.progress(1); next.labels = null; setLabels(next, true, true); }
+    else {
+      next.labels = null; setLabels(next, false, true);
+      gsap.fromTo(next.tl, { progress: 0 }, { progress: target, duration: 1, ease: 'power3.inOut', overwrite: true, onComplete: () => setLabels(next, target > LABEL_AT) });
+    }
+    const d = DRINKS[key];
+    const swapT = (sel, txt) => { const n = $(sel); if (RM) { n.textContent = txt; return; } gsap.to(n, { autoAlpha: 0, duration: .18, ease: 'power2.in', onComplete: () => { n.textContent = txt; gsap.fromTo(n, { y: 8 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'expo.out' }); } }); };
+    swapT('.inside .dname', d.name); swapT('.inside .dname2', d.name); swapT('.inside-foot .desc', d.desc);
+    $('.oname').textContent = d.name;
+    active = key; buildLegend();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => setDrink(t.dataset.drink));
+    t.addEventListener('keydown', e => {
+      if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+      e.preventDefault();
+      setDrink(tabs[(i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length].dataset.drink, true);
+    });
+  });
+
+  /* ---------- kitchen carousel ---------- */
+  const K = [
+    { code: 'BK-01', cat: 'Brekkie', name: 'Smashed Avo & Feta', desc: 'Smashed avo & feta on sourdough toast with lemon & micro herbs.', kj: '2390 kJ', price: '12.00' },
+    { code: 'AD-01', cat: 'All day', name: 'Bacon & Egg Roll', desc: 'On a soft roll with your choice of sauce.', kj: '2014 kJ', price: '9.50' },
+    { code: 'LN-01', cat: 'Lunch', name: 'Papa Piccolo', desc: 'Chicken, cheese, lettuce, avocado, tomato & pesto mayo.', kj: '2680 kJ', price: '14.90' },
+    { code: 'LT-01', cat: 'Limited time', name: "Piccolo'd Meal", desc: 'Any burger or wrap, a 600ml bottle drink, side fries and a Gelatissimo Bambino cone. T&Cs apply.', kj: '', price: '24.90', pictured: 'Pictured: burger and fries.' },
+    { code: 'TR-01', cat: 'Treat', name: 'Almond Croissant', desc: 'From the sweets & treats cabinet. Flaky, golden, almond-loaded.', kj: '', price: '7.00' },
+    { code: 'CF-01', cat: 'Coffee', name: 'Flat White', desc: 'Our signature blend, done properly.', kj: '580 kJ', price: '4.70' }
+  ];
+  const plates = $$('.k-plate'), stage = $('.k-stage');
+  $('.k-index').innerHTML = K.map((k, i) => `<li><button class="k-thumb" data-i="${i}" aria-current="${i === 0}"><img src="${plates[i].getAttribute('src')}" alt="" loading="lazy"><b>${k.name.replace('&', '&amp;')}</b><span class="spec"><span class="lbl">${k.code}</span><span class="price" aria-label="$${k.price}">${priceHTML(k.price)}</span></span></button></li>`).join('');
+  const thumbs = $$('.k-thumb');
+  const pad2 = n => String(n).padStart(2, '0');
+  let ki = 0, kTl = null, kPending = null, kBusy = false, kEntrance = null;
+  const F_ON = 'blur(0px) drop-shadow(0px 30px 28px rgba(96,58,0,0.3))';
+  const F_OFF = 'blur(6px) drop-shadow(0px 30px 28px rgba(96,58,0,0))';
+  gsap.set(plates, { autoAlpha: 0, filter: F_ON }); gsap.set(plates[0], { autoAlpha: 1 });
+  function fill(i) {
+    const k = K[i];
+    $('.k-name').textContent = k.name; $('.k-desc').textContent = k.desc;
+    $('.k-meta').textContent = [k.code, k.cat, k.kj].filter(Boolean).join(' · ');
+    $('.k-pictured').textContent = k.pictured || '';
+    const pr = $('.k-price'); pr.innerHTML = priceHTML(k.price); pr.setAttribute('aria-label', '$' + k.price);
+    $('.k-count').textContent = `${pad2(i + 1)} / ${pad2(K.length)}`;
+    thumbs.forEach((t, j) => t.setAttribute('aria-current', j === i));
+    $('#k-live').textContent = `${k.name}, $${k.price}. ${i + 1} of ${K.length}.`;
+  }
+  function kGo(dir, to) {
+    const next = to ?? (ki + dir + K.length) % K.length;
+    if (next === ki) return;
+    if (kBusy) { kPending = [dir, to]; kTl.timeScale(2.6); return; }
+    kBusy = true; if (kEntrance) kEntrance.progress(1);
+    const s = dir >= 0 ? 1 : -1, cur = plates[ki], nx = plates[next];
+    ki = next;
+    const tl = gsap.timeline({ onComplete: () => { kBusy = false; gsap.set([cur, nx], { willChange: 'auto' }); if (kPending) { const [d, t] = kPending; kPending = null; kGo(d, t); } } });
+    const swap = '.k-swap, .k-info .prow, .k-pictured';
+    if (RM) {
+      tl.to(cur, { autoAlpha: 0, duration: .3 }).to(nx, { autoAlpha: 1, duration: .35 }, 0)
+        .to(swap, { autoAlpha: 0, duration: .15 }, 0).add(() => fill(next), .15).to(swap, { autoAlpha: 1, duration: .25 }, .16);
+    } else {
+      gsap.set([cur, nx], { willChange: 'transform,filter,opacity' });
+      tl.to(cur, { rotation: -90 * s, y: 60 * s, filter: F_OFF, autoAlpha: 0, duration: .45, ease: 'power2.in' }, 0)
+        .fromTo(nx, { rotation: 90 * s, y: 60 * s, filter: F_OFF, autoAlpha: 0 },
+                     { rotation: 0, y: 0, filter: F_ON, autoAlpha: 1, duration: .8, ease: 'expo.out' }, .22)
+        .to(swap, { y: -8, autoAlpha: 0, duration: .2, ease: 'power2.in' }, 0)
+        .add(() => fill(next), .2)
+        .fromTo(swap, { y: 10 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'expo.out', stagger: .04 }, .24);
+    }
+    kTl = tl;
+  }
+  $('.k-next').addEventListener('click', () => kGo(1));
+  $('.k-prev').addEventListener('click', () => kGo(-1));
+  thumbs.forEach(t => t.addEventListener('click', () => { const i = +t.dataset.i; kGo(i > ki ? 1 : -1, i); }));
+  stage.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.preventDefault(); kGo(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); kGo(-1); } });
+  let kInView = false;
+  ScrollTrigger.create({ trigger: '#kitchen', start: 'top 60%', end: 'bottom 40%', onToggle: s => kInView = s.isActive });
+  addEventListener('keydown', e => {
+    if (!kInView || e.target.closest('input,textarea,[role="tab"],.k-stage')) return;
+    if (e.key === 'ArrowRight') kGo(1); if (e.key === 'ArrowLeft') kGo(-1);
+  });
+  let sx = null;
+  stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+  stage.addEventListener('pointerup', e => { if (sx == null) return; const dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 40) kGo(dx < 0 ? 1 : -1); });
+  stage.addEventListener('pointercancel', () => { sx = null; });
+  if (!RM) ScrollTrigger.create({ trigger: '#kitchen', start: 'top 65%', once: true, onEnter: () => {
+    if (ki !== 0 || kBusy) return;
+    kEntrance = gsap.fromTo(plates[0], { y: 36, autoAlpha: 0, filter: F_OFF }, { y: 0, autoAlpha: 1, filter: F_ON, duration: 1.1, ease: 'expo.out' });
+  } });
+
+  /* ---------- scroll-linked labels: hidden or fully opaque ---------- */
+  const textState = {};
+  function toggleText(nodes, on, key) {
+    if (textState[key] === on) return; textState[key] = on;
+    gsap.to(nodes, on ? { autoAlpha: 1, duration: .5, stagger: .05, ease: 'expo.out', overwrite: true }
+                      : { autoAlpha: 0, duration: .18, ease: 'power2.in', overwrite: true });
+  }
+
+  if (!RM) {
+    /* papa piccolo layers */
+    const layers = $$('.layer'), labs = $$('.lab');
+    const lw = () => layers[0].getBoundingClientRect().width || 400;
+    layers.forEach(l => base(l));
+    gsap.set(labs, { autoAlpha: 0 });
+    const stack = $('.stack');
+    const mobileShift = () => matchMedia('(max-width: 760px)').matches ? stack.clientWidth * .16 : 0;
+    const st = gsap.timeline({ scrollTrigger: { trigger: '.stack', start: 'top 78%', end: 'bottom 62%', scrub: 1, invalidateOnRefresh: true,
+      onUpdate: self => toggleText(labs, self.progress > .55, 'papa') } });
+    layers.forEach((l, i) => st.fromTo(l, { y: () => lw() * (.44 - .145 * i) }, { y: 0, ease: 'power2.inOut', duration: 1 }, 0));
+    // phones: the assembled sandwich sits centred, then slides left to make room as the labels arrive
+    st.fromTo(layers, { x: mobileShift }, { x: 0, ease: 'power2.inOut', duration: .4 }, .55);
+
+    /* piccologato */
+    const pg = $('.pg-stage'), pgLabs = $$('.pg-lab');
+    base($('.pg-cone'), { yPercent: 0 });
+    gsap.set(pgLabs, { autoAlpha: 0 });
+    // the cone lands while the whole stage is still in view (stage centre at 58% of the viewport),
+    // and the labels arrive with it, so the reader sees the labelled diagram at rest
+    gsap.timeline({ scrollTrigger: { trigger: pg, start: 'top 92%', end: 'center 58%', scrub: .6, invalidateOnRefresh: true,
+      onUpdate: self => toggleText(pgLabs, self.progress > .9, 'pg') } })
+      .fromTo('.pg-cone', { x: () => -pg.clientWidth * .36, y: () => pg.clientHeight * .16, rotation: -170 }, { x: 0, y: 0, rotation: 0, ease: 'power2.inOut', duration: 1 }, 0)
+      .fromTo('.pg-beans', { x: () => pg.clientWidth * .3, y: -16, scale: .5, autoAlpha: 0 }, { x: 0, y: 0, scale: 1, autoAlpha: 1, ease: 'expo.out', duration: .9 }, .1);
+
+    /* quiet one-time entrances */
+    gsap.from('.panel figure img', { y: 36, autoAlpha: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.panel', start: 'top 75%' } });
+    gsap.from('.ledger li', { y: 16, autoAlpha: 0, duration: .9, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.ledger', start: 'top 80%' } });
+  }
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

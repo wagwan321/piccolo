@@ -1,0 +1,253 @@
+{
+  "calamansi-half": {
+    "file": "calamansi-half.webp",
+    "w": 822,
+    "h": 856,
+    "kb": 182
+  },
+  "calamansi-whole": {
+    "file": "calamansi-whole.webp",
+    "w": 849,
+    "h": 900,
+    "kb": 180
+  },
+  "can-cherry": {
+    "file": "can-cherry.webp",
+    "w": 336,
+    "h": 900,
+    "kb": 103
+  },
+  "can-lime": {
+    "file": "can-lime.webp",
+    "w": 329,
+    "h": 900,
+    "kb": 97
+  },
+  "cherries": {
+    "file": "cherries.webp",
+    "w": 857,
+    "h": 900,
+    "kb": 123
+  },
+  "coffee-beans": {
+    "file": "coffee-beans.webp",
+    "w": 900,
+    "h": 897,
+    "kb": 239
+  },
+  "cup-empty": {
+    "file": "cup-empty.webp",
+    "w": 858,
+    "h": 1300,
+    "kb": 144
+  },
+  "espresso-shot": {
+    "file": "espresso-shot.webp",
+    "w": 874,
+    "h": 817,
+    "kb": 120
+  },
+  "flat-white": {
+    "file": "flat-white.webp",
+    "w": 867,
+    "h": 878,
+    "kb": 120
+  },
+  "gelato-cone": {
+    "file": "gelato-cone.webp",
+    "w": 455,
+    "h": 900,
+    "kb": 112
+  },
+  "ice-cube-a": {
+    "file": "ice-cube-a.webp",
+    "w": 816,
+    "h": 858,
+    "kb": 198
+  },
+  "ice-cube-b": {
+    "file": "ice-cube-b.webp",
+    "w": 900,
+    "h": 609,
+    "kb": 188
+  },
+  "layer-avocado": {
+    "file": "layer-avocado.webp",
+    "w": 989,
+    "h": 362,
+    "kb": 67
+  },
+  "layer-bread-bottom": {
+    "file": "layer-bread-bottom.webp",
+    "w": 992,
+    "h": 319,
+    "kb": 127
+  },
+  "layer-bread-top": {
+    "file": "layer-bread-top.webp",
+    "w": 996,
+    "h": 360,
+    "kb": 152
+  },
+  "layer-cheese": {
+    "file": "layer-cheese.webp",
+    "w": 1008,
+    "h": 294,
+    "kb": 38
+  },
+  "layer-chicken": {
+    "file": "layer-chicken.webp",
+    "w": 1016,
+    "h": 267,
+    "kb": 95
+  },
+  "layer-lettuce": {
+    "file": "layer-lettuce.webp",
+    "w": 982,
+    "h": 306,
+    "kb": 76
+  },
+  "layer-pesto-mayo": {
+    "file": "layer-pesto-mayo.webp",
+    "w": 957,
+    "h": 132,
+    "kb": 31
+  },
+  "layer-tomato": {
+    "file": "layer-tomato.webp",
+    "w": 1007,
+    "h": 351,
+    "kb": 96
+  },
+  "mixolo-blue-dream": {
+    "file": "mixolo-blue-dream.webp",
+    "w": 768,
+    "h": 1300,
+    "kb": 308
+  },
+  "mixolo-cherry-kiss": {
+    "file": "mixolo-cherry-kiss.webp",
+    "w": 755,
+    "h": 1300,
+    "kb": 329
+  },
+  "mixolo-citrus-blast": {
+    "file": "mixolo-citrus-blast.webp",
+    "w": 801,
+    "h": 1300,
+    "kb": 324
+  },
+  "orange-wheel": {
+    "file": "orange-wheel.webp",
+    "w": 815,
+    "h": 875,
+    "kb": 214
+  },
+  "plate-almond-croissant": {
+    "file": "plate-almond-croissant.webp",
+    "w": 938,
+    "h": 960,
+    "kb": 233
+  },
+  "plate-bacon-egg-roll": {
+    "file": "plate-bacon-egg-roll.webp",
+    "w": 943,
+    "h": 957,
+    "kb": 205
+  },
+  "plate-burger-fries": {
+    "file": "plate-burger-fries.webp",
+    "w": 951,
+    "h": 973,
+    "kb": 244
+  },
+  "plate-papa-piccolo": {
+    "file": "plate-papa-piccolo.webp",
+    "w": 959,
+    "h": 984,
+    "kb": 250
+  },
+  "plate-smashed-avo": {
+    "file": "plate-smashed-avo.webp",
+    "w": 929,
+    "h": 960,
+    "kb": 209
+  },
+  "splash-blue": {
+    "file": "splash-blue.webp",
+    "w": 900,
+    "h": 857,
+    "kb": 297
+  },
+  "splash-cherry": {
+    "file": "splash-cherry.webp",
+    "w": 891,
+    "h": 900,
+    "kb": 328
+  },
+  "plinth-top": {
+    "file": "plinth-top.webp",
+    "w": 981,
+    "h": 989,
+    "kb": 140,
+    "opaque": false
+  },
+  "plinth-body": {
+    "file": "plinth-body.webp",
+    "w": 1163,
+    "h": 326,
+    "kb": 28,
+    "opaque": false
+  },
+  "push-plate": {
+    "file": "push-plate.webp",
+    "w": 436,
+    "h": 1200,
+    "kb": 83,
+    "opaque": false
+  },
+  "gold-leaf": {
+    "file": "gold-leaf.webp",
+    "w": 1024,
+    "h": 1024,
+    "kb": 411,
+    "opaque": true
+  },
+  "tile-pair": {
+    "file": "tile-pair.webp",
+    "w": 1200,
+    "h": 671,
+    "kb": 54,
+    "opaque": true
+  },
+  "stream-lime": {
+    "file": "stream-lime.webp",
+    "w": 178,
+    "h": 1000,
+    "kb": 86
+  },
+  "stream-blue": {
+    "file": "stream-blue.webp",
+    "w": 126,
+    "h": 1000,
+    "kb": 58
+  },
+  "stream-cherry": {
+    "file": "stream-cherry.webp",
+    "w": 133,
+    "h": 1000,
+    "kb": 60
+  },
+  "stream-gold": {
+    "file": "stream-gold.webp",
+    "w": 141,
+    "h": 1000,
+    "kb": 56
+  },
+  "espresso-splash": {
+    "file": "espresso-splash.webp",
+    "w": 964,
+    "h": 487,
+    "kb": 61
+  }
+}
