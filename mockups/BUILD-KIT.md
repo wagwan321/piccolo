@@ -74,9 +74,12 @@ Kitchen (plate carousel, top-down plates):
 - plate-smashed-avo: Smashed Avo & Feta. Smashed avo & feta on sourdough toast with lemon & micro herbs. $12.00
 - plate-papa-piccolo: Papa Piccolo. Chicken, cheese, lettuce, avocado, tomato & pesto mayo. $14.90
 - plate-bacon-egg-roll: Bacon & Egg Roll. On a soft roll with your choice of sauce. $9.50
-- plate-burger-fries: Piccolo'd Meal. Any burger or wrap + 600ml bottle drink + side fries + a Gelatissimo Bambino cone. $24.90, limited time, T&Cs apply.
+- plate-fiorella: The Fiorella. BBQ pulled chicken, Swiss cheese, spinach, tomato & smashed avocado. 1772 kJ. $14.90
 - plate-almond-croissant: Almond Croissant. $7.00
-- flat-white: Flat White. Our signature blend. $4.70
+- plate-manoush: Manoush. Lebanese zaatar bread with oregano, thyme, sumac, salt and olive oil. $5.50
+- Keep the hero's burger (plate-burger-fries, the Piccolo'd Meal) and coffee (flat-white, espresso-shot) out of the kitchen: the user asked for no repeats (2026-11-27).
+
+Safari/iOS: never put CSS filters (blur, drop-shadow) on large or moving cutouts there; on Apple GPUs they can render as blank white tiles. Pages add `.wk` on WebKit and switch filters off.
 
 Papa Piccolo build layers (side view, top to bottom): layer-bread-top, layer-chicken, layer-cheese, layer-lettuce, layer-avocado, layer-tomato, layer-pesto-mayo, layer-bread-bottom.
 

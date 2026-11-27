@@ -1,5 +1,6 @@
 {
   "redirects": [
-    { "source": "/", "destination": "/mockups/b-catalogue/", "permanent": false }
+    { "source": "/", "destination": "/mockups/b-catalogue/", "permanent": false },
+    { "source": "/franchise", "destination": "/mockups/b-catalogue/franchise.html", "permanent": false }
   ]
 }

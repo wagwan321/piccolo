@@ -249,5 +249,17 @@
     "w": 964,
     "h": 487,
     "kb": 61
+  },
+  "plate-fiorella": {
+    "file": "plate-fiorella.webp",
+    "w": 942,
+    "h": 960,
+    "kb": 286
+  },
+  "plate-manoush": {
+    "file": "plate-manoush.webp",
+    "w": 937,
+    "h": 960,
+    "kb": 329
   }
 }

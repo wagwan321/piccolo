@@ -1,0 +1,833 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Safari and every iOS browser (WebKit): no CSS filters on moving images (they can rasterise as blank tiles on Apple GPUs). */
+if (/AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|Edg)\//.test(navigator.userAgent)) document.documentElement.classList.add('wk');
+</script>
+<title>Piccolo Me · Franchise with us</title>
+<meta name="description" content="Own a Piccolo Me. An Australian owned, family operated coffee and food franchise since 2012: kiosk to cafe, training, supply and support, and a six-step path to your own store.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/BigShouldersDisplay-Black.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="preload" href="fonts/BigShouldersDisplay-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+<style>
+/* Static instances with overlaps removed (the variable font shows seams where strokes overlap). OFL, from Google Fonts. */
+@font-face{font-family:'BSD';src:url(fonts/BigShouldersDisplay-Bold.ttf) format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'BSD';src:url(fonts/BigShouldersDisplay-ExtraBold.ttf) format('truetype');font-weight:800;font-display:swap}
+@font-face{font-family:'BSD';src:url(fonts/BigShouldersDisplay-Black.ttf) format('truetype');font-weight:900;font-display:swap}
+:root{
+  --paper:#fff; --ink:#111; --y:#FFC845;
+  --ink-2:#57534b; --rule:rgba(17,17,17,.14);
+  --on-ink:#fff; --on-ink-2:#cfc8ba; --rule-ink:rgba(255,255,255,.18);
+  --m:clamp(20px,5.56vw,80px); --g:clamp(14px,1.67vw,24px); --sp:clamp(72px,8.9vw,128px);
+  --r:4px; --mast:72px;
+  --disp:'BSD','Archivo Narrow',sans-serif; --body:'Archivo',system-ui,sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box}
+html{background:var(--paper);scrollbar-color:var(--ink) var(--paper);scrollbar-width:thin;scroll-padding-top:var(--mast)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;font:400 clamp(17px,1.25vw,18px)/1.5 var(--body);color:var(--ink);background:var(--paper);caret-color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--ink);color:var(--y)}
+.ink ::selection,footer ::selection{background:var(--y);color:var(--ink)}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-track{background:var(--paper)}::-webkit-scrollbar-thumb{background:var(--ink);border:2px solid var(--paper);border-radius:6px}
+img{display:block;max-width:100%;height:auto}
+[hidden]{display:none!important}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:2px}
+.ink :focus-visible,footer :focus-visible,.panel :focus-visible{outline-color:var(--y)}
+.sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+p{margin:0}
+h1,h2,h3{margin:0}
+.photo{border-radius:var(--r);overflow:hidden;margin:0;background:#ece9e2}
+.photo img{width:100%;height:100%;object-fit:cover}
+figcaption{margin-top:10px}
+
+/* ---------- grid ---------- */
+.wrap{width:min(1280px,100% - 2*var(--m));margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+/* every spread opens on the section padding and closes on its folio rule */
+.sec{padding:var(--sp) 0 clamp(18px,1.8vw,26px);position:relative}
+.ink{background:var(--ink);color:var(--on-ink)}
+@media (max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}.grid>*{grid-column:1/-1!important}}
+
+/* ---------- type ---------- */
+.d-xl{font:900 min(11vw,158px)/.82 var(--disp);text-transform:uppercase;letter-spacing:0}
+.d-l{font:800 clamp(44px,5vw,84px)/.9 var(--disp);text-transform:uppercase;letter-spacing:.005em;text-wrap:balance}
+.d-m{font:800 clamp(22px,2vw,30px)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+.lead{max-width:62ch;color:var(--ink-2)}
+.ink .lead,.ink p,.panel p{color:var(--on-ink-2)}
+.lbl{font:600 13px/1.3 var(--body);letter-spacing:.05em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+.fine{font:500 13px/1.45 var(--body);color:var(--ink-2)}
+.ink .fine,footer .fine{color:var(--on-ink-2)}
+.price{font-family:var(--disp);font-weight:800;line-height:1;display:inline-flex;align-items:flex-start;white-space:nowrap;font-variant-numeric:tabular-nums lining-nums}
+.price .c,.price sup{font-size:.52em;line-height:1;margin-top:.07em}
+.price .c{margin-right:.04em}
+.price sup{vertical-align:0;margin-left:.04em}
+/* price mark: a yellow bar under the numerals on paper, yellow numerals on ink */
+.mark{background:linear-gradient(transparent 60%,var(--y) 60%,var(--y) 90%,transparent 90%);padding:0 .08em}
+.ink .price{color:var(--y)}
+.ink .mark{background:none;padding:0}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:52px;padding:0 22px;border:0;border-radius:var(--r);background:var(--ink);color:var(--y);font:700 15px/1 var(--body);letter-spacing:.01em;text-decoration:none;white-space:nowrap;transition:background .25s}
+.btn:hover{background:#2c2a26}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .35s var(--ease)}
+.btn:hover svg{transform:translateX(3px)}
+.btn.sm{height:40px;padding:0 14px;font-size:14px;gap:8px}
+.btn.sm svg{width:15px;height:15px}
+.ink .btn,footer .btn,.panel .btn{background:var(--y);color:var(--ink)}
+.ink .btn:hover,footer .btn:hover,.panel .btn:hover{background:#ffd775}
+.link{display:inline-flex;align-items:center;gap:8px;font:700 15px/1.3 var(--body);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.32em;color:inherit}
+.link svg{width:16px;height:16px;flex:none;transition:transform .35s var(--ease)}
+.link:hover svg{transform:translateX(3px)}
+.ico{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ctl{width:52px;height:52px;display:grid;place-items:center;border:1px solid currentColor;border-radius:var(--r);background:transparent;transition:background .2s,color .2s}
+.ctl:hover{background:var(--ink);color:var(--y)}
+.ink .ctl:hover{background:var(--y);color:var(--ink);border-color:var(--y)}
+.ctl svg{width:20px;height:20px}
+
+/* ---------- price row and folio ---------- */
+.prow{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-top:1px solid var(--rule);padding:14px 0 0}
+.prow .price{font-size:clamp(28px,2.4vw,36px)}
+.ink .prow{border-top-color:var(--rule-ink)}
+.folio{display:flex;justify-content:space-between;gap:16px;margin-top:clamp(48px,6vw,88px);padding-top:14px;border-top:1px solid var(--rule)}
+.folio .lbl{color:var(--ink-2)}
+.ink .folio{border-top-color:var(--rule-ink)}
+.ink .folio .lbl{color:var(--on-ink-2)}
+.shead{display:flex;justify-content:space-between;align-items:flex-end;gap:24px 40px;flex-wrap:wrap}
+
+/* ---------- masthead ---------- */
+.mast{position:sticky;top:0;z-index:60;background:var(--paper);border-bottom:3px solid var(--y)}
+.mast-in{height:calc(var(--mast) - 3px);display:flex;align-items:center;gap:32px}
+/* the official wordmark (from their ordering site) */
+.logo{display:inline-flex;flex:none}
+.logo img{height:40px;width:auto}
+@media (max-width:760px){.mast .logo img{height:32px}}
+.mast nav{display:flex;gap:28px;margin-left:auto}
+.mast nav a{font:600 15px/1 var(--body);text-decoration:none;padding:8px 0;background:linear-gradient(currentColor,currentColor) 0 100%/0 1.5px no-repeat;transition:background-size .35s var(--ease)}
+.mast nav a:hover{background-size:100% 1.5px}
+.mast .mob{display:none;margin-left:auto;align-items:center;gap:10px}
+.menu-btn{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ink);border-radius:var(--r);background:transparent}
+.menu-btn svg{width:20px;height:20px}
+.drawer{position:fixed;inset:var(--mast) 0 auto 0;z-index:59;background:var(--paper);border-bottom:1px solid var(--rule);padding:8px var(--m) 24px;transform:translateY(-8px);opacity:0;visibility:hidden;transition:opacity .3s var(--ease),transform .3s var(--ease),visibility 0s .3s}
+.drawer.open{opacity:1;transform:none;visibility:visible;transition:opacity .3s var(--ease),transform .3s var(--ease)}
+.drawer a:not(.btn){display:block;padding:15px 0;border-bottom:1px solid var(--rule);font:800 26px/1 var(--disp);text-transform:uppercase;text-decoration:none}
+.drawer .btn{margin-top:20px;width:100%}
+@media (max-width:960px){.mast nav,.mast-in>.btn{display:none}.mast .mob{display:flex}}
+
+/* ---------- footer ---------- */
+footer{background:var(--ink);color:var(--on-ink);padding:clamp(64px,7vw,104px) 0 32px}
+.f-grid{row-gap:44px}
+footer .logo img{height:72px}
+.f-brand{grid-column:1/4}
+.f-col{grid-column:span 2}
+.f-news{grid-column:9/13}
+footer h3{color:var(--on-ink-2);margin-bottom:16px}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+footer ul a{text-decoration:none;font:600 15px/1.3 var(--body)}
+footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
+.f-news p{color:var(--on-ink-2);margin-bottom:16px;font-size:15px}
+.news{display:flex;gap:8px}
+.news input{flex:1;min-width:0;height:52px;background:transparent;border:1px solid var(--rule-ink);border-radius:var(--r);color:var(--on-ink);font:500 16px/1 var(--body);padding:0 14px;caret-color:var(--y)}
+.news input::placeholder{color:#a39d90}
+.news input:focus{outline:2px solid var(--y);outline-offset:2px}
+.news-msg{min-height:1.45em;margin-top:10px}
+.socials{display:flex;gap:10px;margin-top:24px}
+.socials a{width:44px;height:44px;border:1px solid var(--rule-ink);border-radius:var(--r);display:grid;place-items:center;transition:background .2s,color .2s}
+.socials a:hover{background:var(--y);color:var(--ink)}
+.socials svg{width:20px;height:20px}
+.f-base{display:flex;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;border-top:1px solid var(--rule-ink);margin-top:56px;padding-top:20px}
+.f-base a{color:inherit}
+.f-base .disclose{flex-basis:100%}
+@media (max-width:960px){.f-brand{grid-column:1/-1}.f-col{grid-column:span 6}.f-news{grid-column:1/-1}}
+
+/* ================= franchise page ================= */
+.mast nav a[aria-current="page"]{background-size:100% 1.5px}
+.eyebrow{display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:'';width:28px;height:3px;background:var(--y);flex:none}
+.ink .eyebrow{color:var(--on-ink-2)}
+.ln{display:block;overflow:hidden;padding-top:.05em;margin-top:-.05em}
+.ln>span{display:block}
+
+/* ---------- hero ---------- */
+.f-hero{padding-top:clamp(28px,4vw,60px);overflow-x:clip}
+.f-hero .grid{align-items:center;row-gap:44px}
+.fh-copy{grid-column:1/7;position:relative;z-index:2}
+.fh-copy .d-xl{margin-top:22px;font-size:min(10.6vw,152px,calc((100svh - var(--mast)) * .17))}
+.fh-copy .d-xl .y{color:var(--ink);background:linear-gradient(transparent 62%,var(--y) 62%,var(--y) 92%,transparent 92%);padding:0 .04em}
+.fh-copy .lead{margin-top:26px;max-width:44ch;font-size:clamp(17px,1.4vw,20px)}
+.actions{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap;margin-top:30px}
+.fh-art{grid-column:7/13;position:relative;height:min(660px,calc(100svh - var(--mast) - 70px));min-height:460px}
+.fh-main{position:absolute;right:0;top:0;width:76%;height:90%}
+.fh-main img{transform-origin:50% 60%}
+.fh-sub{position:absolute;left:0;bottom:0;width:40%;aspect-ratio:854/1000;outline:8px solid var(--paper);z-index:2}
+.seal{position:absolute;left:9%;top:5%;width:clamp(112px,11vw,156px);aspect-ratio:1;z-index:3;border-radius:50%;background:var(--y);display:grid;place-items:center;color:var(--ink)}
+.seal-ring{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.seal-ring text{font:700 13.5px var(--body);letter-spacing:.16em;text-transform:uppercase;fill:var(--ink)}
+.seal-mid{text-align:center;line-height:.9}
+.seal-mid small{display:block;font:700 11px/1 var(--body);letter-spacing:.14em}
+.seal-mid b{display:block;font:900 clamp(30px,3vw,42px)/.9 var(--disp)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (max-width:760px){
+  .fh-art{height:auto;min-height:0;aspect-ratio:1/1.12}
+  .fh-copy .d-xl{font-size:calc((100vw - 2*var(--m)) / 3.6)}
+}
+
+/* ---------- ticker ---------- */
+.tick{background:var(--y);overflow:hidden;border-block:1px solid var(--ink);margin-top:clamp(44px,5vw,76px)}
+.tick-in{display:flex;width:max-content;will-change:transform}
+.tick-in span{display:flex;align-items:center;gap:28px;padding:15px 28px 13px 0;font:800 clamp(22px,2.3vw,34px)/1 var(--disp);text-transform:uppercase;white-space:nowrap}
+.tick-in span::after{content:'';width:12px;height:12px;border-radius:50%;background:var(--ink);flex:none}
+
+/* ---------- numbers ---------- */
+.nums-head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:end;row-gap:18px}
+.nums-head .d-l{grid-column:1/8}
+.nums-head .lead{grid-column:8/13}
+.nums{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);margin-top:clamp(36px,4vw,56px);border-top:2px solid var(--ink)}
+.num{padding:22px var(--g) 26px 0;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:12px}
+.num+.num{padding-left:var(--g)}
+.num:last-child{border-right:0}
+.num b{font:900 clamp(40px,4.4vw,76px)/.86 var(--disp);text-transform:uppercase;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.num b small{font-size:.5em;margin-left:.06em}
+.num .lbl{color:var(--ink)}
+.num p{font-size:15px;color:var(--ink-2);max-width:28ch}
+.nums-fine{margin-top:18px}
+@media (max-width:960px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}.num:nth-child(2){border-right:0}.num:nth-child(3){padding-left:0}.num:nth-child(n+3){border-top:1px solid var(--rule)}}
+@media (max-width:760px){.nums-head .d-l,.nums-head .lead{grid-column:1/-1}}
+@media (max-width:480px){.nums{grid-template-columns:minmax(0,1fr)}.num,.num+.num{padding-left:0;border-right:0}.num+.num{border-top:1px solid var(--rule)}}
+
+/* ---------- formats (horizontal, pinned on wide screens) ---------- */
+.formats{padding:var(--sp) 0 0;overflow:hidden}
+.fm-pin{min-height:calc(100svh - var(--mast));display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,3.4svh,40px);padding-bottom:clamp(18px,1.8vw,26px)}
+.fm-track{display:flex;gap:var(--g);width:max-content;padding-inline:max(var(--m),(100vw - 1280px)/2)}
+.fm-intro{width:min(34vw,430px);flex:none;display:flex;flex-direction:column;justify-content:center;gap:22px;padding-right:clamp(12px,3vw,48px)}
+.fm-intro .lead{font-size:clamp(17px,1.35vw,20px)}
+.fm-card{width:min(46vw,640px,calc((100svh - var(--mast) - 220px) * 1.5));flex:none;margin:0}
+.fm-card .photo{aspect-ratio:3/2}
+.fm-card .photo img{width:118%;max-width:none;height:100%;margin-left:-9%}
+.fm-card figcaption{display:flex;align-items:baseline;gap:14px;margin-top:14px;border-top:1px solid var(--rule);padding-top:12px}
+.fm-card figcaption .lbl{color:var(--ink-2)}
+.fm-end{width:min(30vw,360px);flex:none;display:flex;flex-direction:column;justify-content:center;gap:18px;padding-left:clamp(12px,2vw,32px)}
+.fm-bar{height:2px;background:var(--rule);width:min(1280px,100% - 2*var(--m));margin-inline:auto;position:relative;overflow:hidden}
+.fm-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(0)}
+@media (max-width:760px){
+  .fm-pin{min-height:0}
+  .fm-track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:none}
+  .fm-track::-webkit-scrollbar{display:none}
+  .fm-intro{width:78vw}
+  .fm-card{width:82vw;scroll-snap-align:center}
+  .fm-card .photo img{width:100%;margin-left:0}
+  .fm-end{width:70vw}
+  .fm-bar{display:none}
+}
+.rm .fm-track{width:auto;overflow-x:auto}
+
+/* ---------- who ---------- */
+.who .grid{row-gap:40px;align-items:start}
+.who-photo{grid-column:1/6;aspect-ratio:564/689;position:relative}
+.who-photo .photo{height:100%}
+.who-copy{grid-column:7/13;padding-top:clamp(0px,2vw,24px)}
+.who-copy .big{font:800 clamp(30px,3.1vw,50px)/1.02 var(--disp);text-transform:uppercase;margin-top:28px;text-wrap:balance}
+.who-copy .big em{font-style:normal;background:linear-gradient(transparent 60%,var(--y) 60%,var(--y) 92%,transparent 92%)}
+.who-copy .lead{margin-top:22px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.chip{border:1.5px solid var(--ink);border-radius:999px;padding:11px 20px 10px;font:700 15px/1 var(--body);transition:background .25s}
+.chips.ready .chip{transition:background .25s,transform .35s var(--ease)}  /* only after the entrance, so CSS never chases GSAP */
+.chip:hover{background:var(--y);transform:translateY(-3px) rotate(-2deg)}
+.who-copy h3{margin-top:40px}
+
+/* ---------- support (ink) ---------- */
+.sup-head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px 40px;flex-wrap:wrap}
+.sup-head .lead{max-width:46ch}
+.sup-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(36px,4vw,60px);border-top:1px solid var(--rule-ink)}
+.sup{padding:28px var(--g) 36px 0;border-bottom:1px solid var(--rule-ink);display:flex;flex-direction:column;gap:14px;position:relative}
+.sup:not(:nth-child(3n+1)){padding-left:var(--g);border-left:1px solid var(--rule-ink)}
+.sup .n{color:var(--y)}
+.sup h3{color:var(--on-ink)}
+.sup p{font-size:16px;max-width:34ch}
+.sup::before{content:'';position:absolute;left:0;top:-1px;height:3px;width:100%;background:var(--y);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
+.sup:not(:nth-child(3n+1))::before{left:-1px}
+.sup:hover::before{transform:scaleX(1)}
+.sup.cta{background:var(--y);color:var(--ink);padding:28px var(--g) 32px;justify-content:space-between}
+.sup.cta h3,.sup.cta p{color:var(--ink)}
+.sup.cta .btn{background:var(--ink);color:var(--y);align-self:flex-start}
+.sup.cta::before{display:none}
+@media (max-width:960px){.sup-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sup:not(:nth-child(3n+1)){padding-left:0;border-left:0}.sup:nth-child(2n){padding-left:var(--g);border-left:1px solid var(--rule-ink)}.sup.cta{padding-left:var(--g)}}
+@media (max-width:600px){.sup-grid{grid-template-columns:minmax(0,1fr)}.sup:nth-child(2n){padding-left:0;border-left:0}}
+
+/* ---------- process (pinned stepper) ---------- */
+.steps{padding:var(--sp) 0 0}
+.st-pin{min-height:calc(100svh - var(--mast));display:flex;flex-direction:column;justify-content:center;padding-block:clamp(20px,3svh,40px) clamp(18px,1.8vw,26px)}
+.st-grid{align-items:center;row-gap:32px}
+.st-left{grid-column:1/6}
+.st-left .lead{margin-top:20px;max-width:36ch}
+.st-big{display:flex;align-items:flex-end;gap:14px;margin-top:clamp(20px,3svh,40px)}
+.st-num{font:900 clamp(120px,14vw,230px)/.78 var(--disp);height:.78em;overflow:hidden;display:block;font-variant-numeric:tabular-nums}
+.st-num span{display:block}
+.st-of{font:800 clamp(22px,2vw,30px)/1 var(--disp);color:var(--ink-2);padding-bottom:.3em}
+.st-list{grid-column:7/13;padding-left:34px;position:relative}
+.st-ol{list-style:none;margin:0;padding:0}
+.st-line{position:absolute;left:0;top:6px;bottom:6px;width:2px;background:var(--rule)}
+.st-line i{position:absolute;inset:0;background:var(--ink);transform-origin:top;transform:scaleY(0)}
+.st{position:relative;padding:clamp(10px,1.7svh,18px) 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:52px 1fr;column-gap:12px;align-items:baseline}
+.st-pinned .st{transition:opacity .4s var(--ease)}
+.st:last-child{border-bottom:0}
+.st::before{content:'';position:absolute;left:-40px;top:calc(clamp(10px,1.7svh,18px) + .55em);width:14px;height:14px;border-radius:50%;background:var(--paper);border:2px solid var(--rule);transition:background .3s,border-color .3s,transform .4s var(--ease)}
+.st .lbl{color:var(--ink-2)}
+.st b{font:800 clamp(22px,1.9vw,30px)/1.05 var(--disp);text-transform:uppercase}
+.st p{grid-column:2;margin-top:6px;font-size:15px;color:var(--ink-2);max-width:46ch}
+.js .st-pinned .st{opacity:.32}
+.js .st-pinned .st.on{opacity:1}
+.st.on::before,.st.done::before{background:var(--y);border-color:var(--ink)}
+.st.on::before{transform:scale(1.25)}
+.js .st-pinned .st.done{opacity:.6}
+@media (max-width:760px){.st-num{font-size:110px}.st-big{display:none}}
+
+/* ---------- awards ---------- */
+.awards{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;row-gap:28px;border-top:2px solid var(--ink);padding-top:clamp(28px,3vw,44px);margin-top:clamp(56px,6vw,96px)}
+.awards .d-l{grid-column:1/6;font-size:clamp(38px,4vw,64px)}
+.aw-list{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:var(--g);list-style:none;margin:0;padding:0}
+.aw-list li{display:flex;align-items:center;gap:18px}
+.aw-list img{width:clamp(84px,8vw,120px);height:auto;flex:none}
+.aw-list b{display:block;font:800 clamp(20px,1.7vw,26px)/1.05 var(--disp);text-transform:uppercase}
+.aw-list span{color:var(--ink-2);font-size:15px}
+@media (max-width:760px){.awards .d-l,.aw-list{grid-column:1/-1}.aw-list{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- opportunities ---------- */
+.opps .grid{row-gap:36px;align-items:start}
+.op-copy{grid-column:1/5}
+.op-copy .lead{margin-top:20px}
+.op-lists{grid-column:6/13;display:grid;grid-template-columns:1.4fr 1fr;gap:var(--g)}
+.op-lists h3{padding-bottom:12px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between}
+.op-lists ul{list-style:none;margin:0;padding:0}
+.op-lists li{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-bottom:1px solid var(--rule);font:700 17px/1.2 var(--body);transition:padding .35s var(--ease),background .25s}
+.op-lists li:hover{padding-left:10px;background:linear-gradient(90deg,var(--y),transparent 70%)}
+.op-lists li .lbl{color:var(--ink-2)}
+.op-lists .fine{margin-top:14px}
+@media (max-width:600px){.op-lists{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- FAQ ---------- */
+.faq .grid{row-gap:28px;align-items:start}
+.faq-head{grid-column:1/5}
+.faq-head .lead{margin-top:18px}
+.faq-head .link{margin-top:22px}
+.qa{grid-column:6/13;border-top:2px solid var(--ink)}
+.qa details{border-bottom:1px solid var(--rule)}
+.qa summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:800 clamp(20px,1.7vw,26px)/1.1 var(--disp);text-transform:uppercase}
+.qa summary::-webkit-details-marker{display:none}
+.qa summary:hover{color:#3a372f}
+.pm{width:30px;height:30px;flex:none;border:1.5px solid var(--ink);border-radius:50%;position:relative;transition:background .25s,transform .45s var(--ease)}
+.pm::before,.pm::after{content:'';position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);translate:-50% -50%}
+.pm::after{rotate:90deg;transition:rotate .45s var(--ease)}
+.qa details[open] .pm{background:var(--y);transform:rotate(180deg)}
+.qa details[open] .pm::after{rotate:0deg}
+.qa .ans{overflow:hidden}
+.qa .ans p{padding:0 48px 22px 0;color:var(--ink-2);max-width:62ch}
+
+/* ---------- enquire (ink) ---------- */
+.enq .grid{row-gap:40px;align-items:start}
+.enq-copy{grid-column:1/5}
+.enq-copy .d-l{font-size:clamp(46px,5.4vw,92px)}
+.enq-copy .lead{margin-top:22px}
+.enq-copy .fine{margin-top:22px;max-width:40ch}
+.form{grid-column:6/13;display:grid;grid-template-columns:1fr 1fr;gap:18px var(--g)}
+.field{display:flex;flex-direction:column;gap:8px}
+.field.wide{grid-column:1/-1}
+.field label{color:var(--on-ink-2)}
+.field input,.field select,.field textarea{height:54px;background:transparent;border:1px solid var(--rule-ink);border-radius:var(--r);color:var(--on-ink);font:500 16px/1.3 var(--body);padding:0 14px;caret-color:var(--y);transition:border-color .2s;width:100%}
+.field select{appearance:none;-webkit-appearance:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FFC845' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") right 14px center/18px no-repeat;padding-right:42px}
+.field select option{color:var(--ink);background:#fff}
+.field textarea{height:auto;min-height:120px;padding:14px;resize:vertical}
+.field input:hover,.field select:hover,.field textarea:hover{border-color:rgba(255,255,255,.4)}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--y);outline-offset:1px;border-color:transparent}
+.field input::placeholder,.field textarea::placeholder{color:#8f897d}
+.field[data-bad] input,.field[data-bad] select,.field[data-bad] textarea{border-color:#ff8a7a}
+.field .err{font:600 13px/1.3 var(--body);color:#ffb3a8;min-height:0}
+.form-foot{grid-column:1/-1;display:flex;align-items:center;gap:16px 24px;flex-wrap:wrap;margin-top:6px}
+.form-msg{grid-column:1/-1;border:1px solid var(--y);border-radius:var(--r);padding:18px 20px;color:var(--on-ink)}
+.form-msg b{color:var(--y)}
+.form-msg a{color:var(--y)}
+@media (max-width:600px){.form{grid-template-columns:minmax(0,1fr)}}
+
+@media (prefers-reduced-motion:reduce){.seal-ring{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></symbol>
+  </defs>
+</svg>
+
+<header class="mast">
+  <div class="wrap mast-in">
+    <a class="logo" href="./"><img src="../../assets/brand/logo-wordmark.svg" width="331" height="160" alt="Piccolo Me home"></a>
+    <nav aria-label="Main">
+      <a href="./#inside">Mixolos</a>
+      <a href="./#kitchen">Kitchen</a>
+      <a href="./#coffee">Coffee</a>
+      <a href="./#locals">Stores</a>
+      <a href="./#catering">Catering</a>
+      <a href="franchise.html" aria-current="page">Franchise</a>
+    </nav>
+    <a class="btn" href="#enquire">Enquire now<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div class="mob">
+      <a class="btn sm" href="#enquire">Enquire<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      <button class="menu-btn" aria-expanded="false" aria-controls="drawer" aria-label="Menu"><svg class="ico" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<div class="drawer" id="drawer">
+  <a href="./#inside">Mixolos</a><a href="./#kitchen">Kitchen</a><a href="./#coffee">Coffee</a><a href="./#locals">Stores</a>
+  <a href="./#catering">Catering</a><a href="franchise.html" aria-current="page">Franchise</a>
+  <a class="btn" href="#enquire">Enquire now<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+</div>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="f-hero" aria-labelledby="fh-h">
+  <div class="wrap grid">
+    <div class="fh-copy">
+      <p class="eyebrow lbl rv-h">Franchise with Piccolo Me</p>
+      <h1 class="d-xl" id="fh-h"><span class="ln"><span>Own your</span></span><span class="ln"><span><span class="y">local</span></span></span></h1>
+      <p class="lead rv-h">An Australian owned, family operated business since 2012. You don't need a hospitality background. You need the drive to work hard, and to love Piccolo Me as much as we do.</p>
+      <div class="actions rv-h">
+        <a class="btn" href="#enquire">Enquire now<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a class="link" href="#process">How it works<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="fh-art" aria-hidden="true">
+      <div class="photo fh-main"><img src="../../assets/photos/web/site-img27.webp" width="816" height="1000" alt=""></div>
+      <div class="photo fh-sub"><img src="../../assets/photos/web/site-img1.webp" width="854" height="1000" alt=""></div>
+      <div class="seal">
+        <svg class="seal-ring" viewBox="0 0 200 200"><defs><path id="ring" d="M100,100 m-76,0 a76,76 0 1,1 152,0 a76,76 0 1,1 -152,0"/></defs><text><textPath href="#ring" textLength="470">Australian owned · Family operated ·</textPath></text></svg>
+        <span class="seal-mid"><small>Est.</small><b>2012</b></span>
+      </div>
+    </div>
+  </div>
+  <div class="tick" aria-hidden="true"><div class="tick-in">
+    <span>Kiosk to cafe</span><span>Award winning</span><span>Australian owned</span><span>Family operated</span><span>Since 2012</span><span>Training included</span>
+    <span>Kiosk to cafe</span><span>Award winning</span><span>Australian owned</span><span>Family operated</span><span>Since 2012</span><span>Training included</span>
+  </div></div>
+</section>
+
+<!-- ================= NUMBERS ================= -->
+<section class="sec nums-sec" aria-labelledby="nums-h">
+  <div class="wrap">
+    <div class="nums-head">
+      <h2 class="d-l rv" id="nums-h">The numbers, up front</h2>
+      <p class="lead rv">Costs vary from a kiosk concept to a model with a fully operating kitchen. A full breakdown is available on request.</p>
+    </div>
+    <div class="nums">
+      <div class="num rv"><span class="lbl">Established</span><b>2012</b><p>Australian owned and family operated from day one.</p></div>
+      <div class="num rv"><span class="lbl">Typical start-up</span><b>$<span class="cu" data-to="250">250</span>k–<span class="cu" data-to="550">550</span>k</b><p>The typical start-up cost of a Piccolo Me franchise.</p></div>
+      <div class="num rv"><span class="lbl">To open</span><b><span class="cu" data-to="2">2</span>–<span class="cu" data-to="3">3</span><small>mo</small></b><p>To be fully equipped, once you've chosen the site, signed the lease and taken possession.</p></div>
+      <div class="num rv"><span class="lbl">Monthly fees</span><b><span class="cu" data-to="7">7</span>%+<span class="cu" data-to="2">2</span>%</b><p>Franchise fee and marketing fee, of gross sales. Plus POS system support.</p></div>
+    </div>
+    <p class="fine nums-fine rv">Figures from Piccolo Me's franchise information. You pay the day-to-day running costs of your store. Always get independent legal and accounting advice before you commit.</p>
+  </div>
+</section>
+
+<!-- ================= FORMATS ================= -->
+<section class="formats" aria-labelledby="fm-h">
+  <div class="fm-pin">
+    <div class="fm-track">
+      <div class="fm-intro">
+        <p class="eyebrow lbl">Store formats</p>
+        <h2 class="d-l" id="fm-h">From kiosk to cafe</h2>
+        <p class="lead">Whether it's a kiosk or a cafe, we have the designs and infrastructure to create the perfect outlet. Our in-house Design &amp; Development team does the rest.</p>
+      </div>
+      <figure class="fm-card"><div class="photo"><img src="../../assets/photos/web/site-dsc02875.webp" width="1536" height="1024" alt="Piccolo Me Smeaton Grange: a store with yellow umbrellas and white chairs under a blue sky" loading="lazy"></div><figcaption><span class="d-m">Smeaton Grange</span><span class="lbl">01</span></figcaption></figure>
+      <figure class="fm-card"><div class="photo"><img src="../../assets/photos/web/site-dsc03732.webp" width="1536" height="1024" alt="Piccolo Me Auburn: the store forecourt with umbrellas and customers" loading="lazy"></div><figcaption><span class="d-m">Auburn</span><span class="lbl">02</span></figcaption></figure>
+      <figure class="fm-card"><div class="photo"><img src="../../assets/photos/web/site-dsc5620.webp" width="1536" height="1022" alt="Piccolo Me Guildford: a yellow kiosk store with A-frame signs" loading="lazy"></div><figcaption><span class="d-m">Guildford</span><span class="lbl">03</span></figcaption></figure>
+      <figure class="fm-card"><div class="photo"><img src="../../assets/photos/web/site-dsc2885.webp" width="1536" height="1022" alt="Piccolo Me Olympic Park: a bright interior with the counter and drinks fridges" loading="lazy"></div><figcaption><span class="d-m">Olympic Park</span><span class="lbl">04</span></figcaption></figure>
+      <div class="fm-end">
+        <h3 class="d-m">Your site next?</h3>
+        <p class="lead">Tell us the area you have in mind and we'll talk you through what fits.</p>
+        <a class="link" href="#enquire">Enquire now<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="fm-bar" aria-hidden="true"><i></i></div>
+  </div>
+</section>
+
+<!-- ================= WHO ================= -->
+<section class="sec who" aria-labelledby="who-h">
+  <div class="wrap grid">
+    <div class="who-photo"><div class="photo reveal-clip"><img src="../../assets/photos/web/site-img15.webp" width="564" height="689" alt="Two of the Piccolo Me team laughing behind the counter" loading="lazy"></div></div>
+    <div class="who-copy">
+      <p class="eyebrow lbl rv">Who we're looking for</p>
+      <h2 class="d-l rv" id="who-h">People from all walks of life</h2>
+      <p class="big rv">Hospitality experience is not essential. Having a drive to work hard <em>and to succeed</em> is.</p>
+      <p class="lead rv">You don't need to have run a franchise before either. We personally select people with the passion to work hard and to love Piccolo Me as much as we do.</p>
+      <h3 class="lbl rv">What we stand for</h3>
+      <ul class="chips" aria-label="Our values">
+        <li class="chip">Honesty</li><li class="chip">Integrity</li><li class="chip">Respect</li><li class="chip">Courage</li><li class="chip">Open-mindedness</li><li class="chip">Diversity</li><li class="chip">Balance</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUPPORT ================= -->
+<section class="sec ink support" aria-labelledby="sup-h">
+  <div class="wrap">
+    <div class="sup-head">
+      <h2 class="d-l rv" id="sup-h">Supported at every step</h2>
+      <p class="lead rv">You run the store. We bring the systems, the supply chain and the know-how we've spent years refining.</p>
+    </div>
+    <div class="sup-grid">
+      <div class="sup"><span class="lbl n">01 · Training</span><h3 class="d-m">Learn it, then own it</h3><p>Our training system teaches you the basics, then builds your skills. You won't take over a store until we feel you're ready to succeed.</p></div>
+      <div class="sup"><span class="lbl n">02 · Funding</span><h3 class="d-m">Help with the numbers</h3><p>We help prepare your business plan and share financial figures from operating stores, to help you obtain funds.</p></div>
+      <div class="sup"><span class="lbl n">03 · Supply</span><h3 class="d-m">Group buying power</h3><p>Established supplier and vendor relationships deliver products that meet our standards, at group-negotiated pricing.</p></div>
+      <div class="sup"><span class="lbl n">04 · Systems</span><h3 class="d-m">Proven procedures</h3><p>Policies and procedures developed over years and continually revised, plus POS system support.</p></div>
+      <div class="sup"><span class="lbl n">05 · Exit</span><h3 class="d-m">A smooth way out</h3><p>Ready to sell your store one day? We'll assist and guide you through the process.</p></div>
+      <div class="sup cta"><h3 class="d-m">Got questions?</h3><p>Meet us at Piccolo Me HQ or one of our cafes and ask us anything.</p><a class="btn" href="#enquire">Register your interest<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+    <div class="folio"><span class="lbl">Piccolo Me · Franchise support</span><span class="lbl">03</span></div>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="steps" id="process" aria-labelledby="st-h">
+  <div class="wrap st-pin">
+    <div class="grid st-grid">
+      <div class="st-left">
+        <p class="eyebrow lbl">How it works</p>
+        <h2 class="d-l" id="st-h">Six steps to your own store</h2>
+        <p class="lead">Become a franchisee and start a new chapter.</p>
+        <div class="st-big" aria-hidden="true"><span class="st-num"><span>01</span></span><span class="st-of">/ 06</span></div>
+      </div>
+      <div class="st-list">
+        <span class="st-line" aria-hidden="true"><i></i></span>
+        <ol class="st-ol">
+        <li class="st"><span class="lbl">01</span><b>Register your interest</b><p>Fill in the enquiry form at the bottom of this page.</p></li>
+        <li class="st"><span class="lbl">02</span><b>We get in touch</b><p>We contact the selected candidates.</p></li>
+        <li class="st"><span class="lbl">03</span><b>Meet the family</b><p>Meet us at Piccolo Me HQ or one of our cafes to get to know each other better.</p></li>
+        <li class="st"><span class="lbl">04</span><b>Site &amp; finance</b><p>Receive further information about the site, and about financing if you need it.</p></li>
+        <li class="st"><span class="lbl">05</span><b>Sign the agreement</b><p>Sign the Franchise Agreement.</p></li>
+        <li class="st"><span class="lbl">06</span><b>Train &amp; open</b><p>Training, then the opening of your new store.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="awards">
+      <h2 class="d-l rv">An award-winning franchise</h2>
+      <ul class="aw-list">
+        <li class="aw"><img src="../../assets/photos/web/award-editors-choice.webp" width="600" height="600" alt="QSR Media 2024 Awards badge: Piccolo Me, Editor's Choice" loading="lazy"><span><b>Editor's Choice</b><span>QSR Media Awards 2024</span></span></li>
+        <li class="aw"><img src="../../assets/photos/web/award-qsr-2023.webp" width="300" height="300" alt="QSR Media 2023 Awards badge: Piccolo Me, Best Delivery Initiative" loading="lazy"><span><b>Best Delivery Initiative</b><span>QSR Media Awards 2023</span></span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPPORTUNITIES ================= -->
+<section class="sec opps" aria-labelledby="op-h">
+  <div class="wrap grid">
+    <div class="op-copy">
+      <p class="eyebrow lbl rv">Store opportunities</p>
+      <h2 class="d-l rv" id="op-h">Where we're going next</h2>
+      <p class="lead rv">New sites are on the way. Don't see your area? Tell us where you'd like to be.</p>
+    </div>
+    <div class="op-lists">
+      <div>
+        <h3 class="lbl"><span>New / coming soon</span><span>08</span></h3>
+        <ul class="op-rows">
+          <li>Homebush<span class="lbl">NSW</span></li><li>Kemps Creek<span class="lbl">NSW</span></li><li>Ashfield Mall<span class="lbl">NSW</span></li><li>Waterloo<span class="lbl">NSW</span></li>
+          <li>Marsden Park<span class="lbl">NSW</span></li><li>Goulburn Hospital<span class="lbl">NSW</span></li><li>Macquarie Park<span class="lbl">NSW</span></li><li>South Australia<span class="lbl">SA</span></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="lbl"><span>Existing</span><span>02</span></h3>
+        <ul class="op-rows">
+          <li>Horsley Park<span class="lbl">NSW</span></li><li>Campbelltown WSU<span class="lbl">NSW</span></li>
+        </ul>
+        <p class="fine">As listed by Piccolo Me. Availability changes, so ask us what's open near you.</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · Opportunities</span><span class="lbl">05</span></div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="sec faq" id="faq" aria-labelledby="faq-h" style="padding-top:0">
+  <div class="wrap grid">
+    <div class="faq-head">
+      <h2 class="d-l rv" id="faq-h">Questions, answered</h2>
+      <p class="lead rv">Still need help? Get in touch and we'll walk you through it.</p>
+      <a class="link rv" href="https://piccolome.com.au/contact-us/">Contact us<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div class="qa">
+      <details><summary>Do I need hospitality experience?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Having hospitality experience is not essential. Having a drive to work hard and to succeed is!</p></div></details>
+      <details><summary>What does it cost to start?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>A typical start-up cost is between $250,000 and $550,000. Costs vary from a kiosk concept to a model with a fully operating kitchen. A full breakdown is available on request.</p></div></details>
+      <details><summary>What are the ongoing costs?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>You pay the day-to-day running costs of the business, such as legal, council and accounting fees. Monthly fees are a franchise fee of 7% of gross sales, a marketing fee of 2% of gross sales, and POS system support.</p></div></details>
+      <details><summary>How do I obtain funding?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>We'll help you prepare a business plan and provide financial figures from operating stores to help you obtain funds.</p></div></details>
+      <details><summary>When will I be in business?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Once you've chosen the site, signed the lease and taken possession, it takes 2 to 3 months for the cafe to be fully equipped.</p></div></details>
+      <details><summary>Can I use my own suppliers?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>We have established supplier relationships that deliver products meeting our strict standards at group-negotiated pricing. Head office is happy to discuss other products, but they must meet our criteria.</p></div></details>
+      <details><summary>Do I need to follow policies &amp; procedures?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. We've spent years developing and refining them, and we continually revise them.</p></div></details>
+      <details><summary>Can I sell my Piccolo Me store?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. We'll assist and guide you through the process, so entry to and exit from our system is smooth.</p></div></details>
+      <details><summary>Should I get independent advice?<span class="pm" aria-hidden="true"></span></summary><div class="ans"><p>Yes. Seek advice from competent professionals, such as legal and accounting services, and retain an accountant before you commit.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ENQUIRE ================= -->
+<section class="sec ink enq" id="enquire" aria-labelledby="enq-h">
+  <div class="wrap grid">
+    <div class="enq-copy">
+      <p class="eyebrow lbl">Step 01</p>
+      <h2 class="d-l" id="enq-h">Start a new chapter</h2>
+      <p class="lead">Register your interest and we'll be in touch with the selected candidates.</p>
+      <p class="fine">All fields are required. We use your details only to talk to you about franchising.</p>
+    </div>
+    <form class="form" novalidate>
+      <div class="field"><label class="lbl" for="f-first">First name</label><input id="f-first" name="first" autocomplete="given-name" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="lbl" for="f-last">Last name</label><input id="f-last" name="last" autocomplete="family-name" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="lbl" for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="lbl" for="f-phone">Phone number</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="lbl" for="f-area">Area of interest</label><input id="f-area" name="area" placeholder="Suburb or region" required><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="lbl" for="f-state">State of interest</label><select id="f-state" name="state" required><option value="">Choose a state</option><option>NSW</option><option>VIC</option><option>ACT</option><option>SA</option><option>QLD</option><option>WA</option><option>TAS</option><option>NT</option></select><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="lbl" for="f-time">Time frame</label><select id="f-time" name="time" required><option value="">Choose a time frame</option><option>0–3 months</option><option>3–6 months</option><option>6–12 months</option></select><span class="err" aria-live="polite"></span></div>
+      <div class="field"><label class="lbl" for="f-budget">Budget</label><select id="f-budget" name="budget" required><option value="">Choose a budget</option><option>$200,000–$300,000</option><option>$300,000–$400,000</option><option>$400,000–$500,000</option></select><span class="err" aria-live="polite"></span></div>
+      <div class="field wide"><label class="lbl" for="f-where">Where did you find out about us?</label><input id="f-where" name="where" required><span class="err" aria-live="polite"></span></div>
+      <div class="field wide"><label class="lbl" for="f-why">Why Piccolo Me?</label><textarea id="f-why" name="why" required></textarea><span class="err" aria-live="polite"></span></div>
+      <div class="form-foot"><button class="btn" type="submit">Send my enquiry<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></button></div>
+      <div class="form-msg" role="status" hidden></div>
+    </form>
+  </div>
+  <div class="wrap folio"><span class="lbl">Piccolo Me · Franchise enquiries</span><span class="lbl">07</span></div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap grid f-grid">
+    <div class="f-brand">
+      <a class="logo" href="./"><img src="../../assets/brand/logo-wordmark-yellow.svg" width="331" height="160" alt="Piccolo Me home" loading="lazy"></a>
+      <div class="socials">
+        <a href="https://www.instagram.com/piccolome/" aria-label="Instagram"><svg class="ico" viewBox="0 0 24 24"><use href="#ig"/></svg></a>
+        <a href="https://www.tiktok.com/@piccolome" aria-label="TikTok"><svg class="ico" viewBox="0 0 24 24"><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.6 2.2 4.2 5 4.5"/></svg></a>
+        <a href="https://www.facebook.com/piccolomeau" aria-label="Facebook"><svg class="ico" viewBox="0 0 24 24"><path d="M15 3h-2.5A3.5 3.5 0 0 0 9 6.5V21M6 10h8"/></svg></a>
+        <a href="https://au.linkedin.com/company/piccolome" aria-label="LinkedIn"><svg class="ico" viewBox="0 0 24 24"><path d="M5 10v10M5 5.5v.01M10 20v-6a3.5 3.5 0 0 1 7 0v6M10 10v10"/></svg></a>
+      </div>
+    </div>
+    <div class="f-col">
+      <h3 class="lbl">Eat &amp; drink</h3>
+      <ul><li><a href="https://piccolome.bitebusiness.com/">Order online</a></li><li><a href="./#app">Get the app</a></li><li><a href="https://piccolome.com.au/locations/">Locations</a></li><li><a href="https://catering.piccolome.com.au/">Catering</a></li></ul>
+    </div>
+    <div class="f-col">
+      <h3 class="lbl">Work with us</h3>
+      <ul><li><a href="franchise.html">Franchising</a></li><li><a href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs">Careers</a></li><li><a href="https://piccolome.com.au/franchise/wholesale-registration/">Wholesale</a></li><li><a href="https://piccolome.com.au/contact-us/">Contact us</a></li></ul>
+    </div>
+    <div class="f-news">
+      <h3 class="lbl">Ready to talk?</h3>
+      <p>Register your interest and we'll be in touch.</p>
+      <a class="btn" href="#enquire">Enquire now<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <div class="wrap f-base fine">
+    <span>© 2026 Piccolo Me. All rights reserved. · <a href="https://piccolome.com.au/lb">Piccolo Me Lebanon</a></span>
+    <span><a href="https://piccolome.com.au/terms-conditions/">Terms &amp; Conditions</a> · <a href="https://piccolome.com.au/privacy-policy/">Privacy Policy</a></span>
+    <span class="disclose">Design mockup. Photography is Piccolo Me's own, from piccolome.com.au. Franchise figures from piccolome.com.au; confirm current terms with head office.</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.4/dist/lenis.min.js"></script>
+<script>
+(() => {
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const MAST = 72;
+  if (RM) document.documentElement.classList.add('rm');
+
+  /* ---------- drawer ---------- */
+  const menuBtn = $('.menu-btn'), drawer = $('#drawer');
+  const closeMenu = () => { drawer.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); };
+  menuBtn.addEventListener('click', () => { const o = drawer.classList.toggle('open'); menuBtn.setAttribute('aria-expanded', String(o)); });
+  $$('a', drawer).forEach(a => a.addEventListener('click', closeMenu));
+  addEventListener('keydown', e => { if (e.key === 'Escape') closeMenu(); });
+
+  /* ---------- FAQ: one open at a time, height animated ---------- */
+  const qas = $$('.qa details');
+  qas.forEach(d => {
+    const sum = $('summary', d), ans = $('.ans', d);
+    sum.addEventListener('click', e => {
+      if (RM || !window.gsap) return;
+      e.preventDefault();
+      if (d.open) {
+        gsap.to(ans, { height: 0, duration: .4, ease: 'power3.inOut', onComplete: () => { d.open = false; gsap.set(ans, { clearProps: 'height' }); } });
+      } else {
+        qas.forEach(o => { if (o !== d && o.open) $('summary', o).click(); });
+        d.open = true;
+        gsap.fromTo(ans, { height: 0 }, { height: 'auto', duration: .5, ease: 'power3.out', onComplete: () => gsap.set(ans, { clearProps: 'height' }) });
+        gsap.fromTo($('p', ans), { y: 10, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .5, ease: 'expo.out', delay: .08 });
+      }
+    });
+  });
+
+  /* ---------- enquiry form: validates in place; no backend yet, so it says so plainly ---------- */
+  const form = $('.form'), msg = $('.form-msg');
+  const check = f => {
+    const el = $('input,select,textarea', f), err = $('.err', f);
+    let bad = '';
+    if (!el.value.trim()) bad = 'Required';
+    else if (el.type === 'email' && !/^\S+@\S+\.\S+$/.test(el.value)) bad = 'Enter a valid email';
+    else if (el.type === 'tel' && el.value.replace(/\D/g, '').length < 8) bad = 'Enter a valid phone number';
+    err.textContent = bad;
+    bad ? f.setAttribute('data-bad', '') : f.removeAttribute('data-bad');
+    el.setAttribute('aria-invalid', String(!!bad));
+    return !bad;
+  };
+  $$('.field', form).forEach(f => $('input,select,textarea', f).addEventListener('blur', () => { if (f.hasAttribute('data-bad')) check(f); }));
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const fields = $$('.field', form), ok = fields.map(check).every(Boolean);
+    if (!ok) { $('input,select,textarea', fields.find(f => f.hasAttribute('data-bad'))).focus(); return; }
+    const name = $('#f-first').value.trim().replace(/[<>&]/g, '');
+    msg.hidden = false;
+    msg.innerHTML = `<b>Thanks, ${name}.</b> This page is a design preview and isn't connected to Piccolo Me's inbox yet, so your enquiry hasn't been sent. To enquire today, use the <a href="https://piccolome.com.au/franchise/become-a-franchisee/#franchiseform">form on piccolome.com.au</a>.`;
+    if (window.gsap && !RM) gsap.fromTo(msg, { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .6, ease: 'expo.out' });
+  });
+
+  if (!window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
+  document.documentElement.classList.add('js');
+  if (RM) return;
+
+  /* ---------- Lenis smooth scroll ---------- */
+  let lenis = null;
+  if (window.Lenis) {
+    lenis = new Lenis({ lerp: .1 });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    $$('a[href^="#"]').forEach(a => a.addEventListener('click', e => {
+      const t = a.getAttribute('href'); if (t.length < 2) return;
+      const el = $(t); if (!el) return;
+      e.preventDefault(); lenis.scrollTo(el, { offset: -MAST + 1, duration: 1.2 });
+    }));
+  }
+
+  /* ---------- hero entrance + parallax ---------- */
+  gsap.timeline({ defaults: { ease: 'expo.out' }, delay: .1 })
+    .from('.fh-copy .eyebrow', { x: -16, autoAlpha: 0, duration: .8 })
+    .from('.fh-copy .ln > span', { yPercent: 105, duration: 1.15, stagger: .1 }, .05)
+    .from('.fh-copy .d-xl .y', { backgroundSize: '0% 100%', duration: 1, ease: 'power3.inOut' }, .7)
+    .from(['.fh-copy .lead', '.fh-copy .actions'], { y: 18, autoAlpha: 0, duration: .9, stagger: .08 }, .4)
+    .fromTo('.fh-main', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.4, ease: 'expo.inOut' }, 0)
+    .from('.fh-main img', { scale: 1.3, duration: 2, ease: 'expo.out' }, .2)
+    .fromTo('.fh-sub', { clipPath: 'inset(0% 100% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.2, ease: 'expo.inOut' }, .55)
+    .from('.seal', { scale: 0, rotation: -120, duration: 1.2, ease: 'back.out(1.6)' }, 1);
+  gsap.set('.fh-copy .d-xl .y', { backgroundRepeat: 'no-repeat', backgroundPosition: '0 0' });
+  gsap.to('.fh-main img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.f-hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.fh-sub', { yPercent: -18, ease: 'none', scrollTrigger: { trigger: '.f-hero', start: 'top top', end: 'bottom top', scrub: true } });
+  gsap.to('.seal', { y: -60, ease: 'none', scrollTrigger: { trigger: '.f-hero', start: 'top top', end: 'bottom top', scrub: true } });
+
+  /* ---------- ticker: endless, and it speeds up with the scroll ---------- */
+  {
+    const loop = gsap.to('.tick-in', { xPercent: -50, duration: 26, ease: 'none', repeat: -1 });
+    let boost = gsap.to({}, {});
+    ScrollTrigger.create({
+      trigger: '.tick', start: 'top bottom', end: 'bottom top',
+      onToggle: s => s.isActive ? loop.resume() : loop.pause(),
+      onUpdate: s => {
+        const v = gsap.utils.clamp(-6, 6, s.getVelocity() / 300);
+        boost.kill();
+        loop.timeScale(1 + Math.abs(v));
+        boost = gsap.to(loop, { timeScale: 1, duration: 1.2, ease: 'power2.out' });
+      }
+    });
+  }
+
+  /* ---------- generic reveals ---------- */
+  ScrollTrigger.batch('.rv', {
+    start: 'top 88%', once: true,
+    onEnter: els => gsap.fromTo(els, { y: 26, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: 'expo.out', stagger: .08, overwrite: true })
+  });
+  gsap.set('.rv', { autoAlpha: 0 });
+
+  /* ---------- count-ups ---------- */
+  $$('.cu').forEach(el => {
+    const to = +el.dataset.to, o = { v: 0 };
+    el.textContent = '0';
+    ScrollTrigger.create({ trigger: el, start: 'top 90%', once: true, onEnter: () => gsap.to(o, { v: to, duration: 1.6, ease: 'power3.out', delay: .15, onUpdate: () => { el.textContent = Math.round(o.v); } }) });
+  });
+
+  /* ---------- formats: horizontal ride on wide screens, each photo drifting inside its frame ---------- */
+  ScrollTrigger.matchMedia({
+    '(min-width: 761px)': () => {
+      const track = $('.fm-track'), dist = () => Math.max(0, track.scrollWidth - innerWidth);
+      const ride = gsap.to(track, { x: () => -dist(), ease: 'none' });
+      ScrollTrigger.create({
+        trigger: '.fm-pin', start: `top top+=${MAST}`, end: () => '+=' + dist(), pin: true, scrub: .6,
+        animation: ride, invalidateOnRefresh: true, anticipatePin: 1,
+        onUpdate: s => gsap.set('.fm-bar i', { scaleX: s.progress })
+      });
+      $$('.fm-card').forEach(c => {
+        gsap.fromTo($('img', c), { xPercent: -5 }, { xPercent: 5, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: ride, start: 'left right', end: 'right left', scrub: true } });
+        gsap.fromTo(c, { y: 50, rotation: 1.5 }, { y: 0, rotation: 0, ease: 'none', scrollTrigger: { trigger: c, containerAnimation: ride, start: 'left right', end: 'left 60%', scrub: true } });
+      });
+    }
+  });
+
+  /* ---------- who: photo wipes in, values pop ---------- */
+  gsap.fromTo('.who-photo .photo', { clipPath: 'inset(0% 0% 100% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.3, ease: 'expo.inOut', scrollTrigger: { trigger: '.who-photo', start: 'top 80%', once: true } });
+  gsap.from('.who-photo img', { scale: 1.25, duration: 1.8, ease: 'expo.out', scrollTrigger: { trigger: '.who-photo', start: 'top 80%', once: true } });
+  gsap.fromTo('.chip', { y: 30, rotation: () => gsap.utils.random(-12, 12), autoAlpha: 0 }, { y: 0, rotation: 0, autoAlpha: 1, duration: .8, ease: 'back.out(2)', stagger: .06, scrollTrigger: { trigger: '.chips', start: 'top 90%', once: true },
+    onComplete: () => { gsap.set('.chip', { clearProps: 'transform,translate,rotate,opacity,visibility' }); $('.chips').classList.add('ready'); } });
+
+  /* ---------- support cells ---------- */
+  gsap.from('.sup', { y: 40, autoAlpha: 0, duration: .9, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.sup-grid', start: 'top 82%', once: true } });
+
+  /* ---------- process: pinned on wide screens; the line fills and the steps light up in turn ---------- */
+  const steps = $$('.st'), stNum = $('.st-num span'), nS = steps.length;
+  let sCur = -1;
+  const setStep = i => {
+    if (i === sCur) return;
+    const d = i > sCur ? 1 : -1; sCur = i;
+    steps.forEach((s, j) => { s.classList.toggle('on', j === i); s.classList.toggle('done', j < i); });
+    gsap.timeline().to(stNum, { yPercent: -100 * d, duration: .18, ease: 'power2.in' })
+      .add(() => { stNum.textContent = String(i + 1).padStart(2, '0'); })
+      .fromTo(stNum, { yPercent: 100 * d }, { yPercent: 0, duration: .5, ease: 'expo.out' });
+  };
+  ScrollTrigger.matchMedia({
+    '(min-width: 761px)': () => {
+      $('.st-pin').classList.add('st-pinned');
+      setStep(0);
+      ScrollTrigger.create({
+        trigger: '.st-pin', start: `top top+=${MAST}`, end: () => '+=' + innerHeight * 1.8, pin: true, scrub: .4, anticipatePin: 1,
+        onUpdate: s => {
+          gsap.set('.st-line i', { scaleY: s.progress });
+          setStep(Math.min(nS - 1, Math.floor(s.progress * nS)));
+        }
+      });
+      return () => { $('.st-pin').classList.remove('st-pinned'); };
+    },
+    '(max-width: 760px)': () => {
+      gsap.fromTo(steps, { x: -16, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: .7, ease: 'expo.out', stagger: .08, scrollTrigger: { trigger: '.st-list', start: 'top 85%', once: true } });
+      gsap.to('.st-line i', { scaleY: 1, ease: 'none', scrollTrigger: { trigger: '.st-list', start: 'top 70%', end: 'bottom 60%', scrub: true } });
+    }
+  });
+
+  /* ---------- awards spin in, opportunity rows slide in ---------- */
+  gsap.from('.aw img', { rotation: -160, scale: .4, autoAlpha: 0, duration: 1.2, ease: 'back.out(1.5)', stagger: .15, scrollTrigger: { trigger: '.aw-list', start: 'top 88%', once: true } });
+  $$('.op-rows').forEach(ul => gsap.from($$('li', ul), { x: 30, autoAlpha: 0, duration: .7, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: ul, start: 'top 88%', once: true } }));
+  gsap.from('.enq .field, .enq .form-foot', { y: 24, autoAlpha: 0, duration: .8, ease: 'expo.out', stagger: .04, scrollTrigger: { trigger: '.form', start: 'top 85%', once: true } });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+  document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+})();
+</script>
+</body>
+</html>

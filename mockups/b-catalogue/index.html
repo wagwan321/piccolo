@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Safari and every iOS browser (WebKit): CSS filters on large, moving cutouts can rasterise as blank white tiles
+   on Apple GPUs. Under .wk no cutout carries a filter; soft gradient shadows stand in for the drop shadows. */
+if (/AppleWebKit/.test(navigator.userAgent) && !/(Chrome|Chromium|Edg)\//.test(navigator.userAgent)) document.documentElement.classList.add('wk');
+</script>
 <title>Piccolo Me · The catalogue</title>
 <meta name="description" content="New Mixolos, Piccolo Me x Red Bull. Serious coffee, craveable food and the life of your local Piccolo Me, set out like a catalogue.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -148,6 +153,9 @@ figcaption{margin-top:10px}
 .p-cone{left:85%;translate:-50% 0;bottom:62px;height:calc(60% - 40px);z-index:2}
 .p-fw{left:40%;translate:-50% 0;bottom:74px;height:calc(100% - 128px);z-index:1}
 .p-esp{left:77%;translate:-50% 0;bottom:58px;height:calc(48% - 30px);z-index:2}
+/* WebKit: no filters on cutouts (see the head script); a gradient contact shadow sits under each product instead */
+.wk .h-prod img,.wk .fl img,.wk .p-empty,.wk .p-ing,.wk .p-can,.wk .p-full,.wk .fl2 img,.wk .k-plate,.wk .layer{filter:none!important}
+.wk .h-prod::after{content:'';position:absolute;left:14%;right:14%;bottom:-16px;height:34px;z-index:-1;border-radius:50%;background:radial-gradient(closest-side,rgba(17,17,17,.2),rgba(17,17,17,0));opacity:var(--sh,1)}
 .names{position:absolute;left:0;right:0;bottom:0;height:40px;z-index:4}
 .names>span{position:absolute;bottom:0;translate:-50% 0;display:flex;align-items:baseline;gap:8px;white-space:nowrap}
 .names>span::before{content:'';position:absolute;left:50%;bottom:calc(100% + 6px);height:20px;border-left:1px solid var(--ink)}
@@ -541,7 +549,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
       <a href="#coffee">Coffee</a>
       <a href="#locals">Stores</a>
       <a href="#catering">Catering</a>
-      <a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchise</a>
+      <a href="franchise.html">Franchise</a>
     </nav>
     <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
     <div class="mob">
@@ -552,7 +560,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
 </header>
 <div class="drawer" id="drawer">
   <a href="#inside">Mixolos</a><a href="#kitchen">Kitchen</a><a href="#coffee">Coffee</a><a href="#locals">Stores</a>
-  <a href="#catering">Catering</a><a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchise</a>
+  <a href="#catering">Catering</a><a href="franchise.html">Franchise</a>
   <a class="btn" href="https://piccolome.bitebusiness.com/">Start your order<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></a>
 </div>
 
@@ -768,9 +776,9 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
         <img class="k-plate" src="../../assets/web/plate-smashed-avo.webp" width="929" height="960" alt="Smashed avo and feta on sourdough, from above">
         <img class="k-plate" src="../../assets/web/plate-bacon-egg-roll.webp" width="943" height="957" alt="Bacon and egg roll, from above" loading="lazy">
         <img class="k-plate" src="../../assets/web/plate-papa-piccolo.webp" width="959" height="984" alt="Papa Piccolo sandwich cut in half, from above" loading="lazy">
-        <img class="k-plate" src="../../assets/web/plate-burger-fries.webp" width="951" height="973" alt="Burger and fries, from above" loading="lazy">
+        <img class="k-plate" src="../../assets/web/plate-fiorella.webp" width="942" height="960" alt="The Fiorella toastie cut in half, BBQ pulled chicken, Swiss cheese, spinach, tomato and avocado, from above" loading="lazy">
         <img class="k-plate" src="../../assets/web/plate-almond-croissant.webp" width="938" height="960" alt="Almond croissant, from above" loading="lazy">
-        <img class="k-plate" src="../../assets/web/flat-white.webp" width="867" height="878" alt="Flat white with latte art, from above" loading="lazy">
+        <img class="k-plate" src="../../assets/web/plate-manoush.webp" width="937" height="960" alt="Manoush, zaatar flatbread cut in quarters with fresh mint, from above" loading="lazy">
       </div>
     </div>
     <div class="k-foot">
@@ -930,7 +938,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
 <!-- ================= ROUTES ================= -->
 <section class="sec routes" aria-label="Work with Piccolo Me">
   <div class="wrap">
-    <a class="route" href="https://piccolome.com.au/franchise/become-a-franchisee/"><span class="photo"><img src="../../assets/photos/web/site-dsc5620.webp" width="1536" height="1022" alt="" loading="lazy"></span><span class="d-l">Franchise</span><p>We're expanding. Become part of the Piccolo Me crew.</p><span class="link">Franchise with us<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
+    <a class="route" href="franchise.html"><span class="photo"><img src="../../assets/photos/web/site-dsc5620.webp" width="1536" height="1022" alt="" loading="lazy"></span><span class="d-l">Franchise</span><p>We're expanding. Become part of the Piccolo Me crew.</p><span class="link">Franchise with us<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
     <a class="route" href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs"><span class="photo"><img src="../../assets/photos/web/site-dsc2885.webp" width="1536" height="1022" alt="" loading="lazy"></span><span class="d-l">Careers</span><p>Join our caffeinated family. We're hiring.</p><span class="link">View jobs<svg class="ico" aria-hidden="true"><use href="#arrow"/></svg></span></a>
   </div>
   <div class="wrap folio"><span class="lbl">Piccolo Me · Work with us</span><span class="lbl">11</span></div>
@@ -969,7 +977,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
     </div>
     <div class="f-col">
       <h3 class="lbl">Work with us</h3>
-      <ul><li><a href="https://piccolome.com.au/franchise/become-a-franchisee/">Franchising</a></li><li><a href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs">Careers</a></li><li><a href="https://piccolome.com.au/franchise/wholesale-registration/">Wholesale</a></li><li><a href="https://piccolome.com.au/contact-us/">Contact us</a></li></ul>
+      <ul><li><a href="franchise.html">Franchising</a></li><li><a href="https://au.indeed.com/cmp/Piccolo-Me-6/jobs">Careers</a></li><li><a href="https://piccolome.com.au/franchise/wholesale-registration/">Wholesale</a></li><li><a href="https://piccolome.com.au/contact-us/">Contact us</a></li></ul>
     </div>
     <div class="f-news">
       <h3 class="lbl">Stay in the know</h3>
@@ -997,6 +1005,8 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
   const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
   const priceHTML = v => { const [d, c] = v.split('.'); return `<span class="c" aria-hidden="true">$</span><span aria-hidden="true">${d}</span><sup aria-hidden="true">${c}</sup>`; };
   if (RM) document.documentElement.classList.add('rm');
+  const WK = document.documentElement.classList.contains('wk');   // WebKit: tween no filters at all (see the head script)
+  const fx = v => WK ? 'none' : v;
 
   /* ---------- menu, newsletter, store filter (no GSAP needed) ---------- */
   const menuBtn = $('.menu-btn'), drawer = $('#drawer');
@@ -1023,9 +1033,9 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
     { code: 'BK-01', cat: 'Brekkie', name: 'Smashed Avo & Feta', desc: 'Smashed avo & feta on sourdough toast with lemon & micro herbs.', kj: '2390 kJ', price: '12.00' },
     { code: 'AD-01', cat: 'All day', name: 'Bacon & Egg Roll', desc: 'On a soft roll with your choice of sauce.', kj: '2014 kJ', price: '9.50' },
     { code: 'LN-01', cat: 'Lunch', name: 'Papa Piccolo', desc: 'Chicken, cheese, lettuce, avocado, tomato & pesto mayo.', kj: '2680 kJ', price: '14.90' },
-    { code: 'LT-01', cat: 'Limited time', name: "Piccolo'd Meal", desc: 'Any burger or wrap, a 600ml bottle drink, side fries and a Gelatissimo Bambino cone. T&Cs apply.', kj: '', price: '24.90', pictured: 'Pictured: burger and fries.' },
+    { code: 'LN-02', cat: 'Lunch', name: 'The Fiorella', desc: 'BBQ pulled chicken, Swiss cheese, spinach, tomato & smashed avocado.', kj: '1772 kJ', price: '14.90' },
     { code: 'TR-01', cat: 'Treat', name: 'Almond Croissant', desc: 'From the sweets & treats cabinet. Flaky, golden, almond-loaded.', kj: '', price: '7.00' },
-    { code: 'CF-01', cat: 'Coffee', name: 'Flat White', desc: 'Our signature blend, done properly.', kj: '580 kJ', price: '4.70' }
+    { code: 'AD-02', cat: 'All day', name: 'Manoush', desc: 'Lebanese zaatar bread with oregano, thyme, sumac, salt & olive oil.', kj: '', price: '5.50' }
   ];
   const plates = $$('.k-plate'), nK = K.length;
   $('.k-index').innerHTML = K.map((k, i) => `<li><button class="k-thumb" data-i="${i}" aria-current="${i === 0}"><img src="${plates[i].getAttribute('src')}" width="44" height="44" alt="" loading="lazy"><b>${esc(k.name)}</b><span class="spec"><span class="lbl">${k.code}</span><span class="price" aria-label="$${k.price}">${priceHTML(k.price)}</span></span></button></li>`).join('');
@@ -1070,8 +1080,8 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
   /* ---------- hero: three scenes on a timer, kitchen motion between them ---------- */
   {
     const hero = $('.hero'), texts = $$('.h-text'), scenes = $$('.h-scene'), dots = $$('.h-dot'), segs = $$('.h-seg i'), playBtn = $('.h-play');
-    const DUR = 10, H_ON = 'blur(0px) drop-shadow(0px 28px 26px rgba(17,17,17,0.2))', H_OFF = 'blur(7px) drop-shadow(0px 28px 26px rgba(17,17,17,0))';
-    const prods = s => $$('.h-prod img', s), fls = s => $$('.fl img', s), labels = s => $$('.names > span', s);
+    const DUR = 10, H_ON = fx('blur(0px) drop-shadow(0px 28px 26px rgba(17,17,17,0.2))'), H_OFF = fx('blur(7px) drop-shadow(0px 28px 26px rgba(17,17,17,0))');
+    const prods = s => $$('.h-prod img', s), figs = s => $$('.h-prod', s), fls = s => $$('.fl img', s), labels = s => $$('.names > span', s);
     const textParts = t => [$$('.byline, .lead, .each', t), $$('.ln > span', t)];
     let cur = 0, timer = null, busy = false, queued = null;
     const state = { user: false, off: false, hidden: document.hidden };
@@ -1120,10 +1130,12 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
         .to(prods(out), { rotation: -90, y: 60, scale: .9, filter: H_OFF, autoAlpha: 0, duration: .6, ease: 'power2.in', stagger: .05 }, 0)
         .to(fls(out), { scale: .5, autoAlpha: 0, duration: .4, ease: 'power2.in', stagger: .03 }, 0)
         .to(labels(out), { autoAlpha: 0, duration: .25 }, 0)
+        .to(figs(out), { '--sh': 0, duration: .4 }, 0)
         .to([...oSmall, ...oHead], { y: -10, autoAlpha: 0, duration: .22, ease: 'power2.in' }, 0)
         .add(() => { showText(from, false); showText(i, true); gsap.set([...oSmall, ...oHead], { clearProps: 'all' }); }, .24)
         // incoming: products rise spinning into rest, loose bits pop back, copy rolls in
         .fromTo(prods(inn), { rotation: 90, y: 80, scale: .9, filter: H_OFF, autoAlpha: 0 }, { rotation: 0, y: 0, scale: 1, filter: H_ON, autoAlpha: 1, duration: 1, ease: 'power3.out', stagger: .08 }, .3)
+        .fromTo(figs(inn), { '--sh': 0 }, { '--sh': 1, duration: .8, ease: 'power2.out' }, .6)
         .fromTo(fls(inn), { scale: .4, autoAlpha: 0 }, { scale: 1, autoAlpha: 1, duration: .8, ease: 'expo.out', stagger: .05 }, .6)
         .fromTo(labels(inn), { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: .6, ease: 'expo.out', stagger: .05 }, .8)
         .fromTo(iHead, { yPercent: 100 }, { yPercent: 0, duration: .9, ease: 'expo.out', stagger: .07 }, .26)
@@ -1150,6 +1162,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
         .from($$('.ln > span', texts[0]), { yPercent: 100, duration: 1.1, stagger: .08 })
         .from([...$$('.byline, .lead, .each', texts[0]), $('.hero .actions')], { y: 16, autoAlpha: 0, duration: .9, stagger: .06 }, .3)
         .from(prods(scenes[0]), { y: 36, autoAlpha: 0, duration: 1.2, ease: 'power4.out', stagger: .1 }, .2)
+        .from(figs(scenes[0]), { '--sh': 0, duration: 1, ease: 'power2.out' }, .6)
         .from(fls(scenes[0]), { scale: .4, autoAlpha: 0, duration: 1, stagger: .06 }, .6)
         .from(labels(scenes[0]), { y: 10, autoAlpha: 0, duration: .8, stagger: .06 }, .8)
         .from('.hero-base', { autoAlpha: 0, duration: .8 }, .9);
@@ -1192,7 +1205,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
     const pList = $('.p-list'), field = $('.p-field'), tabs = $$('.d-tab');
     const TICK = '<svg class="tk" viewBox="0 0 16 16" aria-hidden="true"><path pathLength="1" d="M3 8.5l3 3 7-7"/></svg>';
     const listFor = key => DRINKS[key].steps.map(st => `<li>${TICK}<b>${st[0]}</b><span>${st[1]}</span></li>`).join('');
-    const M_ON = 'blur(0px) drop-shadow(0px 24px 24px rgba(17,17,17,0.16))', M_OFF = 'blur(7px) drop-shadow(0px 24px 24px rgba(17,17,17,0))';
+    const M_ON = fx('blur(0px) drop-shadow(0px 24px 24px rgba(17,17,17,0.16))'), M_OFF = fx('blur(7px) drop-shadow(0px 24px 24px rgba(17,17,17,0))');
     const cupOf = k => $('.p-full', sets[k]), flImgs = k => $$('.fl2 img', sets[k]);
     const side = img => parseFloat(img.parentElement.style.getPropertyValue('--x')) < 50 ? -1 : 1;
     let active = 'blue', busy = null, timer = null;
@@ -1294,8 +1307,8 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
     const list = $('.k-rm'); list.hidden = false; $('.k-pin').hidden = true;
     list.innerHTML = K.map((k, i) => `<li><img src="${plates[i].getAttribute('src')}" width="${plates[i].getAttribute('width')}" height="${plates[i].getAttribute('height')}" alt="${esc(plates[i].alt)}" loading="lazy"><div><h3 class="d-l">${esc(k.name)}</h3><p>${esc(k.desc)}</p><div class="prow"><span class="lbl">${[k.code, k.cat, k.kj].filter(Boolean).join(' · ')}</span><span class="price" aria-label="$${k.price}">${priceHTML(k.price)}</span></div></div></li>`).join('');
   } else {
-    const F_ON = 'drop-shadow(0px 16px 20px rgba(0,0,0,0.5))';
-    const F_OFF = 'blur(7px) drop-shadow(0px 30px 30px rgba(0,0,0,0))';
+    const F_ON = fx('drop-shadow(0px 16px 20px rgba(0,0,0,0.5))');
+    const F_OFF = fx('blur(7px) drop-shadow(0px 30px 30px rgba(0,0,0,0))');
     // vertical change (user, 2026-11-27): the plate slides up and out of the clipped stage, the next slides up from below; full opacity, no blur
     const kStage = $('.k-stage'), off = () => kStage.offsetHeight * 1.1;
     const REST = { y: 0, rotation: 0 };
@@ -1317,7 +1330,7 @@ footer ul a:hover{text-decoration:underline;text-underline-offset:.3em}
     const kST = ScrollTrigger.create({
       trigger: '.k-pin', start: `top top+=${MAST}`, end: () => '+=' + (nK - 1) * innerHeight * (isMob() ? .6 : .9),
       pin: true, anticipatePin: 1, animation: ktl, scrub: .5, invalidateOnRefresh: true,
-      onToggle: s => gsap.set(plates, { willChange: s.isActive ? 'transform,filter,opacity' : 'auto' }),
+      onToggle: s => gsap.set(plates, { willChange: s.isActive ? (WK ? 'transform' : 'transform,filter,opacity') : 'auto' }),
       onUpdate: s => {
         // dish 1 at rest reads 0, the last dish at rest reads 100%: the hold zones at either end don't move the rule
         bar.style.transform = `scaleX(${gsap.utils.clamp(0, 1, (s.progress * (nK - 1) - H) / ((nK - 1) - 2 * H))})`;
